@@ -1,6 +1,21 @@
 'use strict';
 (function () {
   const $ = (id) => document.getElementById(id);
+  let activeToken = '';
+  function restoreActiveLocation() {
+    history.replaceState(null, '', location.pathname + location.search + (activeToken ? '#token=' + activeToken : ''));
+  }
+  function showEntry() {
+    activeToken = '';
+    $('registration-frame').removeAttribute('src');
+    $('app-panel').hidden = true;
+    $('welcome').hidden = false;
+    $('portal-footer').hidden = false;
+    $('invite-code').value = '';
+    $('access-error').hidden = true;
+    restoreActiveLocation();
+    $('invite-code').focus();
+  }
   function tokenFrom(value) {
     const raw = String(value || '').trim();
     if (/^[a-f0-9]{64}$/.test(raw)) return raw;
@@ -20,7 +35,9 @@
       return;
     }
     const url = endpoint + '?invite=' + encodeURIComponent(token);
-    history.replaceState(null, '', location.pathname + location.search + '#token=' + token);
+    activeToken = token;
+    restoreActiveLocation();
+    $('access-error').hidden = true;
     $('welcome').hidden = true;
     $('portal-footer').hidden = true;
     $('app-panel').hidden = false;
@@ -47,19 +64,27 @@
   });
   $('change-code').addEventListener('click', function () {
     if (!window.confirm('離開填寫頁面後，尚未送出的內容將不會保留。確定更換代碼？')) return;
-    $('registration-frame').removeAttribute('src');
-    $('app-panel').hidden = true;
-    $('welcome').hidden = false;
-    $('portal-footer').hidden = false;
-    $('invite-code').value = '';
-    history.replaceState(null, '', location.pathname + location.search);
-    $('invite-code').focus();
+    showEntry();
   });
-  const initialParams = new URLSearchParams(location.hash.slice(1));
-  const initial = initialParams.get('token') || initialParams.get('invite');
-  if (initial && /^[a-f0-9]{64}$/.test(initial)) launch(initial);
-  else if (initial) {
-    $('access-error').textContent = '這個填寫連結的格式不完整，請重新複製主辦人提供的連結。';
-    $('access-error').hidden = false;
+  function syncLocationInvite() {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const requested = params.get('token') || params.get('invite') || '';
+    if (requested === activeToken) return;
+    if (requested && !/^[a-f0-9]{64}$/.test(requested)) {
+      if (activeToken) restoreActiveLocation();
+      else {
+        $('access-error').textContent = '這個填寫連結的格式不完整，請重新複製主辦人提供的連結。';
+        $('access-error').hidden = false;
+      }
+      return;
+    }
+    if (activeToken && !window.confirm('即將離開目前的填寫頁面，尚未送出的內容將不會保留。確定繼續？')) {
+      restoreActiveLocation();
+      return;
+    }
+    if (requested) launch(requested);
+    else if (activeToken) showEntry();
   }
+  window.addEventListener('hashchange', syncLocationInvite);
+  syncLocationInvite();
 })();

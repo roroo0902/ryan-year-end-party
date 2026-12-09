@@ -39,4 +39,69 @@ assert.throws(() => h.validatePayload({...base,stay:'no',adults:0,meals:[{id:'me
 assert.equal(h.validatePayload({...base,stay:'undecided',adults:null,children:null,infants:null,cribs:null}).adults, null);
 assert.match(html, /CONFIG_CHANGED/);
 assert.doesNotMatch(html, /localStorage|sessionStorage|innerHTML\s*=/);
-console.log('Frontend syntax and input checks passed (token parsing, counts, child ages, configuration reload).');
+
+// Exercise real portal handlers with a small DOM stand-in: navigating to a
+// same-document invitation must open the form, without discarding another form.
+function portalHarness(initialHash = '') {
+  const elements = new Map();
+  const events = {};
+  const prompts = [];
+  let confirmResult = false;
+  const location = {pathname:'/party/', search:'', hash:initialHash};
+  function element(id) {
+    if (!elements.has(id)) elements.set(id, {
+      hidden: ['app-panel','access-error','frame-help'].includes(id),
+      value:'', textContent:'', srcWrites:0, events:{},
+      addEventListener(name, fn) { this.events[name] = fn; },
+      removeAttribute(name) { delete this[name]; },
+      focus() { this.focused = true; }
+    });
+    return elements.get(id);
+  }
+  const frame = element('registration-frame');
+  Object.defineProperty(frame, 'src', {configurable:true,get(){return this.savedSrc;},set(value){this.savedSrc=value;this.srcWrites++;}});
+  const window = {
+    PARTY_CONFIG:{webAppUrl:'https://script.google.com/macros/s/example/exec'},
+    addEventListener(name, fn) { events[name] = fn; },
+    setTimeout() {},
+    confirm(message) { prompts.push(message); return confirmResult; }
+  };
+  const history = {replaceState(_state,_title,url){location.hash=new URL(url,'https://example.org').hash;}};
+  const sandbox = vm.createContext({window,location,history,document:{getElementById:element},URL,URLSearchParams,encodeURIComponent});
+  vm.runInContext(fs.readFileSync(path.join(root,'assets','portal.js'),'utf8'),sandbox);
+  return {element,location,prompts,navigate(hash){location.hash=hash;events.hashchange();},confirm(value){confirmResult=value;}};
+}
+const portal = portalHarness();
+assert.equal(portal.element('app-panel').hidden, true);
+portal.navigate('#token='+token);
+assert.equal(portal.element('app-panel').hidden, false);
+assert.equal(portal.element('registration-frame').src.endsWith('?invite='+token), true);
+assert.equal(portal.prompts.length, 0);
+const firstWrites = portal.element('registration-frame').srcWrites;
+portal.navigate('#token='+token);
+assert.equal(portal.element('registration-frame').srcWrites, firstWrites);
+const otherToken = 'b'.repeat(64);
+portal.navigate('#token='+otherToken);
+assert.equal(portal.location.hash, '#token='+token);
+assert.equal(portal.element('registration-frame').srcWrites, firstWrites);
+assert.equal(portal.prompts.length, 1);
+portal.confirm(true);
+portal.navigate('#invite='+otherToken);
+assert.equal(portal.location.hash, '#token='+otherToken);
+assert.equal(portal.element('registration-frame').src.endsWith('?invite='+otherToken), true);
+portal.navigate('#token=invalid');
+assert.equal(portal.location.hash, '#token='+otherToken);
+assert.equal(portal.element('app-panel').hidden, false);
+portal.confirm(false);
+portal.navigate('');
+assert.equal(portal.location.hash, '#token='+otherToken);
+portal.confirm(true);
+portal.navigate('');
+assert.equal(portal.element('app-panel').hidden, true);
+assert.equal(portal.element('welcome').hidden, false);
+assert.equal(portal.location.hash, '');
+assert.equal(portalHarness('#token='+token).element('app-panel').hidden, false);
+const invalidPortal = portalHarness('#token=invalid');
+assert.equal(invalidPortal.element('access-error').hidden, false);
+assert.equal(invalidPortal.element('app-panel').hidden, true);
+console.log('Frontend checks passed: syntax, input rules, configuration reload, same-page invitation navigation, cancellation and form preservation.');
