@@ -7,7 +7,9 @@ const root = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'gas', 'Index.html'), 'utf8');
 const app = html.match(/<script data-app>([\s\S]*?)<\/script>/)[1];
 new vm.Script(app);
-new vm.Script(fs.readFileSync(path.join(root, 'assets', 'portal.js'), 'utf8'));
+const staticHtml=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const staticApp=staticHtml.match(/<script data-app>([\s\S]*?)<\/script>/)[1];
+new vm.Script(staticApp);
 const pure = app.split('/* pure helpers:start */')[1].split('/* pure helpers:end */')[0];
 const context = vm.createContext({URL, URLSearchParams});
 vm.runInContext(pure, context);
@@ -56,66 +58,14 @@ assert.equal(h.validateHotpot(undefined,{enabled:false}),undefined);
 assert.match(html, /CONFIG_CHANGED/);
 assert.doesNotMatch(html, /localStorage|sessionStorage|innerHTML\s*=/);
 
-// Exercise the entry redirect without a browser or real invitation data.
-function portalHarness(initialHash = '', options = {}) {
-  const elements = new Map();
-  const events = {};
-  const redirects = [];
-  const location = {pathname:'/party/', search:'?redirect=https://example.invalid', hash:initialHash,replace(url){
-    if (options.blockNavigation) throw new Error('navigation blocked');
-    redirects.push(url);
-  }};
-  function element(id) {
-    if (!elements.has(id)) elements.set(id, {
-      hidden: ['portal-error','open-form-link'].includes(id),
-      textContent:''
-    });
-    return elements.get(id);
-  }
-  const window = {
-    PARTY_CONFIG:{webAppUrl:options.endpoint===undefined?'https://script.google.com/macros/s/example/exec':options.endpoint},
-    addEventListener(name, fn) { events[name] = fn; }
-  };
-  const sandbox = vm.createContext({window,location,document:{getElementById:element},URL,URLSearchParams,encodeURIComponent});
-  vm.runInContext(fs.readFileSync(path.join(root,'assets','portal.js'),'utf8'),sandbox);
-  return {element,location,redirects,navigate(hash){location.hash=hash;events.hashchange();}};
-}
-const portal = portalHarness();
-const endpoint = 'https://script.google.com/macros/s/example/exec';
-assert.deepEqual(portal.redirects,[endpoint]);
-assert.equal(portal.element('open-form-link').href,endpoint);
-assert.equal(portal.element('open-form-link').hidden,false);
-portal.navigate('');
-assert.equal(portal.redirects.length,1);
-portal.navigate('#token='+token);
-assert.equal(portal.redirects.at(-1),endpoint+'?invite='+token);
-assert.equal(portal.element('open-form-link').href,endpoint+'?invite='+token);
-const count=portal.redirects.length;
-portal.navigate('#token='+token);
-assert.equal(portal.redirects.length,count);
-const otherToken = 'b'.repeat(64);
-portal.navigate('#invite='+otherToken);
-assert.equal(portal.redirects.at(-1),endpoint+'?invite='+otherToken);
-assert.deepEqual(portalHarness('#token='+token).redirects,[endpoint+'?invite='+token]);
-const invalidPortal = portalHarness('#token=invalid');
-assert.deepEqual(invalidPortal.redirects,[endpoint]);
-for(const invalid of ['', 'http://script.google.com/macros/s/example/exec', 'https://script.google.com.evil.invalid/macros/s/example/exec', 'https://script.google.com/macros/s/example/exec?redirect=https://evil.invalid', 'javascript:alert(1)', 'https://example.invalid/exec']) {
-  const blocked=portalHarness('',{endpoint:invalid});
-  assert.equal(blocked.redirects.length,0);
-  assert.equal(blocked.element('portal-error').hidden,false);
-  assert.equal(blocked.element('open-form-link').hidden,true);
-}
-const manual=portalHarness('#token='+token,{blockNavigation:true});
-assert.equal(manual.redirects.length,0);
-assert.equal(manual.element('open-form-link').href,endpoint+'?invite='+token);
-assert.equal(manual.element('open-form-link').hidden,false);
-assert.equal(manual.element('entry-spinner').hidden,true);
-assert.match(manual.element('entry-help').textContent,/開啟填寫表/);
-const portalHtml=fs.readFileSync(path.join(root,'index.html'),'utf8');
-assert.doesNotMatch(portalHtml,/<iframe\b|registration-frame|target="_blank"/i);
-assert.match(portalHtml,/<meta name="referrer" content="no-referrer">/);
-assert.match(portalHtml,/rel="noreferrer"/);
+const expectedStatic=html.replace('  <base target="_top">\n','').replace('<script id="bootstrap" type="application/json"><?!= bootstrapJson ?></script>','<script id="bootstrap" type="application/json">{"token":""}</script>').replace('<script data-app>','<script src="config.js?v=20261210-static-api-1"></script>\n<script data-app>');
+assert.equal(staticHtml,expectedStatic,'Static page must be generated from the current GAS form.');
+assert.equal(staticApp,app,'Both entry points must use identical form and transport logic.');
+assert.doesNotMatch(staticHtml,/<iframe\b|location\.(?:replace|assign)\(|<\?!=|assets\/portal\.js/i);
+assert.match(staticHtml,/<meta name="referrer" content="no-referrer">/);
+assert.match(staticHtml,/id="hotpot-section"/);
+assert.match(staticHtml,/<script src="config\.js\?v=20261210-static-api-1"><\/script>/);
 assert.doesNotMatch(html, /id="access-code"|專屬連結／填寫代碼/);
 assert.match(html, /id="participant-select"/);
 assert.match(html, /此入口不驗證身分/);
-console.log('Frontend checks passed: input rules, same-tab redirect, endpoint validation, legacy links, no repeat redirect, manual fallback and no iframe.');
+console.log('Frontend checks passed: form/hotpot input rules, static and GAS source parity, no iframe or navigation redirect, config loader and name selection.');

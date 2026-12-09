@@ -117,14 +117,65 @@ function validatePayload(payload, hotpotConfig) {
   return payload;
 }
 /* pure helpers:end */
+/* transport helpers:start */
+function partyConnectionMessage(method,timedOut) {
+  if(method==='saveRegistration')return timedOut?'連線逾時，尚未確認儲存結果。請保留本頁並重試，系統會核對同一次送出，避免重複登記。':'暫時無法確認儲存結果。請保留本頁並重試，系統會避免重複登記。';
+  return timedOut?'讀取資料逾時，請稍後再試。':'暫時無法讀取填寫資料，請稍後再試。';
+}
+function partyApiEnvelope(value) {
+  if(!value||typeof value!=='object'||Array.isArray(value)||typeof value.ok!=='boolean')throw new Error('INVALID_RESPONSE');
+  return value;
+}
+function callPartyApi(method,args) {
+  const arities={getParticipantOptions:0,getRegistration:1,saveRegistration:5};
+  if(!Object.prototype.hasOwnProperty.call(arities,method)||!Array.isArray(args)||args.length!==arities[method])return Promise.reject(new Error('無法執行這項操作，請重新整理頁面後再試。'));
+  if(window.google&&window.google.script&&window.google.script.run){
+    return new Promise((resolve,reject)=>{
+      const runner=window.google.script.run.withSuccessHandler(value=>{try{resolve(partyApiEnvelope(value));}catch(_){reject(new Error(partyConnectionMessage(method,false)));}}).withFailureHandler(()=>reject(new Error(partyConnectionMessage(method,false))));
+      runner[method].apply(runner,args);
+    });
+  }
+  return fetchPartyApi(method,args);
+}
+async function fetchPartyApi(method,args) {
+  const endpoint=String(window.PARTY_CONFIG&&window.PARTY_CONFIG.webAppUrl||'');
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint))throw new Error('目前尚未設定有效的填寫服務，請稍後再試或聯絡主辦人。');
+  if(typeof window.fetch!=='function')throw new Error('此瀏覽器暫不支援填寫服務，請更新瀏覽器後再開啟。');
+  const controller=typeof window.AbortController==='function'?new window.AbortController():null;
+  let timer=null,timedOut=false;
+  const timeout=new Promise((resolve,reject)=>{timer=window.setTimeout(()=>{timedOut=true;reject(new Error('TIMEOUT'));if(controller)controller.abort();},60000);});
+  const work=(async()=>{
+    const options={method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:method,args}),credentials:'omit',redirect:'follow',mode:'cors',cache:'no-store',referrerPolicy:'no-referrer'};
+    if(controller)options.signal=controller.signal;
+    const response=await window.fetch(endpoint,options);
+    if(!response||response.ok!==true||response.type==='opaque'||response.type==='opaqueredirect')throw new Error('HTTP_RESPONSE');
+    return partyApiEnvelope(await response.json());
+  })();
+  try{return await Promise.race([work,timeout]);}
+  catch(_){throw new Error(partyConnectionMessage(method,timedOut));}
+  finally{if(timer!==null)window.clearTimeout(timer);}
+}
+function replaceContents(node,...children) {
+  if(typeof node.replaceChildren==='function'){node.replaceChildren.apply(node,children);return;}
+  while(node.firstChild)node.removeChild(node.firstChild);
+  children.forEach(child=>node.appendChild(child));
+}
+function scrollPartyTop() {try{window.scrollTo({top:0,behavior:'smooth'});}catch(_){window.scrollTo(0,0);}}
+function partyRequestId() {
+  const random=window.crypto;
+  if(random&&typeof random.randomUUID==='function')return random.randomUUID();
+  if(!random||typeof random.getRandomValues!=='function')throw new Error('瀏覽器無法建立送出識別碼，請更新瀏覽器後再試。');
+  const bytes=new Uint8Array(16);random.getRandomValues(bytes);return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+}
+/* transport helpers:end */
 (function () {
   const $ = id => document.getElementById(id);
   let token = '', data = null, version = 0, reviewPayload = null, pendingRequest = null, dirty = false, saving = false, loadSequence = 0, participantSequence = 0;
   const fields = ['bed-needs','guests','diet','contact','notes'];
   function el(tag, className, text) { const node = document.createElement(tag); if (className) node.className = className; if (text !== undefined) node.textContent = text; return node; }
   function showError(id, message) { $(id).textContent = message; $(id).hidden = false; if ($(id).hasAttribute('tabindex')) $(id).focus(); }
-  function rpc(method, args) { return new Promise((resolve, reject) => { if (!(window.google && google.script && google.script.run)) { reject(new Error('目前無法連線至填寫服務，請使用正式填寫連結開啟。')); return; } const runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(() => reject(new Error(method === 'saveRegistration' ? '暫時無法確認儲存結果。請保留本頁並重試，系統會避免重複登記。' : '暫時無法讀取填寫資料，請稍後再試。'))); runner[method].apply(runner, args); }); }
-  function scrollTop() { window.scrollTo({top:0,behavior:'smooth'}); }
+  function rpc(method, args) { return callPartyApi(method,args); }
+  function scrollTop() { scrollPartyTop(); }
   function setStep(step) { for (let i=1;i<=3;i++) { $('step-'+i).classList.toggle('active', i===step); if (i===step) $('step-'+i).setAttribute('aria-current','step'); else $('step-'+i).removeAttribute('aria-current'); } }
   function activeMeals() { return data && data.config && Array.isArray(data.config.meals) ? data.config.meals : []; }
   function hotpotConfig() { return data && data.config && data.config.hotpot || null; }
@@ -159,7 +210,7 @@ function validatePayload(payload, hotpotConfig) {
     const hp=saved||{};setSelected('hotpot',hp.attendance||'undecided');
     $('hotpot-servings').value=hp.servings!=null?hp.servings:'';
     ['rice','noodles','beef','pork'].forEach(key=>{$('hotpot-'+key).value=hp[key]!=null?hp[key]:0;$('hotpot-'+key+'-label').textContent=hotpotLabel(key==='rice'||key==='noodles'?'staples':'meats',key);});
-    $('hotpot-broth-options').replaceChildren();
+    replaceContents($('hotpot-broth-options'));
     if(!enabled)return;
     $('hotpot-title').textContent=config.title||'鴛鴦鍋物點餐';$('hotpot-date').textContent=config.date||'';$('hotpot-date').hidden=!config.date;
     $('hotpot-note').textContent=config.note||'';$('hotpot-note').hidden=!config.note;
@@ -170,7 +221,7 @@ function validatePayload(payload, hotpotConfig) {
     (config.broths||[]).forEach(option=>{const label=el('label','hotpot-choice'),input=el('input');input.type='checkbox';input.name='hotpot-broth';input.value=option.id;input.checked=Array.isArray(hp.broths)&&hp.broths.includes(option.id);label.append(input,el('span','',option.label));$('hotpot-broth-options').append(label);});
   }
   function renderMeals(registration) {
-    $('meal-fields').replaceChildren(); $('no-meals').hidden = activeMeals().length > 0;
+    replaceContents($('meal-fields')); $('no-meals').hidden = activeMeals().length > 0;
     $('no-meals').textContent=hotpotEnabled()?'其他餐別尚未開放填寫，請先完成下方的鍋物點餐與其他資料。':'餐別尚未開放填寫。可先完成其他資料，主辦人設定餐別後，再用這份連結補上。';
     activeMeals().forEach((meal,index) => {
       const saved = (registration && registration.meals || []).find(item => item.id === meal.id);
@@ -193,14 +244,14 @@ function validatePayload(payload, hotpotConfig) {
     const sequence=++participantSequence;
     $('loading-state').hidden=true;$('main-state').hidden=true;$('access-state').hidden=false;
     $('participant-select').disabled=true;$('participant-start').disabled=true;$('retry-participants').hidden=true;
-    const placeholder=el('option','','姓名名單載入中…');placeholder.value='';$('participant-select').replaceChildren(placeholder);
+    const placeholder=el('option','','姓名名單載入中…');placeholder.value='';replaceContents($('participant-select'),placeholder);
     $('participant-status').textContent='正在讀取可填寫的名單…';$('access-error').hidden=!message;if(message)showError('access-error',message);
     try {
       const response=await rpc('getParticipantOptions',[]);
       if(sequence!==participantSequence)return;
       if(!response||!response.ok||!Array.isArray(response.participants))throw new Error(response&&response.message||'暫時無法讀取姓名名單，請稍後再試。');
       const participants=response.participants.filter(p=>p&&/^G\d{2,}$/.test(p.id)&&typeof p.name==='string'&&p.name.trim());
-      const first=el('option','','請選擇自己的姓名');first.value='';$('participant-select').replaceChildren(first);
+      const first=el('option','','請選擇自己的姓名');first.value='';replaceContents($('participant-select'),first);
       participants.forEach(p=>{const option=el('option','',p.name);option.value=p.id;$('participant-select').append(option);});
       $('participant-select').value='';$('participant-select').disabled=participants.length===0;
       $('participant-status').textContent=participants.length ? '姓名選好後，按「開始填寫」。' : '目前沒有開放填寫的姓名，請聯絡主辦人。';
@@ -213,7 +264,7 @@ function validatePayload(payload, hotpotConfig) {
   }
   function resetParticipantSession() {
     loadSequence++;participantSequence++;token='';data=null;version=0;reviewPayload=null;pendingRequest=null;dirty=false;
-    $('registration-form').reset();$('meal-fields').replaceChildren();$('hotpot-broth-options').replaceChildren();$('hotpot-section').hidden=true;$('review-summary').replaceChildren();$('success-summary').replaceChildren();
+    $('registration-form').reset();replaceContents($('meal-fields'));replaceContents($('hotpot-broth-options'));$('hotpot-section').hidden=true;replaceContents($('review-summary'));replaceContents($('success-summary'));
     $('group-name').textContent='';$('original-count').textContent='';$('form-error').hidden=true;$('save-error').hidden=true;$('reload-latest').hidden=true;
     $('page-title').textContent='尾牙用餐與住宿回填';
   }
@@ -258,13 +309,14 @@ function validatePayload(payload, hotpotConfig) {
     const hp=p.hotpot||(!hotpotEnabled()&&data.registration&&data.registration.hotpot);
     if(hp){rows.push([hotpotEnabled()?'鍋物訂餐':'鍋物（保留先前回覆）',hp.attendance==='yes'?'本組需要 '+hp.servings+' 份':hp.attendance==='no'?'本組不訂餐':'還在確認']);if(hp.attendance==='yes'){rows.push(['鍋物湯底',(hp.broths||[]).map(id=>hotpotLabel('broths',id)).join('＋')]);rows.push(['鍋物主食',hotpotLabel('staples','rice')+' '+hp.rice+' 份／'+hotpotLabel('staples','noodles')+' '+hp.noodles+' 份']);rows.push(['鍋物肉盤',hotpotLabel('meats','beef')+' '+hp.beef+' 份／'+hotpotLabel('meats','pork')+' '+hp.pork+' 份']);}}
     [['guests','同行與年齡'],['diet','餐食需求'],['contact','聯絡方式'],['notes','其他備註']].forEach(([key,label])=>{if(p[key])rows.push([label,p[key]]);});
-    $(target).replaceChildren(); for(const [label,value] of rows){const row=el('div','summary-row');row.append(el('dt','',label),el('dd','',String(value)));$(target).append(row);}
+    replaceContents($(target)); for(const [label,value] of rows){const row=el('div','summary-row');row.append(el('dt','',label),el('dd','',String(value)));$(target).append(row);}
   }
   function showSuccess(p,updatedAt,fresh) { renderSummary('success-summary',p); $('registration-form').hidden=true; $('review-state').hidden=true; $('success-state').hidden=false; $('saved-time').textContent=updatedAt ? '最後更新：'+new Date(updatedAt).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false}) : '顯示目前已儲存的內容'; const head=$('success-state').querySelector('h2');head.textContent=fresh===false?'目前已儲存的回填':'已收到你的回填';setStep(3);scrollTop(); }
-  function requestId() { if(window.crypto&&typeof crypto.randomUUID==='function')return crypto.randomUUID();const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join(''); }
+  function requestId() { return partyRequestId(); }
   async function save() {
     if(saving||!reviewPayload||data.config.open===false)return;
-    const signature=JSON.stringify(reviewPayload); if(!pendingRequest||pendingRequest.signature!==signature)pendingRequest={id:requestId(),signature,version};
+    const signature=JSON.stringify(reviewPayload);
+    try{if(!pendingRequest||pendingRequest.signature!==signature)pendingRequest={id:requestId(),signature,version};}catch(error){showError('save-error',error.message);return;}
     const submission={reference:token,requestId:pendingRequest.id,version:pendingRequest.version,payload:reviewPayload,configVersion:data.config.version};
     saving=true;$('save-button').disabled=true;$('back-button').disabled=true;$('change-participant').disabled=true;$('saving-overlay').hidden=false;$('save-error').hidden=true;$('reload-latest').hidden=true;
     try {
@@ -288,6 +340,7 @@ function validatePayload(payload, hotpotConfig) {
   $('reload-latest').addEventListener('click',()=>{if(window.confirm('將載入最新已儲存的資料，取代本頁尚未送出的修改。是否繼續？'))loadRegistration();});
   window.addEventListener('beforeunload',event=>{if(dirty||saving){event.preventDefault();event.returnValue='';}});
   try{token=extractToken(JSON.parse($('bootstrap').textContent||'{}').token);}catch(_){token='';}
+  if(!token&&typeof window.location!=='undefined')token=extractToken(window.location.href);
   if(token)loadRegistration();else{loadParticipantOptions();}
 })();
 </script>
