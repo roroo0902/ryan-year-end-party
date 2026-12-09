@@ -40,8 +40,8 @@
         <div id="stay-counts" hidden><div class="count-grid"><label for="stay-adults">成人<input id="stay-adults" type="number" min="0" max="20" step="1" inputmode="numeric" placeholder="人數"></label><label for="stay-children">兒童<input id="stay-children" type="number" min="0" max="20" step="1" inputmode="numeric" value="0"></label><label for="stay-infants">嬰兒<input id="stay-infants" type="number" min="0" max="20" step="1" inputmode="numeric" value="0"></label></div><p id="stay-total" class="count-total" aria-live="polite">請填寫住宿人數</p><p class="help">嬰兒也需要計入人數。兒童／嬰兒分類及計價方式，將依飯店方案再確認。</p><div class="divider"></div><div class="row-two"><div><label class="field-label" for="cribs">嬰兒床數量</label><input id="cribs" type="number" min="0" max="5" step="1" inputmode="numeric" value="0"><p id="crib-hint" class="field-note" hidden>原登記有嬰兒床需求，請核對床數。</p></div><div><label class="field-label" for="bed-needs">床位需求 <em>選填</em></label><input id="bed-needs" class="text-input" maxlength="500" placeholder="例如：兩小床、需加床"><p class="help">需求會交由主辦人與飯店確認，填寫不代表已保留。</p></div></div></div>
         <div id="stay-pending" class="muted-box">沒關係，可以先填「還在確認」，之後回到首頁選擇自己的姓名再修改。</div>
       </section>
-      <section class="card"><div class="section-head"><div><h2>用餐安排</h2><p>請依各餐實際參加人數填寫。</p></div><span class="section-no">02</span></div><div id="meal-fields"></div><div id="no-meals" class="muted-box" hidden>餐別尚未開放填寫。可先完成其他資料，主辦人設定餐別後，再用這份連結補上。</div></section>
-      <section id="hotpot-section" class="card" hidden><div class="section-head"><div><h2 id="hotpot-title">鴛鴦鍋物點餐</h2><p id="hotpot-date" hidden></p></div><span class="section-no">03</span></div>
+      <section id="meals-section" class="card" hidden><div class="section-head"><div><h2>用餐安排</h2><p>請依各餐實際參加人數填寫。</p></div><span class="section-no">02</span></div><div id="meal-fields"></div></section>
+      <section id="hotpot-section" class="card" hidden><div class="section-head"><div><h2 id="hotpot-title">鴛鴦鍋物點餐</h2><p id="hotpot-date" hidden></p></div><span id="hotpot-section-number" class="section-no">02</span></div>
         <p id="hotpot-note" class="notice" hidden></p>
         <div class="hotpot-room"><strong id="hotpot-room-label"></strong><p id="hotpot-room-members" hidden></p><p id="hotpot-room-reminder"></p></div>
         <fieldset style="border:0;padding:0;margin:0"><legend class="field-label">這一組是否需要鍋物餐點？</legend><div class="choices"><label class="choice"><input type="radio" name="hotpot" value="yes"><span>需要訂餐</span></label><label class="choice"><input type="radio" name="hotpot" value="no"><span>不訂餐</span></label><label class="choice"><input type="radio" name="hotpot" value="undecided" checked><span>還在確認</span></label></div></fieldset>
@@ -206,7 +206,7 @@ function partyRequestId() {
     [['staple','rice','noodles'],['meat','beef','pork']].forEach(([kind,first,second])=>{const a=$('hotpot-'+first).value,b=$('hotpot-'+second).value,total=a===''||b===''?null:Number(a)+Number(b);const target=$('hotpot-'+kind+'-total');target.textContent=(kind==='staple'?'主食':'肉盤')+'合計 '+(total==null?'待填':total+' 份')+(servings==null?'':'／本組 '+servings+' 份');target.classList.toggle('mismatch',yes&&servings!=null&&total!==servings);});
   }
   function renderHotpot(saved) {
-    const config=hotpotConfig(),enabled=hotpotEnabled();$('hotpot-section').hidden=!enabled;$('extra-section-number').textContent=enabled?'04':'03';
+    const config=hotpotConfig(),enabled=hotpotEnabled(),mealCount=activeMeals().length?1:0;$('hotpot-section').hidden=!enabled;$('hotpot-section-number').textContent=String(2+mealCount).padStart(2,'0');$('extra-section-number').textContent=String(2+mealCount+(enabled?1:0)).padStart(2,'0');
     const hp=saved||{};setSelected('hotpot',hp.attendance||'undecided');
     $('hotpot-servings').value=hp.servings!=null?hp.servings:'';
     ['rice','noodles','beef','pork'].forEach(key=>{$('hotpot-'+key).value=hp[key]!=null?hp[key]:0;$('hotpot-'+key+'-label').textContent=hotpotLabel(key==='rice'||key==='noodles'?'staples':'meats',key);});
@@ -221,8 +221,7 @@ function partyRequestId() {
     (config.broths||[]).forEach(option=>{const label=el('label','hotpot-choice'),input=el('input');input.type='checkbox';input.name='hotpot-broth';input.value=option.id;input.checked=Array.isArray(hp.broths)&&hp.broths.includes(option.id);label.append(input,el('span','',option.label));$('hotpot-broth-options').append(label);});
   }
   function renderMeals(registration) {
-    replaceContents($('meal-fields')); $('no-meals').hidden = activeMeals().length > 0;
-    $('no-meals').textContent=hotpotEnabled()?'其他餐別尚未開放填寫，請先完成下方的鍋物點餐與其他資料。':'餐別尚未開放填寫。可先完成其他資料，主辦人設定餐別後，再用這份連結補上。';
+    replaceContents($('meal-fields')); $('meals-section').hidden = activeMeals().length === 0;
     activeMeals().forEach((meal,index) => {
       const saved = (registration && registration.meals || []).find(item => item.id === meal.id);
       const block=el('div','meal-block'), title=el('h3','',meal.label), meta=el('p','meal-meta',[meal.date,meal.note].filter(Boolean).join(' · ')); block.append(title,meta);
@@ -305,7 +304,6 @@ function partyRequestId() {
     const rows=[]; rows.push(['聯絡人',data.group.name]); rows.push(['住宿安排',p.stay==='yes' ? '需要住宿，共 '+totalCount(p)+' 人\n'+countSummary(p) : p.stay==='no' ? '不住宿' : '還在確認']);
     if(p.stay==='yes'){rows.push(['嬰兒床',p.cribs+' 床']); if(p.bedNeeds)rows.push(['床位需求',p.bedNeeds]);}
     for(const meal of activeMeals()){const m=(p.meals||[]).find(item=>item.id===meal.id); rows.push([meal.label,!m ? '尚未填寫' : m.attendance==='yes' ? '參加，共 '+totalCount(m)+' 人\n'+countSummary(m) : decisionLabel(m.attendance)]);}
-    if(!activeMeals().length) rows.push(['用餐安排',hotpotEnabled()?'其他餐別尚未開放填寫':'餐別尚未開放填寫，之後可再補上']);
     const hp=p.hotpot||(!hotpotEnabled()&&data.registration&&data.registration.hotpot);
     if(hp){rows.push([hotpotEnabled()?'鍋物訂餐':'鍋物（保留先前回覆）',hp.attendance==='yes'?'本組需要 '+hp.servings+' 份':hp.attendance==='no'?'本組不訂餐':'還在確認']);if(hp.attendance==='yes'){rows.push(['鍋物湯底',(hp.broths||[]).map(id=>hotpotLabel('broths',id)).join('＋')]);rows.push(['鍋物主食',hotpotLabel('staples','rice')+' '+hp.rice+' 份／'+hotpotLabel('staples','noodles')+' '+hp.noodles+' 份']);rows.push(['鍋物肉盤',hotpotLabel('meats','beef')+' '+hp.beef+' 份／'+hotpotLabel('meats','pork')+' '+hp.pork+' 份']);}}
     [['guests','同行與年齡'],['diet','餐食需求'],['contact','聯絡方式'],['notes','其他備註']].forEach(([key,label])=>{if(p[key])rows.push([label,p[key]]);});

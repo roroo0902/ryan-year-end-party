@@ -115,7 +115,8 @@ async function openPerson(h,id,version=0,payload=null,configChanges={}){h.get('p
   assert.equal(hp.get('hotpot-section').hidden,false);
   assert.equal(hp.radios.hotpot.find(r=>r.checked).value,'undecided');
   assert.equal(hp.get('hotpot-servings').value,'');
-  assert.match(hp.get('no-meals').textContent,/其他餐別/);
+  assert.equal(hp.get('meals-section').hidden,true);
+  assert.equal(hp.get('hotpot-section-number').textContent,'02');
   assert.match(hp.get('hotpot-room-label').textContent,/暫編房間：R01/);
   assert.match(hp.get('hotpot-room-members').textContent,/測試甲、測試乙/);
   assert.match(hp.get('hotpot-room-reminder').textContent,/同房共用一鍋/);
