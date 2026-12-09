@@ -11,16 +11,24 @@ function doGet(e) {
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
-function getRegistration(token) {
+/** Name selection is intentionally public; it identifies a record, not a person. */
+function getParticipantOptions() {
+  return api_(function() {
+    const ss=spreadsheet_(), enabledIds=enabledParticipantIds_(ss);
+    return {ok:true,participants:groups_(ss).filter(function(group){return enabledIds.indexOf(group.id)>=0;}).map(function(group){return {id:group.id,name:String(group.values[1])};})};
+  });
+}
+
+function getRegistration(selector) {
   return api_(function() {
     const ss = spreadsheet_();
-    const group = authenticate_(ss, token);
+    const group = participant_(ss, selector);
     const record = record_(ss, group.id);
     return {ok:true,group:{id:group.id,name:String(group.values[1]),originalLabel:String(group.values[2]),originalCount:Number(group.values[3]),cribRequested:Number(group.values[4]) || 0},config:config_(ss),registration:record.payload,version:record.version};
   });
 }
 
-function saveRegistration(token, requestId, expectedVersion, payload, expectedConfigVersion) {
+function saveRegistration(selector, requestId, expectedVersion, payload, expectedConfigVersion) {
   return api_(function() {
     if (!/^[A-Za-z0-9_-]{16,80}$/.test(String(requestId || ''))) fail_('VALIDATION','送出識別碼無效，請重新整理後再試。');
     if (!Number.isSafeInteger(expectedVersion) || expectedVersion < 0) fail_('VALIDATION','資料版本無效，請重新載入。');
@@ -28,7 +36,7 @@ function saveRegistration(token, requestId, expectedVersion, payload, expectedCo
     if (!lock.tryLock(3000)) fail_('BUSY','目前正在儲存其他回覆，請稍後重試。');
     try {
       const ss = spreadsheet_();
-      const group = authenticate_(ss,token);
+      const group = participant_(ss,selector);
       const previous = record_(ss,group.id);
       const config = config_(ss);
       // A retry repairs a previously interrupted display write, even after closure.
@@ -79,15 +87,31 @@ function groups_(ss) {
     seen[group.id]=true; return true;
   });
 }
-function group_(ss,id) { const group=groups_(ss).find(function(x){return x.id===id;}); if(!group) fail_('ACCESS_DENIED','填寫連結無效或已停用，請向負責人索取專屬連結。'); return group; }
+function group_(ss,id) { const group=groups_(ss).find(function(x){return x.id===id;}); if(!group) fail_('ACCESS_DENIED','這個姓名目前未開放填寫，請重新選擇或聯絡負責人。'); return group; }
 function sha_(text) { return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,text,Utilities.Charset.UTF_8).map(function(b){return ('0'+((b+256)%256).toString(16)).slice(-2);}).join(''); }
 function equal_(a,b) { let diff=a.length^b.length; for(let i=0;i<Math.max(a.length,b.length);i++) diff|=(a.charCodeAt(i)||0)^(b.charCodeAt(i)||0); return diff===0; }
 function enabled_(value) { return value===true || value===1 || /^(是|true|yes|1)$/i.test(String(value || '').trim()); }
-function authenticate_(ss,token) {
-  if(typeof token!=='string' || !/^[a-f0-9]{64}$/.test(token)) fail_('ACCESS_DENIED','請使用負責人提供的專屬填寫連結。');
-  const hash=sha_(token);
+function enabledParticipantIds_(ss) {
+  const ids=[];
+  rows_(sheet_(ss,PARTY_.invites),2,1,3).forEach(function(row){
+    if(!enabled_(row[2])) return;
+    const id=String(row[0] || '');
+    if(!/^G[0-9]{2,4}$/.test(id) || ids.indexOf(id)>=0) fail_('CONFIGURATION','開放填寫的名單識別碼需要管理者確認。');
+    ids.push(id);
+  });
+  return ids;
+}
+function participant_(ss,selector) {
+  if(typeof selector!=='string') fail_('ACCESS_DENIED','請先從名單選擇姓名。');
+  if(/^G[0-9]{2,4}$/.test(selector)) {
+    if(enabledParticipantIds_(ss).indexOf(selector)<0) fail_('ACCESS_DENIED','這個姓名目前未開放填寫，請重新選擇或聯絡負責人。');
+    return group_(ss,selector);
+  }
+  // Previously distributed private links remain usable; they are no longer required.
+  if(!/^[a-f0-9]{64}$/.test(selector)) fail_('ACCESS_DENIED','請先從名單選擇姓名。');
+  const hash=sha_(selector);
   const matches=rows_(sheet_(ss,PARTY_.invites),2,1,3).filter(function(row){return enabled_(row[2]) && equal_(String(row[1]),hash);});
-  if(matches.length!==1) fail_('ACCESS_DENIED','填寫連結無效或已停用，請向負責人索取專屬連結。');
+  if(matches.length!==1) fail_('ACCESS_DENIED','這份連結無效或已停用，請從姓名選單重新開始。');
   return group_(ss,String(matches[0][0]));
 }
 function record_(ss,id) {
