@@ -166,7 +166,7 @@ function validatePayload(payload, hotpotConfig) {
     const roomId=String(data.group.roomId||''),members=Array.isArray(data.group.roomMembers)?data.group.roomMembers.filter(name=>typeof name==='string'&&name):[];
     $('hotpot-room-label').textContent=roomId?'暫編房間：'+roomId+'（非飯店實際房號）':'暫編房間：待安排';
     $('hotpot-room-members').textContent='同房登記：'+members.join('、');$('hotpot-room-members').hidden=members.length<2;
-    $('hotpot-room-reminder').textContent=!roomId?'房間尚未安排，仍可先填本組餐份；房間與湯底將由主辦人確認。':members.length>1?'同房共用一鍋，請先協調兩種相同湯底。若各組選擇不同，將標記待協調，不會覆蓋彼此的選擇。':'每房共用一鍋，請選擇兩種不同湯底。餐份只填本組實際需要的數量。';
+    $('hotpot-room-reminder').textContent=!roomId?'房間尚未安排，仍可先填本組餐份；房間與湯底將由主辦人確認。':members.length>1?'同房共用一鍋，請與同房者選擇一致的兩種湯底（口味不可重複）。若各組選擇不同，將標記待協調，不會覆蓋彼此的選擇。':'每房共用一鍋，請選擇兩種不同湯底。餐份只填本組實際需要的數量。';
     (config.broths||[]).forEach(option=>{const label=el('label','hotpot-choice'),input=el('input');input.type='checkbox';input.name='hotpot-broth';input.value=option.id;input.checked=Array.isArray(hp.broths)&&hp.broths.includes(option.id);label.append(input,el('span','',option.label));$('hotpot-broth-options').append(label);});
   }
   function renderMeals(registration) {
