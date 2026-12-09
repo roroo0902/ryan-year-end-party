@@ -50,7 +50,7 @@ function portalHarness(initialHash = '') {
   const location = {pathname:'/party/', search:'', hash:initialHash};
   function element(id) {
     if (!elements.has(id)) elements.set(id, {
-      hidden: ['app-panel','access-error','frame-help'].includes(id),
+      hidden: ['portal-error','frame-help','full-screen-link'].includes(id),
       value:'', textContent:'', srcWrites:0, events:{},
       addEventListener(name, fn) { this.events[name] = fn; },
       removeAttribute(name) { delete this[name]; },
@@ -72,23 +72,26 @@ function portalHarness(initialHash = '') {
   return {element,location,prompts,navigate(hash){location.hash=hash;events.hashchange();},confirm(value){confirmResult=value;}};
 }
 const portal = portalHarness();
-assert.equal(portal.element('app-panel').hidden, true);
+assert.equal(portal.element('registration-frame').src, 'https://script.google.com/macros/s/example/exec');
+portal.confirm(true);
 portal.navigate('#token='+token);
 assert.equal(portal.element('app-panel').hidden, false);
 assert.equal(portal.element('registration-frame').src.endsWith('?invite='+token), true);
-assert.equal(portal.prompts.length, 0);
+assert.equal(portal.prompts.length, 1);
 const firstWrites = portal.element('registration-frame').srcWrites;
 portal.navigate('#token='+token);
 assert.equal(portal.element('registration-frame').srcWrites, firstWrites);
 const otherToken = 'b'.repeat(64);
+portal.confirm(false);
 portal.navigate('#token='+otherToken);
 assert.equal(portal.location.hash, '#token='+token);
 assert.equal(portal.element('registration-frame').srcWrites, firstWrites);
-assert.equal(portal.prompts.length, 1);
+assert.equal(portal.prompts.length, 2);
 portal.confirm(true);
 portal.navigate('#invite='+otherToken);
 assert.equal(portal.location.hash, '#token='+otherToken);
 assert.equal(portal.element('registration-frame').src.endsWith('?invite='+otherToken), true);
+portal.confirm(false);
 portal.navigate('#token=invalid');
 assert.equal(portal.location.hash, '#token='+otherToken);
 assert.equal(portal.element('app-panel').hidden, false);
@@ -97,11 +100,12 @@ portal.navigate('');
 assert.equal(portal.location.hash, '#token='+otherToken);
 portal.confirm(true);
 portal.navigate('');
-assert.equal(portal.element('app-panel').hidden, true);
-assert.equal(portal.element('welcome').hidden, false);
+assert.equal(portal.element('registration-frame').src, 'https://script.google.com/macros/s/example/exec');
 assert.equal(portal.location.hash, '');
-assert.equal(portalHarness('#token='+token).element('app-panel').hidden, false);
+assert.equal(portalHarness('#token='+token).element('registration-frame').src.endsWith('?invite='+token), true);
 const invalidPortal = portalHarness('#token=invalid');
-assert.equal(invalidPortal.element('access-error').hidden, false);
-assert.equal(invalidPortal.element('app-panel').hidden, true);
-console.log('Frontend checks passed: syntax, input rules, configuration reload, same-page invitation navigation, cancellation and form preservation.');
+assert.equal(invalidPortal.element('registration-frame').src, 'https://script.google.com/macros/s/example/exec');
+assert.doesNotMatch(html, /id="access-code"|專屬連結／填寫代碼/);
+assert.match(html, /id="participant-select"/);
+assert.match(html, /此入口不驗證身分/);
+console.log('Frontend checks passed: syntax, input rules, name-entry markup, default form load, legacy links, cancellation and form preservation.');

@@ -1,89 +1,46 @@
 'use strict';
 (function () {
   const $ = (id) => document.getElementById(id);
-  let activeToken = '';
+  let activeToken = '', launched = false;
   function restoreActiveLocation() {
     history.replaceState(null, '', location.pathname + location.search + (activeToken ? '#token=' + activeToken : ''));
-  }
-  function showEntry() {
-    activeToken = '';
-    $('registration-frame').removeAttribute('src');
-    $('app-panel').hidden = true;
-    $('welcome').hidden = false;
-    $('portal-footer').hidden = false;
-    $('invite-code').value = '';
-    $('access-error').hidden = true;
-    restoreActiveLocation();
-    $('invite-code').focus();
-  }
-  function tokenFrom(value) {
-    const raw = String(value || '').trim();
-    if (/^[a-f0-9]{64}$/.test(raw)) return raw;
-    try {
-      const url = new URL(raw);
-      if (url.protocol !== 'https:') return '';
-      const params = new URLSearchParams(url.hash.slice(1));
-      const token = params.get('token') || params.get('invite') || url.searchParams.get('invite') || '';
-      return /^[a-f0-9]{64}$/.test(token) ? token : '';
-    } catch (_) { return ''; }
   }
   function launch(token) {
     const endpoint = String(window.PARTY_CONFIG && window.PARTY_CONFIG.webAppUrl || '');
     if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint)) {
-      $('access-error').textContent = '填寫頁面正在準備中，請稍後再開啟，或聯絡主辦人。';
-      $('access-error').hidden = false;
+      $('portal-error').textContent = '填寫頁面正在準備中，請稍後再開啟，或聯絡主辦人。';
+      $('portal-error').hidden = false;
+      $('frame-status').textContent = '填寫頁面準備中';
+      $('registration-frame').hidden = true;
       return;
     }
-    const url = endpoint + '?invite=' + encodeURIComponent(token);
+    const url = endpoint + (token ? '?invite=' + encodeURIComponent(token) : '');
     activeToken = token;
+    launched = true;
     restoreActiveLocation();
-    $('access-error').hidden = true;
-    $('welcome').hidden = true;
-    $('portal-footer').hidden = true;
-    $('app-panel').hidden = false;
+    $('portal-error').hidden = true;
+    $('registration-frame').hidden = false;
     $('frame-help').hidden = true;
-    $('frame-status').textContent = '正在開啟專屬填寫頁面…';
+    $('frame-status').textContent = token ? '正在開啟填寫資料…' : '正在開啟姓名選單…';
     $('full-screen-link').href = url;
+    $('full-screen-link').hidden = false;
     $('registration-frame').src = url;
     $('registration-frame').onload = function () {
-      $('frame-status').textContent = '請在下方完成回填';
+      $('frame-status').textContent = '請選擇自己的姓名，再完成回填';
       $('frame-help').hidden = false;
     };
-    window.setTimeout(function () { if (!$('app-panel').hidden) $('frame-help').hidden = false; }, 12000);
+    window.setTimeout(function () { if (launched) $('frame-help').hidden = false; }, 12000);
   }
-  $('access-form').addEventListener('submit', function (event) {
-    event.preventDefault();
-    const token = tokenFrom($('invite-code').value);
-    if (!token) {
-      $('access-error').textContent = '請貼上完整的專屬連結或64碼填寫代碼。若尚未收到，請向主辦人索取。';
-      $('access-error').hidden = false;
-      return;
-    }
-    $('access-error').hidden = true;
-    launch(token);
-  });
-  $('change-code').addEventListener('click', function () {
-    if (!window.confirm('離開填寫頁面後，尚未送出的內容將不會保留。確定更換代碼？')) return;
-    showEntry();
-  });
   function syncLocationInvite() {
     const params = new URLSearchParams(location.hash.slice(1));
-    const requested = params.get('token') || params.get('invite') || '';
-    if (requested === activeToken) return;
-    if (requested && !/^[a-f0-9]{64}$/.test(requested)) {
-      if (activeToken) restoreActiveLocation();
-      else {
-        $('access-error').textContent = '這個填寫連結的格式不完整，請重新複製主辦人提供的連結。';
-        $('access-error').hidden = false;
-      }
-      return;
-    }
-    if (activeToken && !window.confirm('即將離開目前的填寫頁面，尚未送出的內容將不會保留。確定繼續？')) {
+    const raw = params.get('token') || params.get('invite') || '';
+    const requested = /^[a-f0-9]{64}$/.test(raw) ? raw : '';
+    if (launched && requested === activeToken) { restoreActiveLocation(); return; }
+    if (launched && !window.confirm('即將離開目前的填寫頁面，尚未送出的內容將不會保留。確定繼續？')) {
       restoreActiveLocation();
       return;
     }
-    if (requested) launch(requested);
-    else if (activeToken) showEntry();
+    launch(requested);
   }
   window.addEventListener('hashchange', syncLocationInvite);
   syncLocationInvite();
