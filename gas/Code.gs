@@ -11,6 +11,36 @@ function doGet(e) {
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
+/** JSON transport for the static website. No dynamic function dispatch or JSONP. */
+function doPost(e) {
+  const result=api_(function() {
+    const data=e && e.postData;
+    if(!data || typeof data.contents!=='string' || !data.contents.trim()) fail_('BAD_REQUEST','請求內容不完整，請重新載入後再試。');
+    const body=data.contents,maxBytes=65536;
+    if(body.length>maxBytes || Number(e.contentLength)>maxBytes || Number(data.length)>maxBytes || Utilities.newBlob(body,'text/plain').getBytes().length>maxBytes) fail_('BAD_REQUEST','請求內容過長，請縮短填寫內容後再試。');
+    const type=String(data.type || '').split(';')[0].trim().toLowerCase();
+    if(type!=='text/plain' && type!=='application/json') fail_('BAD_REQUEST','請求格式不正確，請重新載入後再試。');
+    let request;
+    try {request=JSON.parse(body);} catch(error) {fail_('BAD_REQUEST','請求內容不是有效的資料格式，請重新載入後再試。');}
+    if(!request || typeof request!=='object' || Array.isArray(request) || Object.keys(request).some(function(key){return key!=='action' && key!=='args';}) || typeof request.action!=='string' || !Array.isArray(request.args)) fail_('BAD_REQUEST','請求格式不正確，請重新載入後再試。');
+    const args=request.args;
+    switch(request.action) {
+      case 'getParticipantOptions':
+        if(args.length!==0) fail_('BAD_REQUEST','姓名選單請求格式不正確。');
+        return getParticipantOptions();
+      case 'getRegistration':
+        if(args.length!==1 || typeof args[0]!=='string') fail_('BAD_REQUEST','回填資料請求格式不正確。');
+        return getRegistration(args[0]);
+      case 'saveRegistration':
+        if(args.length!==5 || typeof args[0]!=='string' || typeof args[1]!=='string' || typeof args[2]!=='number' || !args[3] || typeof args[3]!=='object' || Array.isArray(args[3]) || typeof args[4]!=='string') fail_('BAD_REQUEST','儲存請求格式不正確，請重新載入後再試。');
+        return saveRegistration(args[0],args[1],args[2],args[3],args[4]);
+      default:
+        fail_('ACTION_NOT_ALLOWED','不支援這項操作，請使用正式填寫頁面。');
+    }
+  });
+  return ContentService.createTextOutput(JSON.stringify(result)).setMimeType(ContentService.MimeType.JSON);
+}
+
 /** Name selection is intentionally public; it identifies a record, not a person. */
 function getParticipantOptions() {
   return api_(function() {
