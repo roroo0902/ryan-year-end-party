@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#173c39">
+  <title>瑞恩中醫｜尾牙用餐與住宿回填</title>
+  <link rel="stylesheet" href="assets/portal.css">
+  <script src="config.js" defer></script>
+  <script src="assets/portal.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="./" aria-label="回到填寫入口"><span class="mark">瑞</span><span>瑞恩中醫 <small>YEAR-END GATHERING</small></span></a><span class="topnote">用餐與住宿回填</span></header>
+  <main>
+    <section id="welcome" class="welcome">
+      <div class="eyebrow"><span></span> 留一個位置，好好相聚</div>
+      <h1>尾牙，<br>一起好好聚一聚。</h1>
+      <p class="lead">填下用餐與住宿安排，<br class="mobile-break">讓每一份期待，都有舒適的位置。</p>
+      <div class="intro-grid"><div><span>01</span><strong>確認用餐</strong><p>各餐人數分開填寫</p></div><div><span>02</span><strong>安排住宿</strong><p>記下同行與床位需求</p></div><div><span>03</span><strong>核對送出</strong><p>完成後仍可再次修改</p></div></div>
+      <section class="entry-card" aria-labelledby="entry-title">
+        <div class="entry-icon" aria-hidden="true">↗</div><div class="entry-body"><h2 id="entry-title">開啟你的專屬回填</h2><p>請使用主辦人提供的專屬連結，或在下方貼上填寫代碼。</p>
+        <form id="access-form"><label for="invite-code">專屬連結／填寫代碼</label><div class="input-line"><input id="invite-code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="貼上連結或代碼" required><button type="submit">開始填寫 <span aria-hidden="true">→</span></button></div></form><p id="access-error" class="error" role="alert" hidden></p></div>
+      </section>
+      <p class="privacy-note">這份連結僅供你的報名組別使用，請妥善保留。<br>飯店、日期及餐別更新後，會顯示在填寫頁面。</p>
+    </section>
+    <section id="app-panel" class="app-panel" hidden>
+      <div class="frame-tools"><span id="frame-status" role="status">正在開啟專屬填寫頁面…</span><div><a id="full-screen-link" target="_blank" rel="noopener noreferrer">全螢幕開啟 ↗</a><button id="change-code" type="button">更換代碼</button></div></div>
+      <p id="frame-help" class="frame-help" hidden>如果頁面沒有出現，或手機內建瀏覽器無法操作，請點「全螢幕開啟」，也可改用 Safari 或 Chrome 開啟專屬連結。</p>
+      <iframe id="registration-frame" title="尾牙用餐與住宿專屬填寫表" referrerpolicy="no-referrer"></iframe>
+    </section>
+  </main>
+  <footer id="portal-footer">瑞恩中醫 · 把相聚的細節，安排得剛剛好。</footer>
+</body>
+</html>
