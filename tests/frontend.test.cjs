@@ -37,6 +37,22 @@ assert.throws(() => h.validatePayload({...base,meals:[{id:'meal1',attendance:'ye
 assert.throws(() => h.validatePayload({...base,meals:[{id:'meal1',attendance:'yes',adults:20,children:1,infants:0}],guests:'兒童 5 歲'}));
 assert.throws(() => h.validatePayload({...base,stay:'no',adults:0,meals:[{id:'meal1',attendance:'yes',adults:1,children:1,infants:0}]}));
 assert.equal(h.validatePayload({...base,stay:'undecided',adults:null,children:null,infants:null,cribs:null}).adults, null);
+const hotpotConfig={enabled:true,broths:[{id:'spicy'},{id:'pickled'},{id:'tomato'},{id:'kombu'}]};
+const hotpot={attendance:'yes',servings:2,broths:['kombu','spicy'],rice:1,noodles:1,beef:2,pork:0};
+assert.equal(h.validateHotpot(hotpot,hotpotConfig),hotpot);
+assert.throws(()=>h.validatePayload(base,hotpotConfig));
+assert.throws(()=>h.validateHotpot({...hotpot,servings:0},hotpotConfig));
+assert.throws(()=>h.validateHotpot({...hotpot,servings:21},hotpotConfig));
+assert.throws(()=>h.validateHotpot({...hotpot,broths:['kombu']},hotpotConfig));
+assert.throws(()=>h.validateHotpot({...hotpot,broths:['kombu','kombu']},hotpotConfig));
+assert.throws(()=>h.validateHotpot({...hotpot,broths:['kombu','unknown']},hotpotConfig));
+assert.throws(()=>h.validateHotpot({...hotpot,broths:['kombu','spicy','tomato']},hotpotConfig));
+assert.throws(()=>h.validateHotpot({...hotpot,rice:0},hotpotConfig));
+assert.throws(()=>h.validateHotpot({...hotpot,pork:1},hotpotConfig));
+assert.throws(()=>h.validateHotpot({...hotpot,rice:0.5,noodles:1.5},hotpotConfig));
+assert.equal(h.validateHotpot({attendance:'undecided',servings:null,broths:[],rice:null,noodles:null,beef:null,pork:null},hotpotConfig).servings,null);
+assert.equal(h.validateHotpot({attendance:'no',servings:0,broths:[],rice:0,noodles:0,beef:0,pork:0},hotpotConfig).servings,0);
+assert.equal(h.validateHotpot(undefined,{enabled:false}),undefined);
 assert.match(html, /CONFIG_CHANGED/);
 assert.doesNotMatch(html, /localStorage|sessionStorage|innerHTML\s*=/);
 

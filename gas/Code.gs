@@ -1,5 +1,5 @@
 /** Private workbook ID and deployment settings belong in Script Properties. */
-const PARTY_ = Object.freeze({main:'名單與回填', config:'活動設定', raw:'_回覆資料', invites:'_邀請', audit:'修改紀錄', meals:'用餐明細', pages:'https://roroo0902.github.io/ryan-year-end-party/'});
+const PARTY_ = Object.freeze({main:'名單與回填', config:'活動設定', raw:'_回覆資料', invites:'_邀請', audit:'修改紀錄', meals:'用餐明細', hotpot:'鍋物點餐明細', pages:'https://roroo0902.github.io/ryan-year-end-party/'});
 
 function doGet(e) {
   const token = String(e && e.parameter && e.parameter.invite || '');
@@ -24,7 +24,9 @@ function getRegistration(selector) {
     const ss = spreadsheet_();
     const group = participant_(ss, selector);
     const record = record_(ss, group.id);
-    return {ok:true,group:{id:group.id,name:String(group.values[1]),originalLabel:String(group.values[2]),originalCount:Number(group.values[3]),cribRequested:Number(group.values[4]) || 0},config:config_(ss),registration:record.payload,version:record.version};
+    const roomId=String(group.values[5] || '');
+    const members=roomId ? groups_(ss).filter(function(item){return String(item.values[5] || '')===roomId;}).map(function(item){return String(item.values[1]);}) : [String(group.values[1])];
+    return {ok:true,group:{id:group.id,name:String(group.values[1]),originalLabel:String(group.values[2]),originalCount:Number(group.values[3]),cribRequested:Number(group.values[4]) || 0,roomId:roomId,roomMembers:members},config:config_(ss),registration:record.payload,version:record.version};
   });
 }
 
@@ -47,7 +49,7 @@ function saveRegistration(selector, requestId, expectedVersion, payload, expecte
       }
       if (previous.version !== expectedVersion) fail_('CONFLICT','這組資料已在其他頁面更新，請重新載入最新回覆後再修改。');
       if (!config.open) fail_('CLOSED','目前已停止回填；如需修改，請聯絡活動負責人。');
-      if (typeof expectedConfigVersion!=='string' || !equal_(config.version,expectedConfigVersion)) fail_('CONFIG_CHANGED','飯店、日期或餐別設定已更新，請重新載入後確認再送出。');
+      if (typeof expectedConfigVersion!=='string' || !equal_(config.version,expectedConfigVersion)) fail_('CONFIG_CHANGED','飯店、日期、餐別或房間安排已更新，請重新載入後確認再送出。');
       const normalized = normalize_(payload,config,previous.payload);
       const next = {version:previous.version+1,payload:normalized,requestId:String(requestId),updatedAt:new Date().toISOString()};
       const raw = sheet_(ss,PARTY_.raw);
@@ -142,9 +144,21 @@ function config_(ss) {
   const deadline=deadlineTime_(values.deadline);
   if(deadline!==null && !Number.isFinite(deadline)) fail_('CONFIGURATION','回填截止日需要管理者確認。');
   const meals=mealDefinitions_(ss).filter(function(meal){return meal.enabled;}).map(function(meal){return {id:meal.id,label:meal.label,date:meal.date,note:meal.note};});
-  const result={title:String(values.activity_title || '瑞恩中醫｜尾牙用餐與住宿回填'),hotelName:String(values.hotel_name || ''),checkinDate:dateText_(values.checkin_date),checkoutDate:dateText_(values.checkout_date),deadline:dateText_(values.deadline),open:enabled_(values.registration_open) && (deadline===null || Date.now()<=deadline),notice:String(values.notice || ''),meals:meals};
-  result.version=sha_(JSON.stringify(result));
+  const result={title:String(values.activity_title || '瑞恩中醫｜尾牙用餐與住宿回填'),hotelName:String(values.hotel_name || ''),checkinDate:dateText_(values.checkin_date),checkoutDate:dateText_(values.checkout_date),deadline:dateText_(values.deadline),open:enabled_(values.registration_open) && (deadline===null || Date.now()<=deadline),notice:String(values.notice || ''),meals:meals,hotpot:hotpotConfig_(ss)};
+  const assignments=groups_(ss).map(function(group){return [group.id,String(group.values[5] || '')];}).sort(function(a,b){return a[0].localeCompare(b[0]);});
+  result.version=sha_(JSON.stringify({config:result,assignments:assignments}));
   return result;
+}
+function hotpotConfig_(ss) {
+  const values={},sheet=sheet_(ss,PARTY_.config);
+  const height=typeof sheet.getMaxRows==='function'?Math.min(12,Math.max(0,sheet.getMaxRows()-26)):12;
+  if(height) sheet.getRange(27,2,height,2).getValues().forEach(function(row){if(row[0]) values[String(row[0])]=row[1];});
+  return {
+    enabled:enabled_(values.hotpot_enabled),title:String(values.hotpot_title || '鴛鴦鍋物點餐'),date:dateText_(values.hotpot_date),note:String(values.hotpot_note || ''),
+    broths:[{id:'spicy',label:String(values.broth_spicy || '麻辣鍋')},{id:'pickled',label:String(values.broth_pickled || '酸菜白肉鍋')},{id:'tomato',label:String(values.broth_tomato || '田野番茄鍋')},{id:'kombu',label:String(values.broth_kombu || '昆布鍋')}],
+    staples:[{id:'rice',label:String(values.staple_rice || '白飯')},{id:'noodles',label:String(values.staple_noodles || '冬粉')}],
+    meats:[{id:'beef',label:String(values.meat_beef || '小肥牛')},{id:'pork',label:String(values.meat_pork || '梅花豬')}]
+  };
 }
 function mealDefinitions_(ss) {
   return sheet_(ss,PARTY_.config).getRange(20,2,3,5).getValues().map(function(row,i){
@@ -166,7 +180,7 @@ function numbers_(decision,source,label) {
   return counts;
 }
 function normalize_(input,config,previous) {
-  unknownKeys_(input,['stay','adults','children','infants','cribs','bedNeeds','guests','diet','contact','notes','meals']);
+  unknownKeys_(input,['stay','adults','children','infants','cribs','bedNeeds','guests','diet','contact','notes','meals','hotpot']);
   const stay=decision_(input.stay,'住宿意願'), counts=numbers_(stay,input,'住宿');
   const payload={stay:stay,adults:counts.adults,children:counts.children,infants:counts.infants,cribs:stay==='yes'?count_(input.cribs,'嬰兒床',5):stay==='no'?0:null,bedNeeds:text_(input.bedNeeds,'床位需求',500),guests:text_(input.guests,'同行者與年齡',2000),diet:text_(input.diet,'餐食需求',1000),contact:text_(input.contact,'聯絡方式',200),notes:text_(input.notes,'備註',2000),meals:[]};
   if(stay==='yes' && payload.cribs>counts.adults+counts.children+counts.infants) fail_('VALIDATION','嬰兒床數不能超過住宿總人數。');
@@ -183,7 +197,28 @@ function normalize_(input,config,previous) {
   // Historical replies for disabled meals remain saved, but are not displayed as current meals.
   if(previous && Array.isArray(previous.meals)) previous.meals.forEach(function(meal){if(!active[meal.id]) payload.meals.push(meal);});
   if(((counts.children || 0)+(counts.infants || 0)>0 || payload.meals.some(function(meal){return active[meal.id] && (meal.children || 0)+(meal.infants || 0)>0;})) && !payload.guests) fail_('VALIDATION','請補上同行兒童／嬰兒的年齡，方便確認餐食與房間安排。');
+  if(config.hotpot && config.hotpot.enabled) {
+    if(typeof input.hotpot==='undefined') fail_('CONFIG_CHANGED','表單已新增鍋物點餐欄位，請重新載入後確認再送出。');
+    payload.hotpot=normalizeHotpot_(input.hotpot,config.hotpot);
+  }
+  else if(previous && previous.hotpot) payload.hotpot=previous.hotpot;
   return payload;
+}
+function normalizeHotpot_(input,config) {
+  unknownKeys_(input,['attendance','servings','broths','rice','noodles','beef','pork']);
+  const attendance=decision_(input.attendance,'鍋物用餐意願');
+  if(attendance!=='yes') {
+    const value=attendance==='no'?0:null;
+    return {attendance:attendance,servings:value,broths:[],rice:value,noodles:value,beef:value,pork:value};
+  }
+  const servings=count_(input.servings,'本組鍋物餐份',20);
+  if(servings<1) fail_('VALIDATION','參加鍋物用餐時，本組餐份需為 1 至 20 份。');
+  const rice=count_(input.rice,'白飯份數',20),noodles=count_(input.noodles,'冬粉份數',20),beef=count_(input.beef,'小肥牛份數',20),pork=count_(input.pork,'梅花豬份數',20);
+  if(rice+noodles!==servings) fail_('VALIDATION','白飯與冬粉的合計，需等於本組鍋物餐份。');
+  if(beef+pork!==servings) fail_('VALIDATION','小肥牛與梅花豬的合計，需等於本組鍋物餐份。');
+  const valid=config.broths.map(function(item){return item.id;});
+  if(!Array.isArray(input.broths) || input.broths.length!==2 || input.broths[0]===input.broths[1] || input.broths.some(function(id){return typeof id!=='string' || valid.indexOf(id)<0;})) fail_('VALIDATION','請選擇兩種不同的鍋物湯底。');
+  return {attendance:attendance,servings:servings,broths:input.broths.slice().sort(),rice:rice,noodles:noodles,beef:beef,pork:pork};
 }
 function literal_(value) { return typeof value==='string' && /^[\s]*[=+@-]/.test(value) ? "'"+value : value; }
 function displayed_(value,expected) { return value===expected || value===literal_(expected); }
@@ -203,6 +238,22 @@ function writeView_(ss,id,record,config) {
   const formulas=main.getRange(group.row,8,1,13).getFormulas()[0];
   if(String(actual[0])!==id || values.some(function(value,i){return !displayed_(actual[i+6],value);}) || !displayed_(actual[20],mealSummary) || formulas.some(Boolean) || main.getRange(group.row,22).getFormula()) fail_('VERIFY','回覆已收到，但顯示資料尚未核對完成，請保留畫面並重試。');
   writeMeals_(ss,id,record);
+  writeHotpot_(ss,id,record,config);
+}
+function writeHotpot_(ss,id,record,config) {
+  const sheet=ss.getSheetByName(PARTY_.hotpot), hotpot=record.payload.hotpot;
+  if(!sheet) {if((config.hotpot && config.hotpot.enabled) || hotpot) fail_('CONFIGURATION','鍋物點餐資料頁尚未設定完成，請聯絡負責人。');return;}
+  const matches=[];
+  rows_(sheet,6,2,15).forEach(function(row,i){if(String(row[0])===id) matches.push(i+6);});
+  if(matches.length!==1) fail_('CONFIGURATION','鍋物點餐組別識別碼需要管理者確認。');
+  const labels={}; config.hotpot.broths.forEach(function(item){labels[item.id]=item.label;});
+  const words={yes:'參加',no:'不參加',undecided:'未定'};
+  const broths=hotpot && Array.isArray(hotpot.broths)?hotpot.broths:[];
+  const values=[hotpot?words[hotpot.attendance]:'未回填',hotpot && hotpot.servings!=null?hotpot.servings:'',broths[0]?labels[broths[0]]:'',broths[1]?labels[broths[1]]:'',hotpot && hotpot.rice!=null?hotpot.rice:'',hotpot && hotpot.noodles!=null?hotpot.noodles:'',hotpot && hotpot.beef!=null?hotpot.beef:'',hotpot && hotpot.pork!=null?hotpot.pork:'',record.payload.diet,hotpot?record.updatedAt:'',hotpot?record.version:0,broths.join('+')];
+  sheet.getRange(matches[0],5,1,12).setValues([values.map(literal_)]);
+  SpreadsheetApp.flush();
+  const actual=sheet.getRange(matches[0],2,1,15).getValues()[0];
+  if(String(actual[0])!==id || values.some(function(value,i){return !displayed_(actual[i+3],value);}) || sheet.getRange(matches[0],5,1,12).getFormulas()[0].some(Boolean)) fail_('VERIFY','鍋物餐點已收到，但讀回核對尚未完成，請保留畫面並重試。');
 }
 function writeMeals_(ss,id,record) {
   const sheet=sheet_(ss,PARTY_.meals), all=rows_(sheet,6,2,10), words={yes:'參加',no:'不參加',undecided:'未定'};

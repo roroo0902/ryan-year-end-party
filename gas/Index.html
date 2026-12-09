@@ -13,6 +13,9 @@
   <style>
     select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.name-picker{padding:39px 26px 29px}.picker-symbol{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin:0 auto 16px;background:#edf3e8;color:var(--green);font-size:22px}.name-picker h2{font-size:25px}.name-picker>p{margin:9px 0 0;font-size:13px}.participant-select{width:100%;padding:14px 39px 14px 15px;border:1px solid #bfcdbd;border-radius:9px;background:#fff;color:var(--ink);font-size:16px;min-height:53px}.participant-select:disabled{background:#f3f5ef;color:var(--muted)}.picker-status{font-size:11px!important;text-align:left;min-height:21px;margin:7px 0!important}.name-picker .name-notice{max-width:430px;margin:21px auto 0;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.8}.participant-switch{display:flex;justify-content:flex-end;margin:13px 0 0}.participant-switch .link-button{font-size:11px}.participant-switch .link-button:disabled{opacity:.45;cursor:default}.name-picker .link-button{margin-top:13px}@media(max-width:600px){.name-picker{padding:29px 19px 24px}.name-picker h2{font-size:23px}.name-picker>p{font-size:12px}.participant-select{font-size:16px}}
   </style>
+  <style>
+    .hotpot-room{background:#edf2e9;border-radius:9px;padding:12px 14px;margin-bottom:17px;font-size:12px;color:var(--green)}.hotpot-room strong{font-weight:650}.hotpot-room p{font-size:11px;line-height:1.8;color:var(--muted);margin:5px 0 0}.hotpot-choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:10px}.hotpot-choice{position:relative;cursor:pointer}.hotpot-choice input{position:absolute;opacity:0;width:1px;height:1px}.hotpot-choice span{display:flex;align-items:center;justify-content:space-between;gap:9px;border:1px solid #d5dcd2;border-radius:9px;padding:13px 14px;background:#fff;font-size:13px;color:var(--ink)}.hotpot-choice span:after{content:"";width:17px;height:17px;flex-shrink:0;border:1px solid #b9c7b4;border-radius:5px}.hotpot-choice input:checked+span{border-color:var(--green);background:#edf3eb;box-shadow:inset 0 0 0 1px var(--green);font-weight:650}.hotpot-choice input:checked+span:after{content:"✓";display:grid;place-items:center;background:var(--green);border-color:var(--green);color:#fff;font-size:12px}.hotpot-choice input:disabled:not(:checked)+span{opacity:.5}.hotpot-choice input:focus-visible+span{outline:3px solid var(--gold);outline-offset:3px}.hotpot-serving{max-width:180px}.hotpot-pair{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:10px}.hotpot-pair label{font-size:12px;font-weight:550}.hotpot-pair input{margin-top:6px}.hotpot-total{font-size:11px;text-align:right;color:var(--muted);margin:8px 0 0}.hotpot-total.mismatch{color:var(--red)}.hotpot-scope{font-size:12px;color:var(--green);font-weight:600;line-height:1.8;margin:12px 0 0}@media(max-width:600px){.hotpot-choice-grid{gap:8px}.hotpot-choice span{font-size:12px;padding:12px 10px}.hotpot-pair{gap:9px}.hotpot-serving{max-width:none}.hotpot-scope{font-size:11px}}
+  </style>
 </head>
 <body>
 <div class="shell">
@@ -39,7 +42,20 @@
         <div id="stay-pending" class="muted-box">沒關係，可以先填「還在確認」，之後回到首頁選擇自己的姓名再修改。</div>
       </section>
       <section class="card"><div class="section-head"><div><h2>用餐安排</h2><p>請依各餐實際參加人數填寫。</p></div><span class="section-no">02</span></div><div id="meal-fields"></div><div id="no-meals" class="muted-box" hidden>餐別尚未開放填寫。可先完成其他資料，主辦人設定餐別後，再用這份連結補上。</div></section>
-      <section class="card"><div class="section-head"><div><h2>同行與其他需求</h2><p>讓主辦人更方便確認餐點與入住安排。</p></div><span class="section-no">03</span></div>
+      <section id="hotpot-section" class="card" hidden><div class="section-head"><div><h2 id="hotpot-title">鴛鴦鍋物點餐</h2><p id="hotpot-date" hidden></p></div><span class="section-no">03</span></div>
+        <p id="hotpot-note" class="notice" hidden></p>
+        <div class="hotpot-room"><strong id="hotpot-room-label"></strong><p id="hotpot-room-members" hidden></p><p id="hotpot-room-reminder"></p></div>
+        <fieldset style="border:0;padding:0;margin:0"><legend class="field-label">這一組是否需要鍋物餐點？</legend><div class="choices"><label class="choice"><input type="radio" name="hotpot" value="yes"><span>需要訂餐</span></label><label class="choice"><input type="radio" name="hotpot" value="no"><span>不訂餐</span></label><label class="choice"><input type="radio" name="hotpot" value="undecided" checked><span>還在確認</span></label></div></fieldset>
+        <div id="hotpot-details" hidden>
+          <div class="hotpot-serving"><label class="field-label" for="hotpot-servings">本組需要的餐份數</label><input id="hotpot-servings" type="number" min="1" max="20" step="1" inputmode="numeric" placeholder="餐份數"></div>
+          <p class="hotpot-scope">只填自己這一組需要的份數，不要重複填整間房的人數。</p><p class="help">餐份不會自動帶入住宿人數。兒童、嬰兒是否需供餐，請依實際需求填寫；不確定可先選「還在確認」。</p>
+          <div class="divider"></div><fieldset style="border:0;padding:0;margin:0"><legend class="field-label">湯底選擇 <em>每房四選二，請選兩種不同湯底</em></legend><div id="hotpot-broth-options" class="hotpot-choice-grid"></div><p id="hotpot-broth-count" class="help" aria-live="polite">請選擇兩種湯底</p></fieldset>
+          <div class="divider"></div><h3>主食份數</h3><p class="help">每份餐選一份主食，兩項合計需等於本組餐份數。</p><div class="hotpot-pair"><label for="hotpot-rice"><span id="hotpot-rice-label">白飯</span><input id="hotpot-rice" type="number" min="0" max="20" step="1" inputmode="numeric" value="0"></label><label for="hotpot-noodles"><span id="hotpot-noodles-label">冬粉</span><input id="hotpot-noodles" type="number" min="0" max="20" step="1" inputmode="numeric" value="0"></label></div><p id="hotpot-staple-total" class="hotpot-total" aria-live="polite"></p>
+          <div class="divider"></div><h3>肉盤份數</h3><p class="help">每份餐選一份肉盤，兩項合計需等於本組餐份數。</p><div class="hotpot-pair"><label for="hotpot-beef"><span id="hotpot-beef-label">小肥牛</span><input id="hotpot-beef" type="number" min="0" max="20" step="1" inputmode="numeric" value="0"></label><label for="hotpot-pork"><span id="hotpot-pork-label">梅花豬</span><input id="hotpot-pork" type="number" min="0" max="20" step="1" inputmode="numeric" value="0"></label></div><p id="hotpot-meat-total" class="hotpot-total" aria-live="polite"></p>
+          <p class="help">素食、過敏或其他餐食需求，請填在下方「餐食與兒童用品需求」，由主辦人與飯店協調。</p>
+        </div><div id="hotpot-pending" class="muted-box">可先保留「還在確認」，之後再回來補齊鍋物選項。</div>
+      </section>
+      <section class="card"><div class="section-head"><div><h2>同行與其他需求</h2><p>讓主辦人更方便確認餐點與入住安排。</p></div><span id="extra-section-number" class="section-no">03</span></div>
         <label class="field-label" for="guests">同行者與兒童年齡 <em id="guests-label-note">選填；有兒童或嬰兒時請填寫年齡</em></label><textarea id="guests" maxlength="2000" rows="3" placeholder="可每人一行，例如：同行成人 1 位、兒童 5 歲、嬰兒 8 個月"></textarea><p class="help">年齡請以活動當日為準；不需填寫身分證字號或完整出生日期。</p>
         <div class="block-field"><label class="field-label" for="diet">餐食與兒童用品需求 <em>選填</em></label><textarea id="diet" maxlength="1000" rows="2" placeholder="例如：1 位素食、花生過敏、需要兒童餐或兒童椅"></textarea></div>
         <div class="block-field"><label class="field-label" for="contact">方便聯絡的方式 <em>選填</em></label><input id="contact" class="text-input" maxlength="200" autocomplete="off" placeholder="例如：電話，或請透過原有 LINE 聯絡"></div>
@@ -74,7 +90,20 @@ function countValue(value, label, maximum = 20) {
 function countSummary(part) { return '成人 ' + part.adults + ' 人／兒童 ' + part.children + ' 人／嬰兒 ' + part.infants + ' 人'; }
 function totalCount(part) { return Number(part.adults || 0) + Number(part.children || 0) + Number(part.infants || 0); }
 function decisionLabel(value) { return value === 'yes' ? '參加' : value === 'no' ? '不參加' : '還在確認'; }
-function validatePayload(payload) {
+function validateHotpot(hotpot, config) {
+  if (!config || config.enabled !== true) return hotpot;
+  if (!hotpot || typeof hotpot !== 'object' || !['yes','no','undecided'].includes(hotpot.attendance)) throw new Error('請選擇鍋物訂餐安排。');
+  if (hotpot.attendance !== 'yes') return hotpot;
+  const servings=countValue(hotpot.servings,'本組鍋物餐份數');
+  if(servings<1)throw new Error('選擇鍋物訂餐時，本組餐份數至少需要 1 份。');
+  ['rice','noodles','beef','pork'].forEach(key=>countValue(hotpot[key],'鍋物餐點份數'));
+  const validIds=(config.broths||[]).map(option=>option.id);
+  if(!Array.isArray(hotpot.broths)||hotpot.broths.length!==2||new Set(hotpot.broths).size!==2||hotpot.broths.some(id=>!validIds.includes(id)))throw new Error('鍋物湯底請選擇兩種不同的選項。');
+  if(hotpot.rice+hotpot.noodles!==servings)throw new Error('主食份數合計需等於本組鍋物餐份數（'+servings+' 份）。');
+  if(hotpot.beef+hotpot.pork!==servings)throw new Error('肉盤份數合計需等於本組鍋物餐份數（'+servings+' 份）。');
+  return hotpot;
+}
+function validatePayload(payload, hotpotConfig) {
   if (!['yes','no','undecided'].includes(payload.stay)) throw new Error('請選擇住宿安排。');
   if (payload.stay === 'yes' && (totalCount(payload) < 1 || totalCount(payload) > 20)) throw new Error('選擇住宿時，住宿總人數需為 1 至 20 人。');
   if (payload.stay === 'yes' && payload.cribs > totalCount(payload)) throw new Error('嬰兒床數量不能超過住宿總人數。');
@@ -84,6 +113,7 @@ function validatePayload(payload) {
   }
   const hasChildren = (payload.stay === 'yes' && (payload.children > 0 || payload.infants > 0)) || (payload.meals || []).some(m => m.attendance === 'yes' && (m.children > 0 || m.infants > 0));
   if (hasChildren && !String(payload.guests || '').trim()) throw new Error('請在「同行者與兒童年齡」填寫每位兒童或嬰兒的年齡。');
+  validateHotpot(payload.hotpot,hotpotConfig);
   return payload;
 }
 /* pure helpers:end */
@@ -97,6 +127,9 @@ function validatePayload(payload) {
   function scrollTop() { window.scrollTo({top:0,behavior:'smooth'}); }
   function setStep(step) { for (let i=1;i<=3;i++) { $('step-'+i).classList.toggle('active', i===step); if (i===step) $('step-'+i).setAttribute('aria-current','step'); else $('step-'+i).removeAttribute('aria-current'); } }
   function activeMeals() { return data && data.config && Array.isArray(data.config.meals) ? data.config.meals : []; }
+  function hotpotConfig() { return data && data.config && data.config.hotpot || null; }
+  function hotpotEnabled() { const config=hotpotConfig();return !!config&&config.enabled===true; }
+  function hotpotLabel(kind,id) { const config=hotpotConfig(),option=config&&Array.isArray(config[kind])&&config[kind].find(item=>item.id===id); const fallback={spicy:'麻辣鍋',pickled:'酸菜白肉鍋',tomato:'田野番茄鍋',kombu:'昆布鍋',rice:'白飯',noodles:'冬粉',beef:'小肥牛',pork:'梅花豬'};return option&&option.label||fallback[id]||'未確認選項'; }
   function selected(name) { const choice = document.querySelector('input[name="'+name+'"]:checked'); return choice ? choice.value : 'undecided'; }
   function setSelected(name, value) { document.querySelectorAll('input[name="'+name+'"]').forEach(input => { input.checked = input.value === value; }); }
   function updateCounts() {
@@ -107,9 +140,38 @@ function validatePayload(payload) {
     const values = ['adults','children','infants'].map(k => $('stay-'+k).value);
     $('stay-total').textContent = values.every(v => v !== '' && Number.isSafeInteger(Number(v)) && Number(v)>=0) ? '住宿合計 ' + values.reduce((s,v)=>s+Number(v),0) + ' 人' : '請填寫住宿人數';
     activeMeals().forEach((meal,index) => { const yes = selected('meal-'+index) === 'yes'; $('meal-counts-'+index).hidden = !yes; ['adults','children','infants'].forEach(k=>{ const input=$('meal-'+index+'-'+k); input.required=yes; input.disabled=!yes; }); });
+    updateHotpotCounts();
+  }
+  function updateHotpotCounts() {
+    const enabled=hotpotEnabled(),attendance=selected('hotpot'),yes=enabled&&attendance==='yes';
+    $('hotpot-details').hidden=!yes;$('hotpot-pending').hidden=yes;
+    $('hotpot-pending').textContent=attendance==='no'?'已選擇本組不訂鍋物餐點，其他資料仍可照常填寫。':'可先保留「還在確認」，之後再回來補齊鍋物選項。';
+    ['servings','rice','noodles','beef','pork'].forEach(key=>{const input=$('hotpot-'+key);input.disabled=!yes;input.required=yes;});
+    const choices=Array.from($('hotpot-broth-options').querySelectorAll('input[type="checkbox"]'));
+    const picked=choices.filter(input=>input.checked).length;
+    choices.forEach(input=>{input.disabled=!yes||(picked>=2&&!input.checked);});
+    $('hotpot-broth-count').textContent='已選 '+picked+'／2 種湯底'+(picked===2?'；若要更換，請先取消其中一種。':'，請選滿兩種不同湯底。');
+    const raw=$('hotpot-servings').value,servings=raw===''?null:Number(raw);
+    [['staple','rice','noodles'],['meat','beef','pork']].forEach(([kind,first,second])=>{const a=$('hotpot-'+first).value,b=$('hotpot-'+second).value,total=a===''||b===''?null:Number(a)+Number(b);const target=$('hotpot-'+kind+'-total');target.textContent=(kind==='staple'?'主食':'肉盤')+'合計 '+(total==null?'待填':total+' 份')+(servings==null?'':'／本組 '+servings+' 份');target.classList.toggle('mismatch',yes&&servings!=null&&total!==servings);});
+  }
+  function renderHotpot(saved) {
+    const config=hotpotConfig(),enabled=hotpotEnabled();$('hotpot-section').hidden=!enabled;$('extra-section-number').textContent=enabled?'04':'03';
+    const hp=saved||{};setSelected('hotpot',hp.attendance||'undecided');
+    $('hotpot-servings').value=hp.servings!=null?hp.servings:'';
+    ['rice','noodles','beef','pork'].forEach(key=>{$('hotpot-'+key).value=hp[key]!=null?hp[key]:0;$('hotpot-'+key+'-label').textContent=hotpotLabel(key==='rice'||key==='noodles'?'staples':'meats',key);});
+    $('hotpot-broth-options').replaceChildren();
+    if(!enabled)return;
+    $('hotpot-title').textContent=config.title||'鴛鴦鍋物點餐';$('hotpot-date').textContent=config.date||'';$('hotpot-date').hidden=!config.date;
+    $('hotpot-note').textContent=config.note||'';$('hotpot-note').hidden=!config.note;
+    const roomId=String(data.group.roomId||''),members=Array.isArray(data.group.roomMembers)?data.group.roomMembers.filter(name=>typeof name==='string'&&name):[];
+    $('hotpot-room-label').textContent=roomId?'暫編房間：'+roomId+'（非飯店實際房號）':'暫編房間：待安排';
+    $('hotpot-room-members').textContent='同房登記：'+members.join('、');$('hotpot-room-members').hidden=members.length<2;
+    $('hotpot-room-reminder').textContent=!roomId?'房間尚未安排，仍可先填本組餐份；房間與湯底將由主辦人確認。':members.length>1?'同房共用一鍋，請先協調兩種相同湯底。若各組選擇不同，將標記待協調，不會覆蓋彼此的選擇。':'每房共用一鍋，請選擇兩種不同湯底。餐份只填本組實際需要的數量。';
+    (config.broths||[]).forEach(option=>{const label=el('label','hotpot-choice'),input=el('input');input.type='checkbox';input.name='hotpot-broth';input.value=option.id;input.checked=Array.isArray(hp.broths)&&hp.broths.includes(option.id);label.append(input,el('span','',option.label));$('hotpot-broth-options').append(label);});
   }
   function renderMeals(registration) {
     $('meal-fields').replaceChildren(); $('no-meals').hidden = activeMeals().length > 0;
+    $('no-meals').textContent=hotpotEnabled()?'其他餐別尚未開放填寫，請先完成下方的鍋物點餐與其他資料。':'餐別尚未開放填寫。可先完成其他資料，主辦人設定餐別後，再用這份連結補上。';
     activeMeals().forEach((meal,index) => {
       const saved = (registration && registration.meals || []).find(item => item.id === meal.id);
       const block=el('div','meal-block'), title=el('h3','',meal.label), meta=el('p','meal-meta',[meal.date,meal.note].filter(Boolean).join(' · ')); block.append(title,meta);
@@ -125,7 +187,7 @@ function validatePayload(payload) {
     ['adults','children','infants'].forEach(k=>{$('stay-'+k).value=p[k]!=null ? p[k] : k==='adults' ? '' : 0;});
     $('cribs').value=p.cribs!=null ? p.cribs : data.group.cribRequested ? 1 : 0;
     $('bed-needs').value=p.bedNeeds||''; ['guests','diet','contact','notes'].forEach(k=>{$(k).value=p[k]||'';});
-    $('crib-hint').hidden=!data.group.cribRequested; renderMeals(registration); updateCounts();
+    $('crib-hint').hidden=!data.group.cribRequested; renderMeals(registration);renderHotpot(p.hotpot); updateCounts();
   }
   async function loadParticipantOptions(message) {
     const sequence=++participantSequence;
@@ -151,7 +213,7 @@ function validatePayload(payload) {
   }
   function resetParticipantSession() {
     loadSequence++;participantSequence++;token='';data=null;version=0;reviewPayload=null;pendingRequest=null;dirty=false;
-    $('registration-form').reset();$('meal-fields').replaceChildren();$('review-summary').replaceChildren();$('success-summary').replaceChildren();
+    $('registration-form').reset();$('meal-fields').replaceChildren();$('hotpot-broth-options').replaceChildren();$('hotpot-section').hidden=true;$('review-summary').replaceChildren();$('success-summary').replaceChildren();
     $('group-name').textContent='';$('original-count').textContent='';$('form-error').hidden=true;$('save-error').hidden=true;$('reload-latest').hidden=true;
     $('page-title').textContent='尾牙用餐與住宿回填';
   }
@@ -181,13 +243,20 @@ function validatePayload(payload) {
     const stay=selected('stay'), p={stay,adults:null,children:null,infants:null,cribs:null,bedNeeds:$('bed-needs').value.trim(),guests:$('guests').value.trim(),diet:$('diet').value.trim(),contact:$('contact').value.trim(),notes:$('notes').value.trim(),meals:[]};
     if(stay==='yes'){['adults','children','infants'].forEach((k,i)=>{p[k]=countValue($('stay-'+k).value,'住宿'+['成人','兒童','嬰兒'][i]+'人數');});p.cribs=countValue($('cribs').value,'嬰兒床數量',5);}else if(stay==='no'){p.adults=0;p.children=0;p.infants=0;p.cribs=0;p.bedNeeds='';}
     activeMeals().forEach((meal,index)=>{const attendance=selected('meal-'+index), m={id:meal.id,attendance,adults:null,children:null,infants:null}; if(attendance==='yes'){['adults','children','infants'].forEach((k,i)=>{m[k]=countValue($('meal-'+index+'-'+k).value,meal.label+['成人','兒童','嬰兒'][i]+'人數');});}else if(attendance==='no'){m.adults=0;m.children=0;m.infants=0;} p.meals.push(m);});
-    return validatePayload(p);
+    if(hotpotEnabled()){
+      const attendance=selected('hotpot'),hp={attendance,servings:null,broths:[],rice:null,noodles:null,beef:null,pork:null};
+      if(attendance==='yes'){hp.servings=countValue($('hotpot-servings').value,'本組鍋物餐份數');hp.broths=Array.from($('hotpot-broth-options').querySelectorAll('input[type="checkbox"]')).filter(input=>input.checked).map(input=>input.value).sort();['rice','noodles','beef','pork'].forEach(key=>{hp[key]=countValue($('hotpot-'+key).value,hotpotLabel(key==='rice'||key==='noodles'?'staples':'meats',key)+'份數');});}else if(attendance==='no'){hp.servings=0;hp.rice=0;hp.noodles=0;hp.beef=0;hp.pork=0;}
+      p.hotpot=hp;
+    }
+    return validatePayload(p,hotpotConfig());
   }
   function renderSummary(target,p) {
     const rows=[]; rows.push(['聯絡人',data.group.name]); rows.push(['住宿安排',p.stay==='yes' ? '需要住宿，共 '+totalCount(p)+' 人\n'+countSummary(p) : p.stay==='no' ? '不住宿' : '還在確認']);
     if(p.stay==='yes'){rows.push(['嬰兒床',p.cribs+' 床']); if(p.bedNeeds)rows.push(['床位需求',p.bedNeeds]);}
     for(const meal of activeMeals()){const m=(p.meals||[]).find(item=>item.id===meal.id); rows.push([meal.label,!m ? '尚未填寫' : m.attendance==='yes' ? '參加，共 '+totalCount(m)+' 人\n'+countSummary(m) : decisionLabel(m.attendance)]);}
-    if(!activeMeals().length) rows.push(['用餐安排','餐別尚未開放填寫，之後可再補上']);
+    if(!activeMeals().length) rows.push(['用餐安排',hotpotEnabled()?'其他餐別尚未開放填寫':'餐別尚未開放填寫，之後可再補上']);
+    const hp=p.hotpot||(!hotpotEnabled()&&data.registration&&data.registration.hotpot);
+    if(hp){rows.push([hotpotEnabled()?'鍋物訂餐':'鍋物（保留先前回覆）',hp.attendance==='yes'?'本組需要 '+hp.servings+' 份':hp.attendance==='no'?'本組不訂餐':'還在確認']);if(hp.attendance==='yes'){rows.push(['鍋物湯底',(hp.broths||[]).map(id=>hotpotLabel('broths',id)).join('＋')]);rows.push(['鍋物主食',hotpotLabel('staples','rice')+' '+hp.rice+' 份／'+hotpotLabel('staples','noodles')+' '+hp.noodles+' 份']);rows.push(['鍋物肉盤',hotpotLabel('meats','beef')+' '+hp.beef+' 份／'+hotpotLabel('meats','pork')+' '+hp.pork+' 份']);}}
     [['guests','同行與年齡'],['diet','餐食需求'],['contact','聯絡方式'],['notes','其他備註']].forEach(([key,label])=>{if(p[key])rows.push([label,p[key]]);});
     $(target).replaceChildren(); for(const [label,value] of rows){const row=el('div','summary-row');row.append(el('dt','',label),el('dd','',String(value)));$(target).append(row);}
   }
