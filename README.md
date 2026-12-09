@@ -4,9 +4,9 @@
 
 ## 網頁結構
 
-- `index.html`、`assets/portal.*`：GitHub Pages 公開入口，載入姓名選擇與回填表單，不需輸入連結或代碼。舊版 `#token=` 連結保留相容處理。
+- `index.html`、`assets/portal.*`：GitHub Pages 公開入口，以同一分頁直接轉到正式填寫頁面，不使用 iframe；未自動開啟時可按「開啟填寫表」。不需輸入連結或代碼，舊版 `#token=`／`#invite=` 連結保留相容處理。
 - `config.js`：填入正式 Apps Script Web App `/exec` 網址。
-- `gas/Index.html`：正式表單，使用 `google.script.run` 讀寫後端。GitHub Pages 以 iframe 開啟，也提供全螢幕入口。
+- `gas/Index.html`：正式表單，在 Apps Script 網址直接開啟，使用 `google.script.run` 讀寫後端。
 - `gas/Code.gs`、`gas/appsscript.json`：後端程式與部署設定。
 
 ## 填寫流程
@@ -58,13 +58,14 @@
 
 ```sh
 node tests/frontend.test.cjs
+node tests/frontend-state.test.cjs
 node tests/backend.test.mjs
 ```
 
-前端檢查涵蓋姓名選擇、舊連結相容、數字與總人數範圍、兒童年齡必填、設定變更後重新載入及公開原始碼不內嵌正式名單。正式上線另需以隔離測試資料檢查：姓名選單載入、停用姓名、手機版面、住宿三種狀態、餐別開關、填寫與修改、重複提交、衝突與失敗重試。
+前端檢查涵蓋直接導向正式網址、舊連結相容、無效網址阻擋、手動開啟備援，以及姓名切換、數字與總人數範圍、兒童年齡必填、設定變更後重新載入。正式上線另需以隔離測試資料檢查：姓名選單載入、停用姓名、手機版面、住宿三種狀態、餐別開關、填寫與修改、重複提交、衝突與失敗重試。
 
 後端測試使用合成名單，檢查姓名選單只輸出最少欄位、停用／未知／重複組別拒絕、姓名與舊連結相容、重複提交、版本與設定衝突、部分寫入恢復、共房資料保留、餐別個別統計及資料區識別碼驗證。
 
 更新部署的最小實測為：正式環境只讀姓名選單及選定組別；寫入、重試與讀回核對使用獨立測試副本。可在未部署的臨時編輯器驗證函式中，以 `try/finally` 暫時替換 `spreadsheet_` 為測試表提供者，完成後還原；不變更正式 Script Properties。臨時驗證檔必須在建立公開部署版本前刪除，測試表 ID 不加入公開儲存庫。
 
-若手機內建瀏覽器無法載入 iframe，使用入口上方「全螢幕開啟」，或以 Safari／Chrome 開啟共用網站入口，再選擇姓名開始填寫。
+GitHub 共用入口會自動在同一分頁開啟 Apps Script，避免跨網站 iframe 的載入問題。若瀏覽器沒有自動開啟，點「開啟填寫表」繼續；也可使用 Safari／Chrome 開啟共用入口。入口會檢查正式 `/exec` 網址並使用 `no-referrer`，不會將名單或個別代碼寫入公開原始碼。

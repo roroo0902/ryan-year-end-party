@@ -40,72 +40,66 @@ assert.equal(h.validatePayload({...base,stay:'undecided',adults:null,children:nu
 assert.match(html, /CONFIG_CHANGED/);
 assert.doesNotMatch(html, /localStorage|sessionStorage|innerHTML\s*=/);
 
-// Exercise real portal handlers with a small DOM stand-in: navigating to a
-// same-document invitation must open the form, without discarding another form.
-function portalHarness(initialHash = '') {
+// Exercise the entry redirect without a browser or real invitation data.
+function portalHarness(initialHash = '', options = {}) {
   const elements = new Map();
   const events = {};
-  const prompts = [];
-  let confirmResult = false;
-  const location = {pathname:'/party/', search:'', hash:initialHash};
+  const redirects = [];
+  const location = {pathname:'/party/', search:'?redirect=https://example.invalid', hash:initialHash,replace(url){
+    if (options.blockNavigation) throw new Error('navigation blocked');
+    redirects.push(url);
+  }};
   function element(id) {
     if (!elements.has(id)) elements.set(id, {
-      hidden: ['portal-error','frame-help','full-screen-link'].includes(id),
-      value:'', textContent:'', srcWrites:0, events:{},
-      addEventListener(name, fn) { this.events[name] = fn; },
-      removeAttribute(name) { delete this[name]; },
-      focus() { this.focused = true; }
+      hidden: ['portal-error','open-form-link'].includes(id),
+      textContent:''
     });
     return elements.get(id);
   }
-  const frame = element('registration-frame');
-  Object.defineProperty(frame, 'src', {configurable:true,get(){return this.savedSrc;},set(value){this.savedSrc=value;this.srcWrites++;}});
   const window = {
-    PARTY_CONFIG:{webAppUrl:'https://script.google.com/macros/s/example/exec'},
-    addEventListener(name, fn) { events[name] = fn; },
-    setTimeout() {},
-    confirm(message) { prompts.push(message); return confirmResult; }
+    PARTY_CONFIG:{webAppUrl:options.endpoint===undefined?'https://script.google.com/macros/s/example/exec':options.endpoint},
+    addEventListener(name, fn) { events[name] = fn; }
   };
-  const history = {replaceState(_state,_title,url){location.hash=new URL(url,'https://example.org').hash;}};
-  const sandbox = vm.createContext({window,location,history,document:{getElementById:element},URL,URLSearchParams,encodeURIComponent});
+  const sandbox = vm.createContext({window,location,document:{getElementById:element},URL,URLSearchParams,encodeURIComponent});
   vm.runInContext(fs.readFileSync(path.join(root,'assets','portal.js'),'utf8'),sandbox);
-  return {element,location,prompts,navigate(hash){location.hash=hash;events.hashchange();},confirm(value){confirmResult=value;}};
+  return {element,location,redirects,navigate(hash){location.hash=hash;events.hashchange();}};
 }
 const portal = portalHarness();
-assert.equal(portal.element('registration-frame').src, 'https://script.google.com/macros/s/example/exec');
-portal.confirm(true);
+const endpoint = 'https://script.google.com/macros/s/example/exec';
+assert.deepEqual(portal.redirects,[endpoint]);
+assert.equal(portal.element('open-form-link').href,endpoint);
+assert.equal(portal.element('open-form-link').hidden,false);
+portal.navigate('');
+assert.equal(portal.redirects.length,1);
 portal.navigate('#token='+token);
-assert.equal(portal.element('app-panel').hidden, false);
-assert.equal(portal.element('registration-frame').src.endsWith('?invite='+token), true);
-assert.equal(portal.prompts.length, 1);
-const firstWrites = portal.element('registration-frame').srcWrites;
+assert.equal(portal.redirects.at(-1),endpoint+'?invite='+token);
+assert.equal(portal.element('open-form-link').href,endpoint+'?invite='+token);
+const count=portal.redirects.length;
 portal.navigate('#token='+token);
-assert.equal(portal.element('registration-frame').srcWrites, firstWrites);
+assert.equal(portal.redirects.length,count);
 const otherToken = 'b'.repeat(64);
-portal.confirm(false);
-portal.navigate('#token='+otherToken);
-assert.equal(portal.location.hash, '#token='+token);
-assert.equal(portal.element('registration-frame').srcWrites, firstWrites);
-assert.equal(portal.prompts.length, 2);
-portal.confirm(true);
 portal.navigate('#invite='+otherToken);
-assert.equal(portal.location.hash, '#token='+otherToken);
-assert.equal(portal.element('registration-frame').src.endsWith('?invite='+otherToken), true);
-portal.confirm(false);
-portal.navigate('#token=invalid');
-assert.equal(portal.location.hash, '#token='+otherToken);
-assert.equal(portal.element('app-panel').hidden, false);
-portal.confirm(false);
-portal.navigate('');
-assert.equal(portal.location.hash, '#token='+otherToken);
-portal.confirm(true);
-portal.navigate('');
-assert.equal(portal.element('registration-frame').src, 'https://script.google.com/macros/s/example/exec');
-assert.equal(portal.location.hash, '');
-assert.equal(portalHarness('#token='+token).element('registration-frame').src.endsWith('?invite='+token), true);
+assert.equal(portal.redirects.at(-1),endpoint+'?invite='+otherToken);
+assert.deepEqual(portalHarness('#token='+token).redirects,[endpoint+'?invite='+token]);
 const invalidPortal = portalHarness('#token=invalid');
-assert.equal(invalidPortal.element('registration-frame').src, 'https://script.google.com/macros/s/example/exec');
+assert.deepEqual(invalidPortal.redirects,[endpoint]);
+for(const invalid of ['', 'http://script.google.com/macros/s/example/exec', 'https://script.google.com.evil.invalid/macros/s/example/exec', 'https://script.google.com/macros/s/example/exec?redirect=https://evil.invalid', 'javascript:alert(1)', 'https://example.invalid/exec']) {
+  const blocked=portalHarness('',{endpoint:invalid});
+  assert.equal(blocked.redirects.length,0);
+  assert.equal(blocked.element('portal-error').hidden,false);
+  assert.equal(blocked.element('open-form-link').hidden,true);
+}
+const manual=portalHarness('#token='+token,{blockNavigation:true});
+assert.equal(manual.redirects.length,0);
+assert.equal(manual.element('open-form-link').href,endpoint+'?invite='+token);
+assert.equal(manual.element('open-form-link').hidden,false);
+assert.equal(manual.element('entry-spinner').hidden,true);
+assert.match(manual.element('entry-help').textContent,/開啟填寫表/);
+const portalHtml=fs.readFileSync(path.join(root,'index.html'),'utf8');
+assert.doesNotMatch(portalHtml,/<iframe\b|registration-frame|target="_blank"/i);
+assert.match(portalHtml,/<meta name="referrer" content="no-referrer">/);
+assert.match(portalHtml,/rel="noreferrer"/);
 assert.doesNotMatch(html, /id="access-code"|專屬連結／填寫代碼/);
 assert.match(html, /id="participant-select"/);
 assert.match(html, /此入口不驗證身分/);
-console.log('Frontend checks passed: syntax, input rules, name-entry markup, default form load, legacy links, cancellation and form preservation.');
+console.log('Frontend checks passed: input rules, same-tab redirect, endpoint validation, legacy links, no repeat redirect, manual fallback and no iframe.');
