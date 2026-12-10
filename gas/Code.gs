@@ -44,8 +44,8 @@ function doPost(e) {
 /** Name selection is intentionally public; it identifies a record, not a person. */
 function getParticipantOptions() {
   return api_(function() {
-    const ss=spreadsheet_(), enabledIds=enabledParticipantIds_(ss);
-    return {ok:true,participants:groups_(ss).filter(function(group){return enabledIds.indexOf(group.id)>=0;}).map(function(group){return {id:group.id,name:String(group.values[1])};})};
+    const ss=spreadsheet_(), enabledIds=enabledParticipantIds_(ss), config=config_(ss);
+    return {ok:true,event:{hotelName:config.hotelName,activityDate:config.activityDate},participants:groups_(ss).filter(function(group){return enabledIds.indexOf(group.id)>=0;}).map(function(group){return {id:group.id,name:String(group.values[1])};})};
   });
 }
 
@@ -171,10 +171,13 @@ function deadlineTime_(value) {
 function config_(ss) {
   const sheet=sheet_(ss,PARTY_.config), values={};
   sheet.getRange(6,2,9,2).getValues().forEach(function(row){values[String(row[0])]=row[1];});
+  // Optional activity date is separate from stay dates and meal service dates.
+  const activityRow=typeof sheet.getMaxRows!=='function' || sheet.getMaxRows()>=41 ? sheet.getRange(41,2,1,2).getValues()[0] : [];
+  const activityDate=activityRow[0]==='activity_date' ? dateText_(activityRow[1]) : '';
   const deadline=deadlineTime_(values.deadline);
   if(deadline!==null && !Number.isFinite(deadline)) fail_('CONFIGURATION','回填截止日需要管理者確認。');
   const meals=mealDefinitions_(ss).filter(function(meal){return meal.enabled;}).map(function(meal){return {id:meal.id,label:meal.label,date:meal.date,note:meal.note};});
-  const result={title:String(values.activity_title || '瑞恩中醫｜尾牙用餐與住宿回填'),hotelName:String(values.hotel_name || ''),checkinDate:dateText_(values.checkin_date),checkoutDate:dateText_(values.checkout_date),deadline:dateText_(values.deadline),open:enabled_(values.registration_open) && (deadline===null || Date.now()<=deadline),notice:String(values.notice || ''),meals:meals,hotpot:hotpotConfig_(ss)};
+  const result={title:String(values.activity_title || '瑞恩中醫｜尾牙用餐與住宿回填'),hotelName:String(values.hotel_name || ''),activityDate:activityDate,checkinDate:dateText_(values.checkin_date),checkoutDate:dateText_(values.checkout_date),deadline:dateText_(values.deadline),open:enabled_(values.registration_open) && (deadline===null || Date.now()<=deadline),notice:String(values.notice || ''),meals:meals,hotpot:hotpotConfig_(ss)};
   const assignments=groups_(ss).map(function(group){return [group.id,String(group.values[5] || '')];}).sort(function(a,b){return a[0].localeCompare(b[0]);});
   result.version=sha_(JSON.stringify({config:result,assignments:assignments}));
   return result;
