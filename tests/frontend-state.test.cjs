@@ -11,7 +11,7 @@ function harness(options={}) {
   const elements = new Map(), calls = [], prompts = [], windowEvents = {}, timers = new Map(), scrollCalls=[];
   let confirmation = false, serial = 0;
   let nextTimer=0;
-  const radios = {stay:['yes','no','undecided'].map(value=>({value,checked:value==='undecided'})),hotpot:['yes','no','undecided'].map(value=>({value,checked:value==='undecided'}))};
+  const radios=Object.fromEntries(['stay','hotpot','driving','child-attendance','supply-needs'].map(name=>[name,['yes','no','undecided'].map(value=>({value,checked:value==='undecided',events:{},addEventListener(event,fn){this.events[event]=fn;}}))]));
   function element(tag='div', id='') {
     const attrs={}, node={tagName:tag.toUpperCase(),children:[],events:{},value:'',textContent:'',hidden:false,disabled:false,style:{},
       classList:{toggle(){}},
@@ -30,6 +30,7 @@ function harness(options={}) {
       reset(){Object.values(radios).forEach(group=>group.forEach(r=>r.checked=r.value==='undecided'));for(const k of ['stay-adults','bed-needs','guests','diet','contact','notes','hotpot-servings'])get(k).value='';for(const k of ['stay-children','stay-infants','cribs','hotpot-rice','hotpot-noodles','hotpot-beef','hotpot-pork'])get(k).value='0';}
     };
     if(options.noReplaceChildren)delete node.replaceChildren;
+    let currentName='';Object.defineProperty(node,'name',{get(){return currentName;},set(value){currentName=value;if(node.type==='radio'){if(!radios[value])radios[value]=[];radios[value].push(node);}}});
     let currentId=id;
     Object.defineProperty(node,'id',{get(){return currentId;},set(value){currentId=value;elements.set(value,node);}});
     if(id)elements.set(id,node);
@@ -178,6 +179,33 @@ async function openPerson(h,id,version=0,payload=null,configChanges={}){h.get('p
   assert.match(disabled.get('review-summary').children.map(row=>row.children.map(child=>child.textContent).join(':')).join('\n'),/保留先前回覆/);
   disabled.event('save-button','click');const disabledSave=disabled.next('saveRegistration');
   assert.equal(Object.hasOwn(disabledSave.args[3],'hotpot'),false);
+
+  const travel=harness();travel.next('getParticipantOptions').resolve(options);await flush();await openPerson(travel,'G01');
+  function choose(h,name,value){h.radios[name].forEach(r=>r.checked=r.value===value);const selected=h.radios[name].find(r=>r.checked);if(selected.events&&selected.events.change)selected.events.change();h.event('registration-form','change');}
+  function summary(h,target='review-summary'){return h.get(target).children.map(row=>row.children.map(child=>child.textContent).join(':')).join('\n');}
+  assert.equal(travel.get('vehicle-details').hidden,true);assert.equal(travel.get('child-supplies').hidden,true);
+  choose(travel,'driving','yes');assert.equal(travel.get('vehicle-details').hidden,false);assert.equal(travel.get('vehicle-plate-0').required,true);
+  travel.event('registration-form','submit');assert.match(travel.get('form-error').textContent,/車牌號碼/);
+  travel.get('plates-pending').checked=true;travel.event('registration-form','change');assert.equal(travel.get('vehicle-plate-0').required,false);
+  travel.event('registration-form','submit');assert.equal(travel.get('form-error').hidden,true);assert.match(summary(travel),/車號待補/);travel.event('back-button','click');
+  travel.get('plates-pending').checked=false;travel.get('vehicle-plate-0').value=' ａｂｃ－１２３４ ';travel.event('add-vehicle','click');travel.get('vehicle-plate-1').value='abc-1234';travel.event('add-vehicle','click');travel.get('vehicle-plate-2').value='XYZ-9876';
+  choose(travel,'stay','yes');travel.get('stay-adults').value='2';travel.get('stay-children').value='0';travel.event('registration-form','input');assert.equal(travel.get('child-supplies').hidden,true);
+  travel.get('stay-infants').value='1';travel.event('registration-form','input');assert.equal(travel.get('child-supplies').hidden,false);assert.equal(travel.radios['child-attendance'].find(r=>r.checked).value,'yes');assert.equal(travel.radios['child-attendance'].every(r=>r.disabled),true);assert.equal(travel.get('guests').required,true);
+  travel.event('registration-form','submit');assert.match(travel.get('form-error').textContent,/年齡/);travel.get('guests').value='嬰兒 8 個月';
+  choose(travel,'supply-needs','yes');travel.event('registration-form','submit');assert.match(travel.get('form-error').textContent,/勾選需要的用品/);
+  travel.get('supply-check-sterilizers').checked=true;travel.get('supply-sterilizers').value='2';travel.get('supply-check-cribs').checked=true;travel.get('cribs').value='1';travel.event('registration-form','change');assert.equal(travel.get('supply-quantity-sterilizers').hidden,false);assert.equal(travel.get('supply-sterilizers').required,true);
+  travel.event('registration-form','submit');assert.equal(travel.get('form-error').hidden,true);assert.match(summary(travel),/ABC-1234、XYZ-9876/);assert.match(summary(travel),/奶瓶消毒鍋 2 台/);assert.match(summary(travel),/嬰兒床 1 張/);
+  travel.event('save-button','click');const transportSave=travel.next('saveRegistration');assert.deepEqual(Array.from(transportSave.args[3].transport.plates),['ABC-1234','XYZ-9876']);assert.equal(transportSave.args[3].childSupplies.attendance,'yes');assert.equal(transportSave.args[3].childSupplies.sterilizers,2);assert.equal(transportSave.args[3].cribs,1);
+  transportSave.resolve({ok:true,version:1,updatedAt:'2026-12-10T03:00:00Z',registration:transportSave.args[3]});await flush();assert.match(summary(travel,'success-summary'),/ABC-1234、XYZ-9876/);assert.match(summary(travel,'success-summary'),/奶瓶消毒鍋 2 台/);
+  travel.event('edit-button','click');choose(travel,'supply-needs','no');assert.equal(travel.get('supply-options').hidden,true);assert.equal(travel.get('supply-sterilizers').disabled,true);choose(travel,'driving','no');assert.equal(travel.get('vehicle-details').hidden,true);
+  travel.event('registration-form','submit');travel.event('save-button','click');const cleared=travel.next('saveRegistration');assert.equal(cleared.args[3].transport.plates.length,0);assert.equal(cleared.args[3].transport.platesPending,false);assert.equal(cleared.args[3].childSupplies.sterilizers,0);assert.equal(cleared.args[3].cribs,0);assert.equal(cleared.args[3].childSupplies.needs,'no');
+  cleared.resolve({ok:true,version:2,updatedAt:'2026-12-10T03:01:00Z',registration:cleared.args[3]});await flush();travel.event('edit-button','click');choose(travel,'stay','no');choose(travel,'child-attendance','no');assert.equal(travel.get('child-supplies').hidden,true);assert.equal(travel.get('guests').required,false);
+  choose(travel,'child-attendance','yes');choose(travel,'supply-needs','yes');assert.equal(travel.get('child-supplies').hidden,false);assert.equal(travel.get('supply-card-cribs').hidden,true);travel.get('supply-check-highChairs').checked=true;travel.get('supply-highChairs').value='1';travel.event('registration-form','change');travel.event('registration-form','submit');travel.event('save-button','click');const noStayChild=travel.next('saveRegistration');assert.equal(noStayChild.args[3].stay,'no');assert.equal(noStayChild.args[3].cribs,0);assert.equal(noStayChild.args[3].childSupplies.highChairs,1);
+  noStayChild.resolve({ok:true,version:3,updatedAt:'2026-12-10T03:02:00Z',registration:noStayChild.args[3]});await flush();travel.event('change-participant','click');travel.next('getParticipantOptions').resolve(options);await flush();await openPerson(travel,'G02');assert.equal(travel.get('vehicle-plate-0').value,'');assert.equal(travel.get('plates-pending').checked,false);assert.equal(travel.get('child-supplies').hidden,true);assert.equal(travel.get('supply-check-highChairs').checked,false);
+  choose(travel,'driving','yes');for(let i=0;i<4;i++)travel.event('add-vehicle','click');assert.equal(travel.get('vehicle-rows').children.length,5);assert.equal(travel.get('add-vehicle').disabled,true);travel.get('vehicle-rows').children[2].children[1].events.click();assert.equal(travel.get('vehicle-rows').children.length,4);assert.equal(travel.get('add-vehicle').disabled,false);
+
+  const legacyCrib=harness();legacyCrib.next('getParticipantOptions').resolve(options);await flush();await openPerson(legacyCrib,'G01',2,{stay:'yes',adults:2,children:0,infants:1,cribs:1,bedNeeds:'',guests:'嬰兒 8 個月',diet:'原餐食需求',contact:'',notes:'',meals:[]});assert.equal(legacyCrib.get('supply-check-cribs').checked,true);assert.equal(legacyCrib.get('cribs').value,1);assert.equal(legacyCrib.radios['supply-needs'].find(r=>r.checked).value,'yes');legacyCrib.event('registration-form','submit');assert.match(summary(legacyCrib),/嬰兒床 1 張/);assert.match(summary(legacyCrib),/原餐食需求/);
+  const mealChild=harness();mealChild.next('getParticipantOptions').resolve(options);await flush();await openPerson(mealChild,'G01',1,{stay:'no',adults:0,children:0,infants:0,cribs:0,guests:'兒童 5 歲',meals:[{id:'meal1',attendance:'yes',adults:1,children:1,infants:0}]},{meals:[{id:'meal1',label:'晚餐'}]});assert.equal(mealChild.get('child-supplies').hidden,false);assert.equal(mealChild.radios['child-attendance'].find(r=>r.checked).value,'yes');assert.equal(mealChild.get('supply-card-cribs').hidden,true);
 
   const web=harness({static:true,noRandomUuid:true,noReplaceChildren:true,oldScroll:true});
   const webOptions=web.next('getParticipantOptions');assert.equal(webOptions.init.credentials,'omit');assert.equal(webOptions.init.headers['Content-Type'],'text/plain;charset=utf-8');webOptions.resolve(options);await flush();

@@ -8,12 +8,15 @@
   <title>尾牙用餐與住宿回填</title>
   <style>
     :root{color-scheme:light;--ink:#173343;--green:#173c39;--muted:#687873;--line:#dfe3da;--paper:#fffefa;--cream:#f6f3ea;--gold:#b18a4e;--red:#a43c32}*{box-sizing:border-box}body{margin:0;background:var(--cream);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);font-size:15px;line-height:1.7}button,input,select,textarea{font:inherit}button{cursor:pointer}input,textarea,button{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}[hidden]{display:none!important}.shell{width:min(100%,840px);margin:0 auto;padding:34px 28px 40px}.brandline{display:flex;justify-content:space-between;align-items:center;color:var(--green);font-size:12px;letter-spacing:.11em}.brandline span{color:var(--muted);font-size:10px;letter-spacing:.08em}.eyebrow{display:flex;align-items:center;gap:9px;font-size:11px;color:var(--gold);letter-spacing:.13em;margin:28px 0 10px}.eyebrow:before{content:"";width:20px;height:1px;background:var(--gold)}h1{font-size:32px;line-height:1.35;font-weight:650;letter-spacing:.03em;margin:0 0 12px}h2{font-size:19px;font-weight:650;line-height:1.5;margin:0}h3{font-size:15px;margin:0;font-weight:650}.intro{color:var(--muted);font-size:13px;margin:0 0 23px}.event-info{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:1px;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--line);margin:22px 0 15px}.event-info>div{background:#fdfcf7;padding:13px 16px;min-width:0}.event-info small{display:block;color:var(--muted);font-size:10px;letter-spacing:.08em;margin-bottom:3px}.event-info strong{font-size:13px;font-weight:550;overflow-wrap:anywhere}.notice{font-size:12px;line-height:1.8;color:#627466;background:#edf0e8;border-radius:8px;padding:11px 14px;margin:14px 0}.notice.warning{background:#fff0d8;color:#795721}.stepper{display:flex;list-style:none;padding:0;margin:25px 0;gap:10px}.stepper li{display:flex;align-items:center;gap:7px;color:#9aA29b;font-size:12px;flex:1}.stepper li:not(:last-child):after{content:"";height:1px;background:var(--line);flex:1;margin-left:8px}.stepper span{width:24px;height:24px;border:1px solid #cbd4cb;border-radius:50%;display:grid;place-items:center;font-size:11px;flex-shrink:0}.stepper .active{color:var(--green);font-weight:650}.stepper .active span{color:#fff;background:var(--green);border-color:var(--green)}.card{border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:24px;margin:18px 0;box-shadow:0 8px 25px #173c3903}.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:19px}.section-head p{margin:5px 0 0;font-size:12px;color:var(--muted)}.section-no{display:grid;place-items:center;flex-shrink:0;width:31px;height:31px;background:#edf1e9;color:#647a6b;border-radius:50%;font-size:11px}.identity{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:19px 22px;background:var(--green);border-radius:13px;color:#fff}.identity small{display:block;font-size:10px;color:#c0d2c5;letter-spacing:.08em}.identity strong{display:block;font-size:20px;font-weight:600;margin-top:2px}.identity .original{text-align:right}.identity .original strong{font-size:16px;letter-spacing:.05em}.identity-note{margin:9px 1px 0;font-size:11px;color:var(--muted)}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:10px 0 18px}.choice{position:relative;cursor:pointer}.choice input{position:absolute;opacity:0;width:1px;height:1px}.choice span{display:block;border:1px solid #d5dcd2;border-radius:9px;padding:13px 6px;text-align:center;font-size:13px;color:var(--muted);background:#fff}.choice input:checked+span{background:#edf3eb;border-color:var(--green);color:var(--green);box-shadow:inset 0 0 0 1px var(--green);font-weight:650}.choice input:focus-visible+span{outline:3px solid var(--gold);outline-offset:3px}.field-label{display:block;font-size:12px;font-weight:650;margin:0 0 7px}.field-label em{font-size:10px;font-style:normal;color:var(--muted);font-weight:400;margin-left:5px}.count-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.count-grid label{display:block;font-size:12px;font-weight:550}.count-grid input{margin-top:6px}.text-input,input[type=number],textarea{width:100%;border:1px solid #ccd5ca;background:#fff;border-radius:8px;color:var(--ink);padding:10px 12px;box-shadow:none;font-size:15px;min-height:44px}.text-input:focus,input[type=number]:focus,textarea:focus{border-color:var(--green)}input[type=number]{text-align:center;font-variant-numeric:tabular-nums}.help{font-size:11px;line-height:1.8;color:var(--muted);margin:8px 0 0}.divider{height:1px;background:var(--line);margin:20px 0}.row-two{display:grid;grid-template-columns:1fr 2fr;gap:15px}.block-field{margin-top:18px}textarea{resize:vertical;line-height:1.65;min-height:85px}.count-total{color:var(--green);font-size:12px;text-align:right;margin-top:8px}.muted-box{background:#f4f5ef;border:1px dashed #d8dfd3;border-radius:9px;padding:15px;color:var(--muted);font-size:12px}.meal-block+.meal-block{border-top:1px solid var(--line);padding-top:22px;margin-top:22px}.meal-meta{font-size:11px;color:var(--muted);margin:3px 0 10px}.actions{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:24px}.actions p{font-size:11px;color:var(--muted);margin:0;max-width:290px}.button{border:0;background:var(--green);color:white;border-radius:9px;padding:13px 22px;min-height:48px;font-size:14px;font-weight:600;white-space:nowrap}.button .arrow{margin-left:24px}.button.secondary{background:transparent;border:1px solid #c8d2c5;color:var(--green)}.button:disabled{opacity:.5;cursor:default}.button.full{width:100%}.error{font-size:13px;padding:13px 15px;background:#faece8;border:1px solid #e8c4b9;border-radius:8px;color:var(--red);white-space:pre-wrap;margin:16px 0}.success-icon{width:59px;height:59px;display:grid;place-items:center;color:white;background:var(--green);border-radius:50%;font-size:25px;margin:0 auto 19px}.success-head{text-align:center;padding:20px 0 8px}.success-head h2{font-size:26px;margin-bottom:8px}.success-head p{font-size:13px;color:var(--muted);margin:0}.summary-list{margin:0}.summary-row{display:grid;grid-template-columns:105px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}.summary-row:last-child{border-bottom:0}.summary-row dt{color:var(--muted)}.summary-row dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}.review-note{font-size:12px;color:var(--muted);margin:8px 0 0}.link-button{background:none;border:0;padding:0;color:var(--green);text-decoration:underline;text-underline-offset:3px;font-size:12px}.center-state{text-align:center;padding:70px 25px;background:var(--paper);border:1px solid var(--line);border-radius:18px;margin-top:28px}.center-state p{font-size:13px;color:var(--muted)}.spinner{height:35px;width:35px;border:3px solid #dce5d8;border-top-color:var(--green);border-radius:50%;animation:spin .9s linear infinite;margin:0 auto 20px}@keyframes spin{to{transform:rotate(360deg)}}.saving{position:fixed;z-index:1000;inset:0;background:rgba(246,243,234,.97);display:flex;align-items:center;justify-content:center;padding:24px}.saving-box{max-width:450px;text-align:center}.saving h2{font-size:25px;margin-bottom:12px}.saving p{font-size:14px;color:var(--muted);line-height:1.9}.saving .spinner{width:46px;height:46px;border-width:4px;margin-bottom:27px}.saving small{font-size:11px;color:var(--muted)}footer{text-align:center;color:#8b978f;font-size:10px;letter-spacing:.07em;padding-top:25px}.access-form{text-align:left;max-width:430px;margin:22px auto 0}.access-form .button{margin-top:14px}.access-form .text-input{font-size:16px}.readonly-note{border-left:3px solid #b48b4e;padding-left:13px;margin:20px 0;font-size:12px;color:#795721}.saved-badge{display:inline-block;background:#edf3e8;color:var(--green);font-size:10px;padding:3px 8px;border-radius:20px;margin-bottom:11px}.status-total{font-weight:600;font-size:15px}.edit-time{font-size:10px;color:var(--muted);margin-top:15px;text-align:center}.field-note{font-size:11px;color:var(--gold);margin:7px 0 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:600px){body{font-size:14px}.shell{padding:24px 17px 30px}.brandline{font-size:11px}.brandline span{font-size:8px}.eyebrow{margin-top:22px;font-size:10px}h1{font-size:27px}.intro{font-size:12px;margin-bottom:18px}.event-info{grid-template-columns:1fr 1fr;margin-top:18px}.event-info>div:first-child{grid-column:span 2}.event-info>div{padding:10px 13px}.event-info strong{font-size:12px}.stepper{margin:22px 0;gap:7px}.stepper li{font-size:11px;gap:5px}.stepper li:not(:last-child):after{margin-left:3px}.card{padding:21px 17px;border-radius:13px;margin:15px 0}h2{font-size:18px}.section-head{gap:8px}.section-head p{font-size:11px}.identity{padding:17px}.identity strong{font-size:20px}.identity .original strong{font-size:15px}.count-grid{gap:9px}.count-grid input,.text-input,textarea{font-size:16px}.choices{gap:7px}.choice span{font-size:12px;padding:12px 4px}.row-two{grid-template-columns:1fr}.count-total{font-size:11px}.actions{flex-direction:column-reverse;gap:13px;align-items:stretch}.actions .button{width:100%}.actions p{text-align:center;max-width:none;font-size:11px}.review-actions{flex-direction:column}.review-actions .button:first-child{order:2}.summary-row{grid-template-columns:86px 1fr;gap:10px;font-size:12px}.success-head h2{font-size:24px}.center-state{padding:42px 20px}.saving h2{font-size:22px}.saving p{font-size:13px}.notice{font-size:11px}.button{font-size:14px;padding:13px 18px}.meal-meta{font-size:10px}}@media(prefers-reduced-motion:reduce){.spinner{animation-duration:2s}}
+
   </style>
   <style>
     select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.name-picker{padding:39px 26px 29px}.picker-symbol{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin:0 auto 16px;background:#edf3e8;color:var(--green);font-size:22px}.name-picker h2{font-size:25px}.name-picker>p{margin:9px 0 0;font-size:13px}.participant-select{width:100%;padding:14px 39px 14px 15px;border:1px solid #bfcdbd;border-radius:9px;background:#fff;color:var(--ink);font-size:16px;min-height:53px}.participant-select:disabled{background:#f3f5ef;color:var(--muted)}.picker-status{font-size:11px!important;text-align:left;min-height:21px;margin:7px 0!important}.name-picker .name-notice{max-width:430px;margin:21px auto 0;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.8}.participant-switch{display:flex;justify-content:flex-end;margin:13px 0 0}.participant-switch .link-button{font-size:11px}.participant-switch .link-button:disabled{opacity:.45;cursor:default}.name-picker .link-button{margin-top:13px}@media(max-width:600px){.name-picker{padding:29px 19px 24px}.name-picker h2{font-size:23px}.name-picker>p{font-size:12px}.participant-select{font-size:16px}}
+
   </style>
   <style>
     .hotpot-room{background:#edf2e9;border-radius:9px;padding:12px 14px;margin-bottom:17px;font-size:12px;color:var(--green)}.hotpot-room strong{font-weight:650}.hotpot-room p{font-size:11px;line-height:1.8;color:var(--muted);margin:5px 0 0}.hotpot-choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:10px}.hotpot-choice{position:relative;cursor:pointer}.hotpot-choice input{position:absolute;opacity:0;width:1px;height:1px}.hotpot-choice span{display:flex;align-items:center;justify-content:space-between;gap:9px;border:1px solid #d5dcd2;border-radius:9px;padding:13px 14px;background:#fff;font-size:13px;color:var(--ink)}.hotpot-choice span:after{content:"";width:17px;height:17px;flex-shrink:0;border:1px solid #b9c7b4;border-radius:5px}.hotpot-choice input:checked+span{border-color:var(--green);background:#edf3eb;box-shadow:inset 0 0 0 1px var(--green);font-weight:650}.hotpot-choice input:checked+span:after{content:"✓";display:grid;place-items:center;background:var(--green);border-color:var(--green);color:#fff;font-size:12px}.hotpot-choice input:disabled:not(:checked)+span{opacity:.5}.hotpot-choice input:focus-visible+span{outline:3px solid var(--gold);outline-offset:3px}.hotpot-serving{max-width:180px}.hotpot-pair{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:10px}.hotpot-pair label{font-size:12px;font-weight:550}.hotpot-pair input{margin-top:6px}.hotpot-total{font-size:11px;text-align:right;color:var(--muted);margin:8px 0 0}.hotpot-total.mismatch{color:var(--red)}.hotpot-scope{font-size:12px;color:var(--green);font-weight:600;line-height:1.8;margin:12px 0 0}@media(max-width:600px){.hotpot-choice-grid{gap:8px}.hotpot-choice span{font-size:12px;padding:12px 10px}.hotpot-pair{gap:9px}.hotpot-serving{max-width:none}.hotpot-scope{font-size:11px}}
+
   </style>
   <style>
     /* Limestone, warm metal and water: a CSS-only Roman bath motif. */
@@ -134,7 +137,10 @@
       .center-state:not(.name-picker){padding:37px 19px}.center-state:not(.name-picker) h2{font-size:21px}footer{font-size:10px;letter-spacing:.09em;padding-top:25px}
     }
     @media(prefers-reduced-motion:reduce){.spinner{animation-duration:2s}}
-  </style>
+
+      .detail-fieldset{border:0;padding:0;margin:0}.vehicle-list{display:grid;gap:13px;margin-top:17px}.vehicle-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}.vehicle-row label{min-width:0;font-size:13px;color:var(--ink)}.vehicle-row input{margin-top:7px;text-transform:uppercase;width:100%;min-width:0}.button.compact{min-height:48px;padding:10px 16px;font-size:13px;margin-top:12px}.vehicle-row .button{margin-top:0}.check-line{display:flex;gap:11px;align-items:center;min-height:48px;line-height:1.6;font-size:14px;color:#315044;cursor:pointer}.check-line input[type=checkbox]{width:22px;height:22px;flex:0 0 22px;accent-color:#24584f;margin:0}.vehicle-list+.button{margin-bottom:5px}.child-supplies{margin-top:20px;padding:20px;border:1px solid #ddd6c2;border-radius:15px;background:#f6f4ea}.supply-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.supply-option{padding:10px 14px;border:1px solid #ded8c8;border-radius:11px;background:#fffdf6;min-width:0}.supply-quantity{padding:7px 0 5px}.supply-quantity label{display:block;font-size:12px;color:#65766b;margin-bottom:6px}.supply-quantity input{width:100%;min-height:48px;font-size:16px}.supply-grid [hidden]{display:none!important}.child-supplies textarea{font-size:16px}.field-label em.required-note{color:#8a6035}
+    @media(max-width:600px){.child-supplies{padding:15px 12px}.supply-grid{grid-template-columns:1fr;gap:10px}.vehicle-row{grid-template-columns:minmax(0,1fr) auto;gap:8px}.vehicle-row input{font-size:16px}.vehicle-row .button{padding:11px 12px;min-height:50px}.check-line{font-size:14px;min-height:50px}.detail-fieldset .choices{gap:6px}.detail-fieldset .choice span{font-size:12px;padding:13px 4px}.supply-option{padding:9px 12px}}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -158,7 +164,7 @@
     <form id="registration-form">
       <section class="card"><div class="section-head"><div><h2>住宿安排</h2><p>用餐與住宿可分別決定，不一定要相同人數。</p></div><span class="section-no">01</span></div>
         <fieldset style="border:0;padding:0;margin:0"><legend class="field-label">是否需要住宿？</legend><div class="choices"><label class="choice"><input type="radio" name="stay" value="yes"><span>需要住宿</span></label><label class="choice"><input type="radio" name="stay" value="no"><span>不住宿</span></label><label class="choice"><input type="radio" name="stay" value="undecided" checked><span>還在確認</span></label></div></fieldset>
-        <div id="stay-counts" hidden><div class="count-grid"><label for="stay-adults">成人<input id="stay-adults" type="number" min="0" max="20" step="1" inputmode="numeric" placeholder="人數"></label><label for="stay-children">兒童<input id="stay-children" type="number" min="0" max="20" step="1" inputmode="numeric" value="0"></label><label for="stay-infants">嬰兒<input id="stay-infants" type="number" min="0" max="20" step="1" inputmode="numeric" value="0"></label></div><p id="stay-total" class="count-total" aria-live="polite">請填寫住宿人數</p><p class="help">嬰兒也需要計入人數。兒童／嬰兒分類及計價方式，將依飯店方案再確認。</p><div class="divider"></div><div class="row-two"><div><label class="field-label" for="cribs">嬰兒床數量</label><input id="cribs" type="number" min="0" max="5" step="1" inputmode="numeric" value="0"><p id="crib-hint" class="field-note" hidden>原登記有嬰兒床需求，請核對床數。</p></div><div><label class="field-label" for="bed-needs">床位需求 <em>選填</em></label><input id="bed-needs" class="text-input" maxlength="500" placeholder="例如：兩小床、需加床"><p class="help">需求會交由主辦人與飯店確認，填寫不代表已保留。</p></div></div></div>
+        <div id="stay-counts" hidden><div class="count-grid"><label for="stay-adults">成人<input id="stay-adults" type="number" min="0" max="20" step="1" inputmode="numeric" placeholder="人數"></label><label for="stay-children">兒童<input id="stay-children" type="number" min="0" max="20" step="1" inputmode="numeric" value="0"></label><label for="stay-infants">嬰兒<input id="stay-infants" type="number" min="0" max="20" step="1" inputmode="numeric" value="0"></label></div><p id="stay-total" class="count-total" aria-live="polite">請填寫住宿人數</p><p class="help">嬰兒也需要計入人數。兒童／嬰兒分類及計價方式，將依飯店方案再確認。</p><div class="divider"></div><div><label class="field-label" for="bed-needs">床位需求 <em>選填</em></label><input id="bed-needs" class="text-input" maxlength="500" placeholder="例如：兩小床、需加床"><p class="help">需求會交由主辦人與飯店確認，填寫不代表已保留。</p></div></div>
         <div id="stay-pending" class="muted-box">沒關係，可以先填「還在確認」，之後回到首頁選擇自己的姓名再修改。</div>
       </section>
       <section id="meals-section" class="card" hidden><div class="section-head"><div><h2>用餐安排</h2><p>請依各餐實際參加人數填寫。</p></div><span class="section-no">02</span></div><div id="meal-fields"></div></section>
@@ -172,12 +178,27 @@
           <div class="divider"></div><fieldset style="border:0;padding:0;margin:0"><legend class="field-label">湯底選擇 <em>每房四選二，請選兩種不同湯底</em></legend><div id="hotpot-broth-options" class="hotpot-choice-grid"></div><p id="hotpot-broth-count" class="help" aria-live="polite">請選擇兩種湯底</p></fieldset>
           <div class="divider"></div><h3>主食份數</h3><p class="help">每份餐選一份主食，兩項合計需等於本組餐份數。</p><div class="hotpot-pair"><label for="hotpot-rice"><span id="hotpot-rice-label">白飯</span><input id="hotpot-rice" type="number" min="0" max="20" step="1" inputmode="numeric" value="0"></label><label for="hotpot-noodles"><span id="hotpot-noodles-label">冬粉</span><input id="hotpot-noodles" type="number" min="0" max="20" step="1" inputmode="numeric" value="0"></label></div><p id="hotpot-staple-total" class="hotpot-total" aria-live="polite"></p>
           <div class="divider"></div><h3>肉盤份數</h3><p class="help">每份餐選一份肉盤，兩項合計需等於本組餐份數。</p><div class="hotpot-pair"><label for="hotpot-beef"><span id="hotpot-beef-label">小肥牛</span><input id="hotpot-beef" type="number" min="0" max="20" step="1" inputmode="numeric" value="0"></label><label for="hotpot-pork"><span id="hotpot-pork-label">梅花豬</span><input id="hotpot-pork" type="number" min="0" max="20" step="1" inputmode="numeric" value="0"></label></div><p id="hotpot-meat-total" class="hotpot-total" aria-live="polite"></p>
-          <p class="help">素食、過敏或其他餐食需求，請填在下方「餐食與兒童用品需求」，由主辦人與飯店協調。</p>
+          <p class="help">素食、過敏或其他餐食需求，請填在下方「餐食需求」，由主辦人與飯店協調。</p>
         </div><div id="hotpot-pending" class="muted-box">可先保留「還在確認」，之後再回來補齊鍋物選項。</div>
       </section>
-      <section class="card"><div class="section-head"><div><h2>同行與其他需求</h2><p>讓主辦人更方便確認餐點與入住安排。</p></div><span id="extra-section-number" class="section-no">03</span></div>
-        <label class="field-label" for="guests">同行者與兒童年齡 <em id="guests-label-note">選填；有兒童或嬰兒時請填寫年齡</em></label><textarea id="guests" maxlength="2000" rows="3" placeholder="可每人一行，例如：同行成人 1 位、兒童 5 歲、嬰兒 8 個月"></textarea><p class="help">年齡請以活動當日為準；不需填寫身分證字號或完整出生日期。</p>
-        <div class="block-field"><label class="field-label" for="diet">餐食與兒童用品需求 <em>選填</em></label><textarea id="diet" maxlength="1000" rows="2" placeholder="例如：1 位素食、花生過敏、需要兒童餐或兒童椅"></textarea></div>
+      <section class="card"><div class="section-head"><div><h2>交通、同行孩童與其他需求</h2><p>讓主辦人更方便確認餐點與入住安排。</p></div><span id="extra-section-number" class="section-no">03</span></div>
+        <fieldset class="detail-fieldset"><legend class="field-label">是否自行開車？</legend><div class="choices"><label class="choice"><input type="radio" name="driving" value="yes"><span>自行開車</span></label><label class="choice"><input type="radio" name="driving" value="no"><span>不開車</span></label><label class="choice"><input type="radio" name="driving" value="undecided" checked><span>尚未確定</span></label></div></fieldset>
+        <div id="vehicle-details" hidden><div id="vehicle-rows" class="vehicle-list"></div><button id="add-vehicle" type="button" class="button secondary compact">＋新增車輛</button><label class="check-line" for="plates-pending"><input id="plates-pending" type="checkbox"><span>部分或全部車號尚未確定，稍後補填</span></label><p class="help">每組最多填 5 台車。車號會提供主辦人統整停車安排，之後仍可修改。</p></div>
+        <div class="divider"></div>
+        <fieldset class="detail-fieldset"><legend class="field-label">是否有兒童或嬰兒同行？</legend><div class="choices"><label class="choice"><input type="radio" name="child-attendance" value="yes"><span>有同行</span></label><label class="choice"><input type="radio" name="child-attendance" value="no"><span>沒有</span></label><label class="choice"><input type="radio" name="child-attendance" value="undecided" checked><span>還在確認</span></label></div></fieldset>
+        <p id="children-count-hint" class="help" hidden>已依上方填寫的兒童／嬰兒人數選擇「有同行」。如需變更，請先修改上方人數。</p><p id="crib-hint" class="field-note" hidden>原登記有嬰兒床需求，請核對同行孩童、住宿安排與下方嬰兒床數量。</p>
+        <div id="child-supplies" class="child-supplies" hidden><fieldset class="detail-fieldset"><legend class="field-label">是否需要兒童／嬰兒用品？</legend><div class="choices"><label class="choice"><input type="radio" name="supply-needs" value="yes"><span>需要用品</span></label><label class="choice"><input type="radio" name="supply-needs" value="no"><span>不需要</span></label><label class="choice"><input type="radio" name="supply-needs" value="undecided" checked><span>還在確認</span></label></div></fieldset>
+          <div id="supply-options" hidden><div class="supply-grid">
+            <div id="supply-card-cribs" class="supply-option"><label class="check-line" for="supply-check-cribs"><input id="supply-check-cribs" type="checkbox"><span>嬰兒床</span></label><div id="supply-quantity-cribs" class="supply-quantity" hidden><label for="cribs">嬰兒床數量（張）</label><input id="cribs" type="number" min="1" max="5" step="1" inputmode="numeric" value="1" disabled></div></div>
+            <div id="supply-card-bedRails" class="supply-option"><label class="check-line" for="supply-check-bedRails"><input id="supply-check-bedRails" type="checkbox"><span>床圍／床邊護欄</span></label><div id="supply-quantity-bedRails" class="supply-quantity" hidden><label for="supply-bedRails">床圍／床邊護欄數量（組）</label><input id="supply-bedRails" type="number" min="1" max="5" step="1" inputmode="numeric" value="1" disabled></div></div>
+            <div id="supply-card-bathtubs" class="supply-option"><label class="check-line" for="supply-check-bathtubs"><input id="supply-check-bathtubs" type="checkbox"><span>嬰兒澡盆</span></label><div id="supply-quantity-bathtubs" class="supply-quantity" hidden><label for="supply-bathtubs">嬰兒澡盆數量（個）</label><input id="supply-bathtubs" type="number" min="1" max="5" step="1" inputmode="numeric" value="1" disabled></div></div>
+            <div id="supply-card-sterilizers" class="supply-option"><label class="check-line" for="supply-check-sterilizers"><input id="supply-check-sterilizers" type="checkbox"><span>奶瓶消毒鍋</span></label><div id="supply-quantity-sterilizers" class="supply-quantity" hidden><label for="supply-sterilizers">奶瓶消毒鍋數量（台）</label><input id="supply-sterilizers" type="number" min="1" max="5" step="1" inputmode="numeric" value="1" disabled></div></div>
+            <div id="supply-card-bottleWarmers" class="supply-option"><label class="check-line" for="supply-check-bottleWarmers"><input id="supply-check-bottleWarmers" type="checkbox"><span>溫奶器</span></label><div id="supply-quantity-bottleWarmers" class="supply-quantity" hidden><label for="supply-bottleWarmers">溫奶器數量（台）</label><input id="supply-bottleWarmers" type="number" min="1" max="5" step="1" inputmode="numeric" value="1" disabled></div></div>
+            <div id="supply-card-highChairs" class="supply-option"><label class="check-line" for="supply-check-highChairs"><input id="supply-check-highChairs" type="checkbox"><span>兒童餐椅</span></label><div id="supply-quantity-highChairs" class="supply-quantity" hidden><label for="supply-highChairs">兒童餐椅數量（張）</label><input id="supply-highChairs" type="number" min="1" max="5" step="1" inputmode="numeric" value="1" disabled></div></div>
+          </div><p id="crib-stay-note" class="help" hidden>嬰兒床需先在上方選擇「需要住宿」，再登記床數。</p><div class="block-field"><label class="field-label" for="supply-other">其他用品需求 <em>選填</em></label><textarea id="supply-other" maxlength="500" rows="2" placeholder="例如：其他希望飯店協助提供的兒童用品"></textarea></div></div><p class="notice">此處為需求登記，實際提供品項與數量，待主辦人向飯店確認。</p></div>
+        <div class="block-field">
+        <label class="field-label" for="guests">同行者與兒童年齡 <em id="guests-label-note">選填；有兒童或嬰兒時請填寫年齡</em></label><textarea id="guests" maxlength="2000" rows="3" placeholder="可每人一行，例如：同行成人 1 位、兒童 5 歲、嬰兒 8 個月"></textarea><p class="help">年齡請以活動當日為準；不需填寫身分證字號或完整出生日期。</p></div>
+        <div class="block-field"><label class="field-label" for="diet">餐食需求 <em>選填</em></label><textarea id="diet" maxlength="1000" rows="2" placeholder="例如：1 位素食、花生過敏、需要兒童餐"></textarea></div>
         <div class="block-field"><label class="field-label" for="contact">方便聯絡的方式 <em>選填</em></label><input id="contact" class="text-input" maxlength="200" autocomplete="off" placeholder="例如：電話，或請透過原有 LINE 聯絡"></div>
         <div class="block-field"><label class="field-label" for="notes">其他備註 <em>選填</em></label><textarea id="notes" maxlength="2000" rows="2" placeholder="其他希望主辦人協助的事項"></textarea></div>
       </section>
@@ -185,7 +206,7 @@
       <div class="actions"><p>提交後仍可回到首頁選擇自己的姓名修改。<br>資料僅用於本次活動與住宿安排。</p><button id="review-button" type="submit" class="button">下一步，核對內容 <span class="arrow">→</span></button></div>
     </form>
 
-    <section id="review-state" hidden><div class="card"><div class="section-head"><div><h2>確認這次的安排</h2><p>核對無誤後，按下方按鈕完成回填。</p></div><span class="section-no">✓</span></div><dl id="review-summary" class="summary-list"></dl></div><p class="review-note">住宿、嬰兒床及特殊餐食會由主辦人統整後，再向飯店確認。</p><div id="save-error" class="error" role="alert" tabindex="-1" hidden></div><button id="reload-latest" type="button" class="link-button" hidden>載入最新資料（會取代本頁未送出內容）</button><div class="actions review-actions"><button id="back-button" type="button" class="button secondary">返回修改</button><button id="save-button" type="button" class="button">確認並送出 <span class="arrow">→</span></button></div></section>
+    <section id="review-state" hidden><div class="card"><div class="section-head"><div><h2>確認這次的安排</h2><p>核對無誤後，按下方按鈕完成回填。</p></div><span class="section-no">✓</span></div><dl id="review-summary" class="summary-list"></dl></div><p class="review-note">停車、住宿、兒童用品及特殊餐食會由主辦人統整後，再向飯店確認。</p><div id="save-error" class="error" role="alert" tabindex="-1" hidden></div><button id="reload-latest" type="button" class="link-button" hidden>載入最新資料（會取代本頁未送出內容）</button><div class="actions review-actions"><button id="back-button" type="button" class="button secondary">返回修改</button><button id="save-button" type="button" class="button">確認並送出 <span class="arrow">→</span></button></div></section>
 
     <section id="success-state" hidden><div class="card"><div class="success-head"><div class="success-icon" aria-hidden="true">✓</div><span class="saved-badge">資料已儲存並核對</span><h2>已收到你的回填</h2><p>謝謝你，期待一起相聚！<br>以下是這次成功儲存的內容。</p></div><div class="divider"></div><dl id="success-summary" class="summary-list"></dl><p id="saved-time" class="edit-time"></p></div><p class="notice">之後若要修改人數，或補填新開放的餐別，回到填寫網站選擇自己的姓名即可。</p><button id="edit-button" type="button" class="button secondary full">再次修改資料</button></section>
   </div>
@@ -225,6 +246,17 @@ function validateHotpot(hotpot, config) {
   if(hotpot.beef+hotpot.pork!==servings)throw new Error('肉盤份數合計需等於本組鍋物餐份數（'+servings+' 份）。');
   return hotpot;
 }
+const CHILD_SUPPLY_OPTIONS = [['cribs','嬰兒床','張'],['bedRails','床圍／床邊護欄','組'],['bathtubs','嬰兒澡盆','個'],['sterilizers','奶瓶消毒鍋','台'],['bottleWarmers','溫奶器','台'],['highChairs','兒童餐椅','張']];
+function hasChildCounts(payload) { return (payload.stay==='yes'&&(payload.children>0||payload.infants>0))||(payload.meals||[]).some(m=>m.attendance==='yes'&&(m.children>0||m.infants>0)); }
+function normalizedPlate(value) { const raw=String(value||'');if(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/.test(raw))throw new Error('車牌號碼不可包含換行或控制字元。');return raw.normalize('NFKC').trim().toUpperCase().replace(/[ \t]+/g,' '); }
+function validateTransport(transport) {
+  if(!transport||!['yes','no','undecided'].includes(transport.driving)||!Array.isArray(transport.plates)||typeof transport.platesPending!=='boolean')throw new Error('請確認交通與車號資料。');
+  if(transport.driving!=='yes')return transport;
+  if(transport.plates.length>5)throw new Error('每組最多填寫 5 台車。');
+  if(transport.plates.some(plate=>typeof plate!=='string'||!plate.trim()||plate.length>20||/[\u0000-\u001f\u007f-\u009f\u2028\u2029<>=`"'\\]/.test(plate)))throw new Error('車牌號碼請填寫 1 至 20 個字元，不可包含換行。');
+  if(!transport.plates.length&&!transport.platesPending)throw new Error('請填寫車牌號碼，或勾選「車號尚未確定」。');
+  return transport;
+}
 function validatePayload(payload, hotpotConfig) {
   if (!['yes','no','undecided'].includes(payload.stay)) throw new Error('請選擇住宿安排。');
   if (payload.stay === 'yes' && (totalCount(payload) < 1 || totalCount(payload) > 20)) throw new Error('選擇住宿時，住宿總人數需為 1 至 20 人。');
@@ -233,8 +265,15 @@ function validatePayload(payload, hotpotConfig) {
     if (!['yes','no','undecided'].includes(meal.attendance)) throw new Error('請選擇各餐的參加安排。');
     if (meal.attendance === 'yes' && (totalCount(meal) < 1 || totalCount(meal) > 20)) throw new Error('選擇參加用餐時，該餐總人數需為 1 至 20 人。');
   }
-  const hasChildren = (payload.stay === 'yes' && (payload.children > 0 || payload.infants > 0)) || (payload.meals || []).some(m => m.attendance === 'yes' && (m.children > 0 || m.infants > 0));
+  validateTransport(payload.transport);
+  const supplies=payload.childSupplies;
+  if(!supplies||!['yes','no','undecided'].includes(supplies.attendance)||!['yes','no','undecided'].includes(supplies.needs))throw new Error('請確認同行孩童與用品需求。');
+  const hasChildren=hasChildCounts(payload)||supplies.attendance==='yes';
   if (hasChildren && !String(payload.guests || '').trim()) throw new Error('請在「同行者與兒童年齡」填寫每位兒童或嬰兒的年齡。');
+  if(hasChildren&&supplies.attendance!=='yes')throw new Error('已填寫兒童／嬰兒人數，請確認同行孩童資料。');
+  const quantity=CHILD_SUPPLY_OPTIONS.reduce((total,[key,label])=>total+countValue(key==='cribs'?(payload.cribs||0):supplies[key],label+'數量',5),0);
+  if(typeof supplies.other!=='string'||supplies.other.length>500)throw new Error('其他用品需求請填寫 500 字以內。');
+  if(supplies.attendance==='yes'&&supplies.needs==='yes'&&!quantity&&!supplies.other.trim())throw new Error('請勾選需要的用品並填數量，或填寫其他用品需求。');
   validateHotpot(payload.hotpot,hotpotConfig);
   return payload;
 }
@@ -293,7 +332,7 @@ function partyRequestId() {
 (function () {
   const $ = id => document.getElementById(id);
   let token = '', data = null, version = 0, reviewPayload = null, pendingRequest = null, dirty = false, saving = false, loadSequence = 0, participantSequence = 0;
-  const fields = ['bed-needs','guests','diet','contact','notes'];
+  let vehicleInputs = [], childAttendanceManual = 'undecided', childrenForced = false;
   function el(tag, className, text) { const node = document.createElement(tag); if (className) node.className = className; if (text !== undefined) node.textContent = text; return node; }
   function showError(id, message) { $(id).textContent = message; $(id).hidden = false; if ($(id).hasAttribute('tabindex')) $(id).focus(); }
   function rpc(method, args) { return callPartyApi(method,args); }
@@ -309,11 +348,44 @@ function partyRequestId() {
     const stay = selected('stay'); $('stay-counts').hidden = stay !== 'yes'; $('stay-pending').hidden = stay === 'yes';
     $('stay-pending').textContent = stay === 'no' ? '已選擇不住宿。你仍可在下方填寫用餐與其他需求。' : '沒關係，可以先填「還在確認」，之後回到首頁選擇自己的姓名再修改。';
     ['adults','children','infants'].forEach(k => { $('stay-'+k).required = stay === 'yes'; $('stay-'+k).disabled = stay !== 'yes'; });
-    $('cribs').required = stay === 'yes'; $('cribs').disabled = stay !== 'yes';
     const values = ['adults','children','infants'].map(k => $('stay-'+k).value);
     $('stay-total').textContent = values.every(v => v !== '' && Number.isSafeInteger(Number(v)) && Number(v)>=0) ? '住宿合計 ' + values.reduce((s,v)=>s+Number(v),0) + ' 人' : '請填寫住宿人數';
     activeMeals().forEach((meal,index) => { const yes = selected('meal-'+index) === 'yes'; $('meal-counts-'+index).hidden = !yes; ['adults','children','infants'].forEach(k=>{ const input=$('meal-'+index+'-'+k); input.required=yes; input.disabled=!yes; }); });
-    updateHotpotCounts();
+    updateHotpotCounts(); updateTravelAndChildren();
+  }
+  function renderVehicles(values) {
+    replaceContents($('vehicle-rows'));vehicleInputs=[];
+    (values.length?values:['']).forEach((value,index)=>{
+      const row=el('div','vehicle-row'),label=el('label','','車牌號碼 '+(index+1)),input=el('input','text-input');
+      input.id='vehicle-plate-'+index;input.type='text';input.maxLength=20;input.autocomplete='off';input.autocapitalize='characters';input.spellcheck=false;input.placeholder='例如：ABC-1234';input.value=value;label.htmlFor=input.id;label.append(input);row.append(label);vehicleInputs.push(input);
+      if(values.length>1){const remove=el('button','button secondary compact','移除');remove.type='button';remove.setAttribute('aria-label','移除第 '+(index+1)+' 台車');remove.addEventListener('click',()=>{const next=vehicleInputs.map(item=>item.value);next.splice(index,1);renderVehicles(next);dirty=true;updateTravelAndChildren();});row.append(remove);}
+      $('vehicle-rows').append(row);
+    });
+    $('add-vehicle').disabled=vehicleInputs.length>=5;
+  }
+  function countsHaveChildren() {
+    return (selected('stay')==='yes'&&['children','infants'].some(key=>Number($('stay-'+key).value)>0))||activeMeals().some((meal,index)=>selected('meal-'+index)==='yes'&&['children','infants'].some(key=>Number($('meal-'+index+'-'+key).value)>0));
+  }
+  function updateTravelAndChildren() {
+    const driving=selected('driving')==='yes';$('vehicle-details').hidden=!driving;
+    vehicleInputs.forEach(input=>{input.disabled=!driving;input.required=driving&&!$('plates-pending').checked;});$('plates-pending').disabled=!driving;
+    const forced=countsHaveChildren();
+    if(forced){if(!childrenForced)childAttendanceManual=selected('child-attendance');setSelected('child-attendance','yes');}else if(childrenForced)setSelected('child-attendance',childAttendanceManual);
+    childrenForced=forced;
+    document.querySelectorAll('input[name="child-attendance"]').forEach(input=>{input.disabled=forced;});$('children-count-hint').hidden=!forced;
+    const withChildren=selected('child-attendance')==='yes',needs=withChildren&&selected('supply-needs')==='yes';
+    $('child-supplies').hidden=!withChildren;$('supply-options').hidden=!needs;
+    document.querySelectorAll('input[name="supply-needs"]').forEach(input=>{input.disabled=!withChildren;});
+    $('guests').required=withChildren;$('guests-label-note').textContent=withChildren?'必填；請列出每位兒童／嬰兒的年齡或月齡':'選填；有兒童或嬰兒時請填寫年齡';
+    CHILD_SUPPLY_OPTIONS.forEach(([key])=>{const allowed=needs&&(key!=='cribs'||selected('stay')==='yes'),check=$('supply-check-'+key),input=$(key==='cribs'?'cribs':'supply-'+key);check.disabled=!allowed;input.disabled=!allowed||!check.checked;input.required=allowed&&check.checked;$('supply-quantity-'+key).hidden=!allowed||!check.checked;if(key==='cribs')$('supply-card-cribs').hidden=selected('stay')!=='yes';});
+    $('crib-stay-note').hidden=selected('stay')==='yes';$('supply-other').disabled=!needs;
+  }
+  function populateTravelAndChildren(p) {
+    const travel=p.transport||{};setSelected('driving',travel.driving||'undecided');$('plates-pending').checked=!!travel.platesPending;renderVehicles(Array.isArray(travel.plates)?travel.plates:[]);
+    const supplies=p.childSupplies||{},legacyCribs=p.cribs!=null?p.cribs:!data.registration&&data.group.cribRequested?1:0;
+    childAttendanceManual=supplies.attendance||(legacyCribs>0?'yes':'undecided');childrenForced=false;setSelected('child-attendance',childAttendanceManual);
+    setSelected('supply-needs',supplies.needs||(legacyCribs>0&&selected('stay')==='yes'?'yes':'undecided'));
+    CHILD_SUPPLY_OPTIONS.forEach(([key])=>{const value=key==='cribs'?legacyCribs:Number(supplies[key]||0);$('supply-check-'+key).checked=value>0;$(key==='cribs'?'cribs':'supply-'+key).value=value>0?value:1;});$('supply-other').value=supplies.other||'';
   }
   function updateHotpotCounts() {
     const enabled=hotpotEnabled(),attendance=selected('hotpot'),yes=enabled&&attendance==='yes';
@@ -357,9 +429,8 @@ function partyRequestId() {
   function populate(registration) {
     const p=registration||{}; setSelected('stay',p.stay||'undecided');
     ['adults','children','infants'].forEach(k=>{$('stay-'+k).value=p[k]!=null ? p[k] : k==='adults' ? '' : 0;});
-    $('cribs').value=p.cribs!=null ? p.cribs : data.group.cribRequested ? 1 : 0;
     $('bed-needs').value=p.bedNeeds||''; ['guests','diet','contact','notes'].forEach(k=>{$(k).value=p[k]||'';});
-    $('crib-hint').hidden=!data.group.cribRequested; renderMeals(registration);renderHotpot(p.hotpot); updateCounts();
+    $('crib-hint').hidden=!data.group.cribRequested; renderMeals(registration);renderHotpot(p.hotpot);populateTravelAndChildren(p);updateCounts();
   }
   function applyEventHeader(event) {
     if(!event||typeof event!=='object'||Array.isArray(event))return;
@@ -391,7 +462,7 @@ function partyRequestId() {
   }
   function resetParticipantSession() {
     loadSequence++;participantSequence++;token='';data=null;version=0;reviewPayload=null;pendingRequest=null;dirty=false;
-    $('registration-form').reset();replaceContents($('meal-fields'));replaceContents($('hotpot-broth-options'));$('hotpot-section').hidden=true;replaceContents($('review-summary'));replaceContents($('success-summary'));
+    $('registration-form').reset();vehicleInputs=[];replaceContents($('vehicle-rows'));childAttendanceManual='undecided';childrenForced=false;replaceContents($('meal-fields'));replaceContents($('hotpot-broth-options'));$('hotpot-section').hidden=true;replaceContents($('review-summary'));replaceContents($('success-summary'));
     $('group-name').textContent='';$('original-count').textContent='';$('form-error').hidden=true;$('save-error').hidden=true;$('reload-latest').hidden=true;
     $('page-title').textContent='尾牙用餐與住宿回填';
   }
@@ -420,21 +491,33 @@ function partyRequestId() {
   }
   function capture() {
     const stay=selected('stay'), p={stay,adults:null,children:null,infants:null,cribs:null,bedNeeds:$('bed-needs').value.trim(),guests:$('guests').value.trim(),diet:$('diet').value.trim(),contact:$('contact').value.trim(),notes:$('notes').value.trim(),meals:[]};
-    if(stay==='yes'){['adults','children','infants'].forEach((k,i)=>{p[k]=countValue($('stay-'+k).value,'住宿'+['成人','兒童','嬰兒'][i]+'人數');});p.cribs=countValue($('cribs').value,'嬰兒床數量',5);}else if(stay==='no'){p.adults=0;p.children=0;p.infants=0;p.cribs=0;p.bedNeeds='';}
+    if(stay==='yes'){['adults','children','infants'].forEach((k,i)=>{p[k]=countValue($('stay-'+k).value,'住宿'+['成人','兒童','嬰兒'][i]+'人數');});p.cribs=0;}else if(stay==='no'){p.adults=0;p.children=0;p.infants=0;p.cribs=0;p.bedNeeds='';}
     activeMeals().forEach((meal,index)=>{const attendance=selected('meal-'+index), m={id:meal.id,attendance,adults:null,children:null,infants:null}; if(attendance==='yes'){['adults','children','infants'].forEach((k,i)=>{m[k]=countValue($('meal-'+index+'-'+k).value,meal.label+['成人','兒童','嬰兒'][i]+'人數');});}else if(attendance==='no'){m.adults=0;m.children=0;m.infants=0;} p.meals.push(m);});
     if(hotpotEnabled()){
       const attendance=selected('hotpot'),hp={attendance,servings:null,broths:[],rice:null,noodles:null,beef:null,pork:null};
       if(attendance==='yes'){hp.servings=countValue($('hotpot-servings').value,'本組鍋物餐份數');hp.broths=Array.from($('hotpot-broth-options').querySelectorAll('input[type="checkbox"]')).filter(input=>input.checked).map(input=>input.value).sort();['rice','noodles','beef','pork'].forEach(key=>{hp[key]=countValue($('hotpot-'+key).value,hotpotLabel(key==='rice'||key==='noodles'?'staples':'meats',key)+'份數');});}else if(attendance==='no'){hp.servings=0;hp.rice=0;hp.noodles=0;hp.beef=0;hp.pork=0;}
       p.hotpot=hp;
     }
+    const driving=selected('driving'),platesPending=driving==='yes'&&$('plates-pending').checked;
+    let plates=driving==='yes'?vehicleInputs.map(input=>normalizedPlate(input.value)):[];
+    if(driving==='yes'&&!platesPending&&plates.some(plate=>!plate))throw new Error('請填寫每台車的車牌號碼，移除空白車輛，或勾選「車號尚未確定」。');
+    plates=Array.from(new Set(plates.filter(Boolean)));p.transport={driving,plates,platesPending};
+    const attendance=countsHaveChildren()?'yes':selected('child-attendance'),needs=attendance==='yes'?selected('supply-needs'):attendance==='no'?'no':'undecided';
+    p.childSupplies={attendance,needs,other:attendance==='yes'&&needs==='yes'?$('supply-other').value.trim():''};
+    CHILD_SUPPLY_OPTIONS.forEach(([key,label])=>{const active=attendance==='yes'&&needs==='yes'&&(key!=='cribs'||stay==='yes')&&$('supply-check-'+key).checked,value=active?countValue($(key==='cribs'?'cribs':'supply-'+key).value,label+'數量',5):0;if(active&&value<1)throw new Error('已勾選的'+label+'數量至少為 1。');if(key==='cribs')p.cribs=value;else p.childSupplies[key]=value;});
     return validatePayload(p,hotpotConfig());
   }
   function renderSummary(target,p) {
     const rows=[]; rows.push(['聯絡人',data.group.name]); rows.push(['住宿安排',p.stay==='yes' ? '需要住宿，共 '+totalCount(p)+' 人\n'+countSummary(p) : p.stay==='no' ? '不住宿' : '還在確認']);
-    if(p.stay==='yes'){rows.push(['嬰兒床',p.cribs+' 床']); if(p.bedNeeds)rows.push(['床位需求',p.bedNeeds]);}
+    if(p.stay==='yes'&&p.bedNeeds)rows.push(['床位需求',p.bedNeeds]);
     for(const meal of activeMeals()){const m=(p.meals||[]).find(item=>item.id===meal.id); rows.push([meal.label,!m ? '尚未填寫' : m.attendance==='yes' ? '參加，共 '+totalCount(m)+' 人\n'+countSummary(m) : decisionLabel(m.attendance)]);}
     const hp=p.hotpot||(!hotpotEnabled()&&data.registration&&data.registration.hotpot);
     if(hp){rows.push([hotpotEnabled()?'鍋物訂餐':'鍋物（保留先前回覆）',hp.attendance==='yes'?'本組需要 '+hp.servings+' 份':hp.attendance==='no'?'本組不訂餐':'還在確認']);if(hp.attendance==='yes'){rows.push(['鍋物湯底',(hp.broths||[]).map(id=>hotpotLabel('broths',id)).join('＋')]);rows.push(['鍋物主食',hotpotLabel('staples','rice')+' '+hp.rice+' 份／'+hotpotLabel('staples','noodles')+' '+hp.noodles+' 份']);rows.push(['鍋物肉盤',hotpotLabel('meats','beef')+' '+hp.beef+' 份／'+hotpotLabel('meats','pork')+' '+hp.pork+' 份']);}}
+    const travel=p.transport||{driving:'undecided',plates:[],platesPending:false};rows.push(['交通安排',travel.driving==='yes'?'自行開車':travel.driving==='no'?'不開車':'尚未確定']);
+    if(travel.driving==='yes')rows.push(['車牌號碼',(travel.plates||[]).join('、')+(travel.platesPending?((travel.plates||[]).length?'；另有車號待補':'車號待補'):'')]);
+    const supplies=p.childSupplies||{attendance:hasChildCounts(p)||p.cribs>0?'yes':'undecided',needs:p.cribs>0?'yes':'undecided'};
+    rows.push(['同行孩童',supplies.attendance==='yes'?'有兒童／嬰兒同行':supplies.attendance==='no'?'沒有兒童／嬰兒同行':'還在確認']);
+    if(supplies.attendance==='yes'){const parts=CHILD_SUPPLY_OPTIONS.map(([key,label,unit])=>{const quantity=key==='cribs'?p.cribs:supplies[key];return quantity>0?label+' '+quantity+' '+unit:'';}).filter(Boolean);if(supplies.other)parts.push('其他：'+supplies.other);rows.push(['兒童／嬰兒用品',supplies.needs==='yes'?parts.join('\n'):supplies.needs==='no'?'不需要用品':'還在確認']);}
     [['guests','同行與年齡'],['diet','餐食需求'],['contact','聯絡方式'],['notes','其他備註']].forEach(([key,label])=>{if(p[key])rows.push([label,p[key]]);});
     replaceContents($(target)); for(const [label,value] of rows){const row=el('div','summary-row');row.append(el('dt','',label),el('dd','',String(value)));$(target).append(row);}
   }
@@ -458,6 +541,8 @@ function partyRequestId() {
   $('access-form').addEventListener('submit',event=>{event.preventDefault();const selectedId=$('participant-select').value;if(!/^G\d{2,}$/.test(selectedId)){showError('access-error','請先選擇自己的姓名。');return;}resetParticipantSession();token=selectedId;$('access-error').hidden=true;loadRegistration();});
   $('retry-participants').addEventListener('click',()=>loadParticipantOptions());
   $('change-participant').addEventListener('click',showParticipantPicker);
+  $('add-vehicle').addEventListener('click',()=>{if(vehicleInputs.length>=5)return;renderVehicles(vehicleInputs.map(input=>input.value).concat(''));dirty=true;updateTravelAndChildren();vehicleInputs[vehicleInputs.length-1].focus();});
+  document.querySelectorAll('input[name="child-attendance"]').forEach(input=>input.addEventListener('change',()=>{if(!childrenForced)childAttendanceManual=selected('child-attendance');}));
   $('registration-form').addEventListener('input',()=>{dirty=true;updateCounts();});
   $('registration-form').addEventListener('change',()=>{dirty=true;updateCounts();});
   $('registration-form').addEventListener('submit',event=>{event.preventDefault();$('form-error').hidden=true;try{reviewPayload=capture();renderSummary('review-summary',reviewPayload);$('registration-form').hidden=true;$('review-state').hidden=false;$('success-state').hidden=true;$('save-error').hidden=true;$('save-button').textContent='確認並送出 →';setStep(2);scrollTop();}catch(error){showError('form-error',error.message);}});

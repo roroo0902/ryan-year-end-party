@@ -1,4 +1,5 @@
 /** Private workbook ID and deployment settings belong in Script Properties. */
+const PARTY_EXT_HEADERS_ = Object.freeze(['自行開車','車牌號碼','車號待補','兒童／嬰兒同行','兒童用品需求','床圍／床邊護欄','嬰兒澡盆','奶瓶消毒鍋','溫奶器','兒童餐椅','其他兒童用品','兒童用品摘要']);
 const PARTY_ = Object.freeze({main:'名單與回填', config:'活動設定', raw:'_回覆資料', invites:'_邀請', audit:'修改紀錄', meals:'用餐明細', hotpot:'鍋物點餐明細', pages:'https://roroo0902.github.io/ryan-year-end-party/'});
 
 function doGet(e) {
@@ -81,6 +82,7 @@ function saveRegistration(selector, requestId, expectedVersion, payload, expecte
       if (!config.open) fail_('CLOSED','目前已停止回填；如需修改，請聯絡活動負責人。');
       if (typeof expectedConfigVersion!=='string' || !equal_(config.version,expectedConfigVersion)) fail_('CONFIG_CHANGED','飯店、日期、餐別或房間安排已更新，請重新載入後確認再送出。');
       const normalized = normalize_(payload,config,previous.payload);
+      assertExtendedView_(ss);
       const next = {version:previous.version+1,payload:normalized,requestId:String(requestId),updatedAt:new Date().toISOString()};
       const raw = sheet_(ss,PARTY_.raw);
       raw.getRange(previous.row,1,1,5).setValues([[group.id,next.version,JSON.stringify(next.payload),next.requestId,next.updatedAt]]);
@@ -177,7 +179,7 @@ function config_(ss) {
   const deadline=deadlineTime_(values.deadline);
   if(deadline!==null && !Number.isFinite(deadline)) fail_('CONFIGURATION','回填截止日需要管理者確認。');
   const meals=mealDefinitions_(ss).filter(function(meal){return meal.enabled;}).map(function(meal){return {id:meal.id,label:meal.label,date:meal.date,note:meal.note};});
-  const result={title:String(values.activity_title || '瑞恩中醫｜尾牙用餐與住宿回填'),hotelName:String(values.hotel_name || ''),activityDate:activityDate,checkinDate:dateText_(values.checkin_date),checkoutDate:dateText_(values.checkout_date),deadline:dateText_(values.deadline),open:enabled_(values.registration_open) && (deadline===null || Date.now()<=deadline),notice:String(values.notice || ''),meals:meals,hotpot:hotpotConfig_(ss)};
+  const result={formSchema:'transport-child-supplies-v1',title:String(values.activity_title || '瑞恩中醫｜尾牙用餐與住宿回填'),hotelName:String(values.hotel_name || ''),activityDate:activityDate,checkinDate:dateText_(values.checkin_date),checkoutDate:dateText_(values.checkout_date),deadline:dateText_(values.deadline),open:enabled_(values.registration_open) && (deadline===null || Date.now()<=deadline),notice:String(values.notice || ''),meals:meals,hotpot:hotpotConfig_(ss)};
   const assignments=groups_(ss).map(function(group){return [group.id,String(group.values[5] || '')];}).sort(function(a,b){return a[0].localeCompare(b[0]);});
   result.version=sha_(JSON.stringify({config:result,assignments:assignments}));
   return result;
@@ -213,10 +215,10 @@ function numbers_(decision,source,label) {
   return counts;
 }
 function normalize_(input,config,previous) {
-  unknownKeys_(input,['stay','adults','children','infants','cribs','bedNeeds','guests','diet','contact','notes','meals','hotpot']);
+  unknownKeys_(input,['stay','adults','children','infants','cribs','bedNeeds','guests','diet','contact','notes','meals','hotpot','transport','childSupplies']);
+  if(typeof input.transport==='undefined' || typeof input.childSupplies==='undefined') fail_('CONFIG_CHANGED','表單已新增車號與兒童用品欄位，請重新載入後確認再送出。');
   const stay=decision_(input.stay,'住宿意願'), counts=numbers_(stay,input,'住宿');
-  const payload={stay:stay,adults:counts.adults,children:counts.children,infants:counts.infants,cribs:stay==='yes'?count_(input.cribs,'嬰兒床',5):stay==='no'?0:null,bedNeeds:text_(input.bedNeeds,'床位需求',500),guests:text_(input.guests,'同行者與年齡',2000),diet:text_(input.diet,'餐食需求',1000),contact:text_(input.contact,'聯絡方式',200),notes:text_(input.notes,'備註',2000),meals:[]};
-  if(stay==='yes' && payload.cribs>counts.adults+counts.children+counts.infants) fail_('VALIDATION','嬰兒床數不能超過住宿總人數。');
+  const payload={stay:stay,adults:counts.adults,children:counts.children,infants:counts.infants,cribs:0,bedNeeds:text_(input.bedNeeds,'床位需求',500),guests:text_(input.guests,'同行者與年齡',2000),diet:text_(input.diet,'餐食需求',1000),contact:text_(input.contact,'聯絡方式',200),notes:text_(input.notes,'備註',2000),meals:[]};
   if(!Array.isArray(input.meals) || input.meals.length>30) fail_('VALIDATION','用餐資訊格式不正確。');
   const active={}; config.meals.forEach(function(meal){active[meal.id]=meal;});
   const byId={};
@@ -229,13 +231,62 @@ function normalize_(input,config,previous) {
   config.meals.forEach(function(meal){if(!byId[meal.id]) fail_('CONFIG_CHANGED','餐別設定已更新，請重新載入後確認用餐資訊。'); payload.meals.push(byId[meal.id]);});
   // Historical replies for disabled meals remain saved, but are not displayed as current meals.
   if(previous && Array.isArray(previous.meals)) previous.meals.forEach(function(meal){if(!active[meal.id]) payload.meals.push(meal);});
-  if(((counts.children || 0)+(counts.infants || 0)>0 || payload.meals.some(function(meal){return active[meal.id] && (meal.children || 0)+(meal.infants || 0)>0;})) && !payload.guests) fail_('VALIDATION','請補上同行兒童／嬰兒的年齡，方便確認餐食與房間安排。');
+  payload.transport=normalizeTransport_(input.transport);
+  const countedChildren=(counts.children || 0)+(counts.infants || 0)>0 || payload.meals.some(function(meal){return active[meal.id] && meal.attendance==='yes' && (meal.children || 0)+(meal.infants || 0)>0;});
+  payload.childSupplies=normalizeChildSupplies_(input.childSupplies,countedChildren,input.cribs,payload);
+  if(payload.childSupplies.attendance==='yes' && !payload.guests) fail_('VALIDATION','請補上同行兒童／嬰兒的年齡，方便確認餐食與房間安排。');
   if(config.hotpot && config.hotpot.enabled) {
     if(typeof input.hotpot==='undefined') fail_('CONFIG_CHANGED','表單已新增鍋物點餐欄位，請重新載入後確認再送出。');
     payload.hotpot=normalizeHotpot_(input.hotpot,config.hotpot);
   }
   else if(previous && previous.hotpot) payload.hotpot=previous.hotpot;
   return payload;
+}
+function normalizeTransport_(input) {
+  unknownKeys_(input,['driving','plates','platesPending']);
+  const driving=decision_(input.driving,'是否自行開車');
+  if(driving!=='yes') return {driving:driving,plates:[],platesPending:false};
+  if(typeof input.platesPending!=='boolean' || !Array.isArray(input.plates) || input.plates.length>5) fail_('VALIDATION','請確認車牌號碼，最多可填 5 台車。');
+  const plates=[];
+  input.plates.forEach(function(value){
+    if(typeof value!=='string' || /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/.test(value)) fail_('VALIDATION','車牌號碼格式不正確。');
+    const plate=value.normalize('NFKC').trim().toUpperCase().replace(/[ \t]+/g,' ');
+    if(!plate || plate.length>20 || /[\u0000-\u001f\u007f-\u009f\u2028\u2029<>=`"'\\]/.test(plate)) fail_('VALIDATION','車牌號碼請填寫 1 至 20 個字元，不要加入換行或特殊指令。');
+    if(plates.indexOf(plate)<0) plates.push(plate);
+  });
+  if(!plates.length && !input.platesPending) fail_('VALIDATION','請填寫車牌號碼，或勾選車號稍後補。');
+  return {driving:driving,plates:plates,platesPending:input.platesPending};
+}
+function normalizeChildSupplies_(input,countedChildren,cribs,payload) {
+  const keys=['bedRails','bathtubs','sterilizers','bottleWarmers','highChairs'];
+  unknownKeys_(input,['attendance','needs','other'].concat(keys));
+  const selectedAttendance=decision_(input.attendance,'是否有兒童／嬰兒同行');
+  const attendance=countedChildren?'yes':selectedAttendance;
+  const selectedNeeds=decision_(input.needs,'兒童用品需求');
+  const needs=attendance==='yes'?selectedNeeds:attendance==='no'?'no':'undecided';
+  const result={attendance:attendance,needs:needs};
+  const labels=['床圍／床邊護欄','嬰兒澡盆','奶瓶消毒鍋','溫奶器','兒童餐椅'];
+  keys.forEach(function(key,i){result[key]=attendance==='yes' && needs==='yes'?count_(input[key],labels[i],5):0;});
+  result.other=attendance==='yes' && needs==='yes'?text_(input.other,'其他兒童用品',500):'';
+  payload.cribs=attendance==='yes' && needs==='yes' && payload.stay==='yes'?count_(cribs,'嬰兒床',5):0;
+  if(payload.cribs>payload.adults+payload.children+payload.infants) fail_('VALIDATION','嬰兒床數不能超過住宿總人數。');
+  if(needs==='yes' && !result.other && payload.cribs===0 && !keys.some(function(key){return result[key]>0;})) fail_('VALIDATION','請至少選擇一項兒童用品，或改選不需要／尚未確定。');
+  return result;
+}
+function assertExtendedView_(ss) {
+  const sheet=sheet_(ss,PARTY_.main);
+  if(typeof sheet.getMaxColumns==='function' && sheet.getMaxColumns()<34) fail_('CONFIGURATION','車號與兒童用品欄位尚未設定完成，請聯絡負責人。');
+  const headers=sheet.getRange(5,23,1,12).getValues()[0];
+  if(PARTY_EXT_HEADERS_.some(function(header,i){return headers[i]!==header;})) fail_('CONFIGURATION','車號與兒童用品欄位需要管理者確認，請稍後再試。');
+}
+function extendedView_(payload) {
+  const t=payload.transport,c=payload.childSupplies,decisionWords={yes:'是',no:'否',undecided:'未定'},needWords={yes:'需要',no:'不需要',undecided:'未定'};
+  const summary=[];
+  if(c && c.needs==='yes') {
+    [['cribs','嬰兒床','床'],['bedRails','床圍／床邊護欄','組'],['bathtubs','嬰兒澡盆','個'],['sterilizers','奶瓶消毒鍋','台'],['bottleWarmers','溫奶器','台'],['highChairs','兒童餐椅','張']].forEach(function(item){const count=item[0]==='cribs'?payload.cribs:c[item[0]];if(count>0) summary.push(item[1]+' '+count+' '+item[2]);});
+    if(c.other) summary.push('其他：'+c.other);
+  }
+  return [t?decisionWords[t.driving]:'',t?t.plates.join('\n'):'',t && t.driving==='yes'?(t.platesPending?'是':'否'):'',c?decisionWords[c.attendance]:'',c?needWords[c.needs]:'',c?c.bedRails:'',c?c.bathtubs:'',c?c.sterilizers:'',c?c.bottleWarmers:'',c?c.highChairs:'',c?c.other:'',c?(summary.length?summary.join('；'):c.attendance==='no'?'無兒童／嬰兒同行':c.attendance==='undecided'?'同行情形待確認':needWords[c.needs]):''];
 }
 function normalizeHotpot_(input,config) {
   unknownKeys_(input,['attendance','servings','broths','rice','noodles','beef','pork']);
@@ -261,15 +312,20 @@ function mealText_(payload,config) {
 }
 function writeView_(ss,id,record,config) {
   const main=sheet_(ss,PARTY_.main), group=group_(ss,id), p=record.payload;
+  assertExtendedView_(ss);
   const stayWords={yes:'住宿',no:'不住宿',undecided:'未定'};
   const values=[p.stay==='undecided'?'待確認':'已回填',stayWords[p.stay],p.adults==null?'':p.adults,p.children==null?'':p.children,p.infants==null?'':p.infants,p.cribs==null?'':p.cribs,p.bedNeeds,p.guests,p.diet,p.contact,p.notes,record.updatedAt,record.version];
   const mealSummary=mealText_(p,config);
   main.getRange(group.row,8,1,13).setValues([values.map(literal_)]);
   main.getRange(group.row,22).setValue(literal_(mealSummary));
+  const extended=extendedView_(p);
+  main.getRange(group.row,23,1,12).setValues([extended.map(literal_)]);
   SpreadsheetApp.flush();
   const actual=main.getRange(group.row,2,1,21).getValues()[0];
   const formulas=main.getRange(group.row,8,1,13).getFormulas()[0];
   if(String(actual[0])!==id || values.some(function(value,i){return !displayed_(actual[i+6],value);}) || !displayed_(actual[20],mealSummary) || formulas.some(Boolean) || main.getRange(group.row,22).getFormula()) fail_('VERIFY','回覆已收到，但顯示資料尚未核對完成，請保留畫面並重試。');
+  const actualExtended=main.getRange(group.row,23,1,12).getValues()[0];
+  if(extended.some(function(value,i){return !displayed_(actualExtended[i],value);}) || main.getRange(group.row,23,1,12).getFormulas()[0].some(Boolean)) fail_('VERIFY','車號與兒童用品已收到，但讀回核對尚未完成，請保留畫面並重試。');
   writeMeals_(ss,id,record);
   writeHotpot_(ss,id,record,config);
 }
