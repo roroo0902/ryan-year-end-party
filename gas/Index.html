@@ -802,13 +802,26 @@ function partyRequestId() {
   function showSuccess(p,updatedAt,fresh) { renderSummary('success-summary',p); $('registration-form').hidden=true; $('review-state').hidden=true; $('success-state').hidden=false; $('saved-time').textContent=updatedAt ? '最後更新：'+new Date(updatedAt).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false}) : '顯示目前已儲存的內容'; const head=$('success-state').querySelector('h2');head.textContent=fresh===false?'目前已儲存的回填':'已收到你的回填';setStep(3);scrollTop(); }
   function requestId() { return partyRequestId(); }
   async function save() {
-    if(saving||!reviewPayload||data.config.open===false)return;
+    if(saving||$('save-button').hidden||!reviewPayload||data.config.open===false)return;
     const signature=JSON.stringify(reviewPayload);
     try{if(!pendingRequest||pendingRequest.signature!==signature)pendingRequest={id:requestId(),signature,version};}catch(error){showError('save-error',error.message);return;}
     const submission={reference:token,requestId:pendingRequest.id,version:pendingRequest.version,payload:reviewPayload,configVersion:data.config.version};
     saving=true;$('save-button').disabled=true;$('back-button').disabled=true;$('change-participant').disabled=true;$('change-participant-bottom').disabled=true;$('saving-overlay').hidden=false;$('save-error').hidden=true;$('reload-latest').hidden=true;
     try {
-      const response=await rpc('saveRegistration',[submission.reference,submission.requestId,submission.version,submission.payload,submission.configVersion]);
+      let response=await rpc('saveRegistration',[submission.reference,submission.requestId,submission.version,submission.payload,submission.configVersion]);
+      // This specific server warning is sent only after the original reply is saved and verified.
+      if(response&&response.ok===false&&response.code==='VERIFY'&&response.message==='回覆已收到，但顯示資料尚未核對完成，請保留畫面並重試。'){
+        let latest=null;
+        try{latest=await rpc('getRegistration',[submission.reference]);}catch(_){}
+        if(latest&&latest.ok&&latest.group&&latest.group.id===data.group.id&&latest.version===submission.version+1&&latest.registration&&typeof latest.registration==='object'&&!Array.isArray(latest.registration)){
+          response=latest;
+        }else{
+          $('reload-latest').hidden=false;
+          $('save-button').hidden=true;
+          showError('save-error','回覆已儲存。暫時無法顯示這次的回填內容，請用下方按鈕載入最新資料，不用再次送出。');
+          return;
+        }
+      }
       if(!response||!response.ok){if(response&&['CONFLICT','CONFIG_CHANGED','CLOSED'].includes(response.code))$('reload-latest').hidden=false;throw new Error(response&&response.message||'尚未確認儲存完成，請稍後重試。');}
       if(!response.registration||!Number.isSafeInteger(Number(response.version)))throw new Error('回覆資料不完整，尚未確認儲存完成。請保留本頁並重試。');
       version=Number(response.version);data.registration=response.registration;dirty=false;pendingRequest=null;populate(response.registration);showSuccess(response.registration,response.updatedAt,true);
@@ -825,7 +838,7 @@ function partyRequestId() {
   document.querySelectorAll('input[name="child-attendance"]').forEach(input=>input.addEventListener('change',()=>{if(!childrenForced)childAttendanceManual=selected('child-attendance');}));
   $('registration-form').addEventListener('input',()=>{dirty=true;updateCounts();});
   $('registration-form').addEventListener('change',()=>{dirty=true;updateCounts();});
-  $('registration-form').addEventListener('submit',event=>{event.preventDefault();$('form-error').hidden=true;try{reviewPayload=capture();renderSummary('review-summary',reviewPayload);$('registration-form').hidden=true;$('review-state').hidden=false;$('success-state').hidden=true;$('save-error').hidden=true;$('save-button').textContent='確認並送出 →';setStep(2);scrollTop();}catch(error){showError('form-error',error.message);}});
+  $('registration-form').addEventListener('submit',event=>{event.preventDefault();$('form-error').hidden=true;try{reviewPayload=capture();renderSummary('review-summary',reviewPayload);$('registration-form').hidden=true;$('review-state').hidden=false;$('success-state').hidden=true;$('save-error').hidden=true;$('save-button').hidden=false;$('save-button').textContent='確認並送出 →';setStep(2);scrollTop();}catch(error){showError('form-error',error.message);}});
   $('back-button').addEventListener('click',()=>{$('review-state').hidden=true;$('registration-form').hidden=false;setStep(1);scrollTop();});
   $('save-button').addEventListener('click',save);
   $('edit-button').addEventListener('click',()=>{$('success-state').hidden=true;$('registration-form').hidden=false;$('review-state').hidden=true;setStep(1);scrollTop();});
