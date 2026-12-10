@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none';">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <title>瑞恩尾牙，相聚同歡</title>
+  <style>
+    :root{color-scheme:light;--ink:#173343;--green:#173c39;--muted:#687873;--line:#dfe3da;--paper:#fffefa;--cream:#f6f3ea;--gold:#b18a4e;--red:#a43c32}*{box-sizing:border-box}body{margin:0;background:var(--cream);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);font-size:15px;line-height:1.7}button,input,select,textarea{font:inherit}button{cursor:pointer}input,textarea,button{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}[hidden]{display:none!important}.shell{width:min(100%,840px);margin:0 auto;padding:34px 28px 40px}.brandline{display:flex;justify-content:space-between;align-items:center;color:var(--green);font-size:12px;letter-spacing:.11em}.brandline span{color:var(--muted);font-size:10px;letter-spacing:.08em}.eyebrow{display:flex;align-items:center;gap:9px;font-size:11px;color:var(--gold);letter-spacing:.13em;margin:28px 0 10px}.eyebrow:before{content:"";width:20px;height:1px;background:var(--gold)}h1{font-size:32px;line-height:1.35;font-weight:650;letter-spacing:.03em;margin:0 0 12px}h2{font-size:19px;font-weight:650;line-height:1.5;margin:0}h3{font-size:15px;margin:0;font-weight:650}.intro{color:var(--muted);font-size:13px;margin:0 0 23px}.event-info{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:1px;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--line);margin:22px 0 15px}.event-info>div{background:#fdfcf7;padding:13px 16px;min-width:0}.event-info small{display:block;color:var(--muted);font-size:10px;letter-spacing:.08em;margin-bottom:3px}.event-info strong{font-size:13px;font-weight:550;overflow-wrap:anywhere}.notice{font-size:12px;line-height:1.8;color:#627466;background:#edf0e8;border-radius:8px;padding:11px 14px;margin:14px 0}.notice.warning{background:#fff0d8;color:#795721}.stepper{display:flex;list-style:none;padding:0;margin:25px 0;gap:10px}.stepper li{display:flex;align-items:center;gap:7px;color:#9aA29b;font-size:12px;flex:1}.stepper li:not(:last-child):after{content:"";height:1px;background:var(--line);flex:1;margin-left:8px}.stepper span{width:24px;height:24px;border:1px solid #cbd4cb;border-radius:50%;display:grid;place-items:center;font-size:11px;flex-shrink:0}.stepper .active{color:var(--green);font-weight:650}.stepper .active span{color:#fff;background:var(--green);border-color:var(--green)}.card{border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:24px;margin:18px 0;box-shadow:0 8px 25px #173c3903}.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:19px}.section-head p{margin:5px 0 0;font-size:12px;color:var(--muted)}.section-no{display:grid;place-items:center;flex-shrink:0;width:31px;height:31px;background:#edf1e9;color:#647a6b;border-radius:50%;font-size:11px}.identity{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:19px 22px;background:var(--green);border-radius:13px;color:#fff}.identity small{display:block;font-size:10px;color:#c0d2c5;letter-spacing:.08em}.identity strong{display:block;font-size:20px;font-weight:600;margin-top:2px}.identity .original{text-align:right}.identity .original strong{font-size:16px;letter-spacing:.05em}.identity-note{margin:9px 1px 0;font-size:11px;color:var(--muted)}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:10px 0 18px}.choice{position:relative;cursor:pointer}.choice input{position:absolute;opacity:0;width:1px;height:1px}.choice span{display:block;border:1px solid #d5dcd2;border-radius:9px;padding:13px 6px;text-align:center;font-size:13px;color:var(--muted);background:#fff}.choice input:checked+span{background:#edf3eb;border-color:var(--green);color:var(--green);box-shadow:inset 0 0 0 1px var(--green);font-weight:650}.choice input:focus-visible+span{outline:3px solid var(--gold);outline-offset:3px}.field-label{display:block;font-size:12px;font-weight:650;margin:0 0 7px}.field-label em{font-size:10px;font-style:normal;color:var(--muted);font-weight:400;margin-left:5px}.count-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.count-grid label{display:block;font-size:12px;font-weight:550}.count-grid input{margin-top:6px}.text-input,input[type=number],textarea{width:100%;border:1px solid #ccd5ca;background:#fff;border-radius:8px;color:var(--ink);padding:10px 12px;box-shadow:none;font-size:15px;min-height:44px}.text-input:focus,input[type=number]:focus,textarea:focus{border-color:var(--green)}input[type=number]{text-align:center;font-variant-numeric:tabular-nums}.help{font-size:11px;line-height:1.8;color:var(--muted);margin:8px 0 0}.divider{height:1px;background:var(--line);margin:20px 0}.row-two{display:grid;grid-template-columns:1fr 2fr;gap:15px}.block-field{margin-top:18px}textarea{resize:vertical;line-height:1.65;min-height:85px}.count-total{color:var(--green);font-size:12px;text-align:right;margin-top:8px}.muted-box{background:#f4f5ef;border:1px dashed #d8dfd3;border-radius:9px;padding:15px;color:var(--muted);font-size:12px}.meal-block+.meal-block{border-top:1px solid var(--line);padding-top:22px;margin-top:22px}.meal-meta{font-size:11px;color:var(--muted);margin:3px 0 10px}.actions{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:24px}.actions p{font-size:11px;color:var(--muted);margin:0;max-width:290px}.button{border:0;background:var(--green);color:white;border-radius:9px;padding:13px 22px;min-height:48px;font-size:14px;font-weight:600;white-space:nowrap}.button .arrow{margin-left:24px}.button.secondary{background:transparent;border:1px solid #c8d2c5;color:var(--green)}.button:disabled{opacity:.5;cursor:default}.button.full{width:100%}.error{font-size:13px;padding:13px 15px;background:#faece8;border:1px solid #e8c4b9;border-radius:8px;color:var(--red);white-space:pre-wrap;margin:16px 0}.success-icon{width:59px;height:59px;display:grid;place-items:center;color:white;background:var(--green);border-radius:50%;font-size:25px;margin:0 auto 19px}.success-head{text-align:center;padding:20px 0 8px}.success-head h2{font-size:26px;margin-bottom:8px}.success-head p{font-size:13px;color:var(--muted);margin:0}.summary-list{margin:0}.summary-row{display:grid;grid-template-columns:105px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}.summary-row:last-child{border-bottom:0}.summary-row dt{color:var(--muted)}.summary-row dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}.review-note{font-size:12px;color:var(--muted);margin:8px 0 0}.link-button{background:none;border:0;padding:0;color:var(--green);text-decoration:underline;text-underline-offset:3px;font-size:12px}.center-state{text-align:center;padding:70px 25px;background:var(--paper);border:1px solid var(--line);border-radius:18px;margin-top:28px}.center-state p{font-size:13px;color:var(--muted)}.spinner{height:35px;width:35px;border:3px solid #dce5d8;border-top-color:var(--green);border-radius:50%;animation:spin .9s linear infinite;margin:0 auto 20px}@keyframes spin{to{transform:rotate(360deg)}}.saving{position:fixed;z-index:1000;inset:0;background:rgba(246,243,234,.97);display:flex;align-items:center;justify-content:center;padding:24px}.saving-box{max-width:450px;text-align:center}.saving h2{font-size:25px;margin-bottom:12px}.saving p{font-size:14px;color:var(--muted);line-height:1.9}.saving .spinner{width:46px;height:46px;border-width:4px;margin-bottom:27px}.saving small{font-size:11px;color:var(--muted)}footer{text-align:center;color:#8b978f;font-size:10px;letter-spacing:.07em;padding-top:25px}.access-form{text-align:left;max-width:430px;margin:22px auto 0}.access-form .button{margin-top:14px}.access-form .text-input{font-size:16px}.readonly-note{border-left:3px solid #b48b4e;padding-left:13px;margin:20px 0;font-size:12px;color:#795721}.saved-badge{display:inline-block;background:#edf3e8;color:var(--green);font-size:10px;padding:3px 8px;border-radius:20px;margin-bottom:11px}.status-total{font-weight:600;font-size:15px}.edit-time{font-size:10px;color:var(--muted);margin-top:15px;text-align:center}.field-note{font-size:11px;color:var(--gold);margin:7px 0 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:600px){body{font-size:14px}.shell{padding:24px 17px 30px}.brandline{font-size:11px}.brandline span{font-size:8px}.eyebrow{margin-top:22px;font-size:10px}h1{font-size:27px}.intro{font-size:12px;margin-bottom:18px}.event-info{grid-template-columns:1fr 1fr;margin-top:18px}.event-info>div:first-child{grid-column:span 2}.event-info>div{padding:10px 13px}.event-info strong{font-size:12px}.stepper{margin:22px 0;gap:7px}.stepper li{font-size:11px;gap:5px}.stepper li:not(:last-child):after{margin-left:3px}.card{padding:21px 17px;border-radius:13px;margin:15px 0}h2{font-size:18px}.section-head{gap:8px}.section-head p{font-size:11px}.identity{padding:17px}.identity strong{font-size:20px}.identity .original strong{font-size:15px}.count-grid{gap:9px}.count-grid input,.text-input,textarea{font-size:16px}.choices{gap:7px}.choice span{font-size:12px;padding:12px 4px}.row-two{grid-template-columns:1fr}.count-total{font-size:11px}.actions{flex-direction:column-reverse;gap:13px;align-items:stretch}.actions .button{width:100%}.actions p{text-align:center;max-width:none;font-size:11px}.review-actions{flex-direction:column}.review-actions .button:first-child{order:2}.summary-row{grid-template-columns:86px 1fr;gap:10px;font-size:12px}.success-head h2{font-size:24px}.center-state{padding:42px 20px}.saving h2{font-size:22px}.saving p{font-size:13px}.notice{font-size:11px}.button{font-size:14px;padding:13px 18px}.meal-meta{font-size:10px}}@media(prefers-reduced-motion:reduce){.spinner{animation-duration:2s}}
+
+  </style>
+  <style>
+    select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.name-picker{padding:39px 26px 29px}.picker-symbol{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin:0 auto 16px;background:#edf3e8;color:var(--green);font-size:22px}.name-picker h2{font-size:25px}.name-picker>p{margin:9px 0 0;font-size:13px}.participant-select{width:100%;padding:14px 39px 14px 15px;border:1px solid #bfcdbd;border-radius:9px;background:#fff;color:var(--ink);font-size:16px;min-height:53px}.participant-select:disabled{background:#f3f5ef;color:var(--muted)}.picker-status{font-size:11px!important;text-align:left;min-height:21px;margin:7px 0!important}.name-picker .name-notice{max-width:430px;margin:21px auto 0;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.8}.participant-switch{display:flex;justify-content:flex-end;margin:13px 0 0}.participant-switch .link-button{font-size:11px}.participant-switch .link-button:disabled{opacity:.45;cursor:default}.name-picker .link-button{margin-top:13px}@media(max-width:600px){.name-picker{padding:29px 19px 24px}.name-picker h2{font-size:23px}.name-picker>p{font-size:12px}.participant-select{font-size:16px}}
+
+  </style>
+  <style>
+    .hotpot-room{background:#edf2e9;border-radius:9px;padding:12px 14px;margin-bottom:17px;font-size:12px;color:var(--green)}.hotpot-room strong{font-weight:650}.hotpot-room p{font-size:11px;line-height:1.8;color:var(--muted);margin:5px 0 0}.hotpot-choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:10px}.hotpot-choice{position:relative;cursor:pointer}.hotpot-choice input{position:absolute;opacity:0;width:1px;height:1px}.hotpot-choice span{display:flex;align-items:center;justify-content:space-between;gap:9px;border:1px solid #d5dcd2;border-radius:9px;padding:13px 14px;background:#fff;font-size:13px;color:var(--ink)}.hotpot-choice span:after{content:"";width:17px;height:17px;flex-shrink:0;border:1px solid #b9c7b4;border-radius:5px}.hotpot-choice input:checked+span{border-color:var(--green);background:#edf3eb;box-shadow:inset 0 0 0 1px var(--green);font-weight:650}.hotpot-choice input:checked+span:after{content:"✓";display:grid;place-items:center;background:var(--green);border-color:var(--green);color:#fff;font-size:12px}.hotpot-choice input:disabled:not(:checked)+span{opacity:.5}.hotpot-choice input:focus-visible+span{outline:3px solid var(--gold);outline-offset:3px}.hotpot-serving{max-width:180px}.hotpot-pair{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:10px}.hotpot-pair label{font-size:12px;font-weight:550}.hotpot-pair input{margin-top:6px}.hotpot-total{font-size:11px;text-align:right;color:var(--muted);margin:8px 0 0}.hotpot-total.mismatch{color:var(--red)}.hotpot-scope{font-size:12px;color:var(--green);font-weight:600;line-height:1.8;margin:12px 0 0}@media(max-width:600px){.hotpot-choice-grid{gap:8px}.hotpot-choice span{font-size:12px;padding:12px 10px}.hotpot-pair{gap:9px}.hotpot-serving{max-width:none}.hotpot-scope{font-size:11px}}
+
+  </style>
+  <style>
+    /* Limestone, warm metal and water: a CSS-only Roman bath motif. */
+    :root{--ink:#203e3b;--green:#174f4a;--muted:#6c7770;--line:#ded9ca;--paper:#fffcf5;--cream:#f1ecdf;--gold:#a98b52;--red:#a43c32;--serif:"Noto Serif TC","Songti TC","PMingLiU","Noto Serif CJK TC",serif}
+    html{min-width:320px;background:var(--cream)}
+    body{background:radial-gradient(ellipse at 15% 0,#fffaf0 0,transparent 55%),var(--cream);font-size:16px;line-height:1.8}
+    .shell{width:min(100%,900px);padding:27px 28px 42px}
+    .shell>*{min-width:0}
+    .brandline{padding:0 3px 20px;font-size:13px;letter-spacing:.19em}
+    .brandline span{color:#8b866f;font-size:9px;letter-spacing:.17em}
+    h1,h2,.hero-hotel,.identity strong,.saving h2{font-family:var(--serif)}
+    h2{font-size:23px;font-weight:600;letter-spacing:.055em}
+    h3{font-size:16px;letter-spacing:.03em}
+    .hero{position:relative;isolation:isolate;overflow:hidden;padding:38px 38px 32px;border-radius:120px 120px 19px 19px;background:#164944;color:#fff9e9;box-shadow:0 16px 42px #1c413b12;border:1px solid #42625a}
+    .hero:before{position:absolute;inset:10px;content:"";border:1px solid #c4ac743b;border-radius:112px 112px 11px 11px;pointer-events:none;z-index:3}
+    .hero-copy{position:relative;z-index:2;width:75%;padding-top:13px}
+    .hero .eyebrow{margin:0 0 15px;color:#d6c398;font-size:10px;letter-spacing:.2em;gap:10px}
+    .hero .eyebrow:before{background:#bda46d;width:24px}
+    .hero h1{font-size:35px;font-weight:500;line-height:1.5;letter-spacing:.065em;margin:0 0 12px;overflow-wrap:anywhere;text-wrap:balance}
+    .hero .intro{color:#d5dfd2;font-size:13px;line-height:1.9;margin:0;max-width:390px}
+    .hero-event{display:flex;gap:23px;flex-wrap:wrap;margin-top:28px;padding-top:19px;border-top:1px solid #d5c79c38}
+    .hero-event>div{min-width:0}
+    .hero-event small{display:block;font-size:10px;font-weight:400;letter-spacing:.16em;color:#c9c5a9;margin-bottom:3px}
+    .hero-hotel{display:block;font-weight:500;letter-spacing:.055em;font-size:18px;line-height:1.6;overflow-wrap:anywhere}
+    .hero-date{display:block;font-size:20px;line-height:1.45;font-weight:400;letter-spacing:.09em;font-variant-numeric:tabular-nums}
+    .hero-art{position:absolute;right:0;top:0;bottom:0;width:38%;opacity:.8;pointer-events:none;z-index:0}
+    .bath-arch{position:absolute;right:32px;bottom:34px;width:164px;height:250px;border-radius:100px 100px 0 0;border:1px solid #d9c7926b;background:linear-gradient(145deg,#d3ceb022,#d3ceb003)}
+    .bath-arch:before{content:"";position:absolute;inset:12px;border:1px solid #ddcda448;border-radius:90px 90px 0 0}
+    .bath-arch:after{content:"";position:absolute;left:50%;top:-16px;width:1px;height:39px;background:#dfc89475;transform:rotate(9deg)}
+    .bath-column{position:absolute;bottom:0;top:87px;width:21px;border-top:5px double #d6c18b73;border-bottom:5px double #d6c18b73;background:repeating-linear-gradient(90deg,transparent 0,transparent 4px,#cfbb842b 5px,#cfbb842b 6px)}
+    .bath-column.left{left:-14px}.bath-column.right{right:-14px}
+    .bath-pool{position:absolute;width:278px;height:72px;right:-20px;bottom:8px;border-radius:50%;border:1px solid #d7c69770;background:linear-gradient(180deg,#79a69a22,#79a69a05)}
+    .bath-pool:before,.bath-pool:after{content:"";position:absolute;inset:12px 21px;border:1px solid #c3d7be4d;border-radius:50%}
+    .bath-pool:after{inset:24px 50px}
+    .center-state{border:1px solid #dcd4c1;border-radius:20px;background:linear-gradient(145deg,#fffdf7,#fbf7ec);box-shadow:0 10px 32px #5c584608;margin-top:23px}
+    .name-picker{padding:28px 36px 27px;position:relative}
+    .picker-symbol{border-radius:28px 28px 5px 5px;width:47px;height:55px;background:transparent;border:1px solid #bca571;color:var(--gold);font-size:23px;margin-bottom:14px;box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px #cdbb946b}
+    .name-picker h2{font-size:27px}
+    .name-picker>p{font-size:13px;color:var(--muted)}
+    .access-form{max-width:470px;margin-top:23px}
+    .field-label{font-size:14px;line-height:1.8;margin-bottom:9px;color:#34534b}
+    .field-label em{font-size:11px;display:inline-block;font-weight:400}
+    .participant-select,.text-input,input[type=number],textarea{font-size:16px;min-height:51px;border:1px solid #cdcdbd;border-radius:9px;background:#fffefa;color:#203e3b;padding:12px;min-width:0;max-width:100%}
+    .participant-select{min-height:56px;padding-right:36px}
+    input::placeholder,textarea::placeholder{color:#8b9285;opacity:1}
+    .participant-select:disabled{color:#778273;background:#f1f0e5}
+    .picker-status{font-size:12px!important;min-height:22px;margin-top:8px!important}
+    .name-picker .name-notice{max-width:470px;font-size:11px;line-height:1.9;border-top-color:#dfd8c7;padding-top:17px;margin-top:20px}
+    .event-info{grid-template-columns:1.3fr 1fr 1fr;border-color:#dcd5c4;border-radius:12px;background:#dcd5c4;margin:23px 0 15px}
+    .event-info>div{background:#f9f6ed;padding:13px 16px}
+    .event-info small{font-size:11px;color:#7c806e}
+    .event-info strong{font-size:14px;color:#38544c}
+    .notice{background:#e9eee2;color:#4d6355;border-radius:9px;font-size:13px;line-height:1.8}
+    .stepper{margin:29px 0 25px;gap:12px}
+    .stepper li{font-size:13px;gap:8px;color:#858d7d}
+    .stepper span{width:29px;height:29px;border-color:#bdc6b5;background:#f7f5eb;font-size:12px}
+    .stepper li:not(:last-child):after{background:#d3d5c5}
+    .identity{background:linear-gradient(120deg,#194e46,#296055);border:1px solid #386359;padding:20px 24px;border-radius:13px}
+    .identity small{font-size:11px;letter-spacing:.13em;color:#c3d1bc}
+    .identity strong{font-size:25px;font-weight:500;letter-spacing:.07em;overflow-wrap:anywhere}
+    .identity .original strong{font-family:inherit;font-size:16px;letter-spacing:.02em}
+    .identity-note{font-size:12px;line-height:1.9;margin-top:10px}
+    .participant-switch .link-button{font-size:12px;min-height:32px}
+    .card{border:1px solid #ddd6c4;background:var(--paper);border-radius:16px;padding:29px;margin:21px 0;box-shadow:0 7px 23px #625e4606}
+    .section-head{margin-bottom:24px;gap:15px}
+    .section-head>div{min-width:0}
+    .section-head p{font-size:13px;line-height:1.8;margin-top:6px}
+    .section-no{width:34px;height:43px;border:1px solid #c6b27e;border-radius:20px 20px 4px 4px;background:#f7f2e5;color:#8d7847;font-family:Georgia,serif;font-size:14px;letter-spacing:.02em}
+    .choices{gap:10px;margin:11px 0 20px}
+    .choice{min-width:0}
+    .choice span{min-height:51px;padding:12px 7px;background:#fffefa;border-color:#d1d3c4;font-size:14px;line-height:1.8;color:#677568}
+    .choice input:checked+span{background:#e9efe3;color:#174f4a;border-color:#295b4c;box-shadow:inset 0 0 0 1px #295b4c;font-weight:600}
+    .count-grid{gap:13px}.count-grid label{font-size:13px;color:#53694f}
+    .count-grid input{margin-top:7px}.count-total{font-size:13px}
+    .row-two{gap:18px}.row-two>div{min-width:0}
+    .help{font-size:12px;line-height:1.9}.field-note{font-size:12px}
+    .muted-box{background:#f4f2e9;border:1px dashed #d4d1bd;border-radius:9px;padding:16px;color:#727969;font-size:13px;line-height:1.9}
+    .divider{background:#e4dece;margin:24px 0}.block-field{margin-top:22px}
+    .hotpot-room{background:#e9eee3;color:#4d6654;padding:15px 16px;border:1px solid #d7dfcf;border-radius:9px;font-size:13px;line-height:1.8;margin-bottom:22px;overflow-wrap:anywhere}
+    .hotpot-room strong{font-size:13px}.hotpot-room p{margin:6px 0 0}
+    .hotpot-scope{border-left-color:var(--gold);font-size:13px;background:#f6f1e4}
+    .hotpot-serving{max-width:230px}.hotpot-serving input{margin-top:2px}
+    .hotpot-choice-grid{gap:10px}.hotpot-choice{min-width:0}.hotpot-choice span{font-size:14px;min-height:52px;padding:13px 10px;background:#fffefa;border-color:#d1d3c4}
+    .hotpot-choice input:checked+span{border-color:#295b4c;background:#e9efe3;color:#174f4a;box-shadow:inset 0 0 0 1px #295b4c}
+    .hotpot-pair{gap:13px}.hotpot-pair label{font-size:14px;color:#53694f;min-width:0}.hotpot-pair input{font-size:16px}
+    .hotpot-total{font-size:12px;color:#476b54}.hotpot-total.mismatch{color:var(--red)}
+    .actions{gap:18px;margin-top:28px}.actions p{font-size:12px;line-height:1.9}
+    .button{background:#1c554c;border:1px solid #1c554c;border-radius:9px;min-height:53px;padding:13px 23px;font-size:15px;letter-spacing:.035em;white-space:normal;line-height:1.6;box-shadow:0 4px 11px #194e4610}
+    .button:hover:not(:disabled){background:#123f39;border-color:#123f39}
+    .button.secondary{background:#faf7ed;border-color:#b6c2aa;color:#315b49;box-shadow:none}
+    .button.secondary:hover:not(:disabled){background:#edf0e2;border-color:#9cac8b}
+    .button:disabled{opacity:.5}.button .arrow{margin-left:17px}.link-button{font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+    .summary-row{grid-template-columns:125px minmax(0,1fr);gap:18px;padding:16px 0;font-size:14px;border-bottom-color:#e5decd}
+    .summary-row dt{font-size:13px;color:#7a7c69}.summary-row dd{min-width:0;color:#315044}
+    .review-note{font-size:13px;line-height:1.8}.success-head h2{font-size:29px;font-weight:500;letter-spacing:.07em}
+    .success-head p{font-size:14px}.success-icon{border-radius:34px 34px 6px 6px;width:62px;height:70px;background:#e8eee0;border:1px solid #b1c3a2;color:#28594a;font-size:27px}
+    .saved-badge{font-size:11px;background:#f0eddd;color:#7a714b;padding:4px 11px;letter-spacing:.04em}
+    .edit-time{font-size:11px}.error{font-size:14px;overflow-wrap:anywhere}
+    .saving{background:rgba(242,238,225,.98);padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));overflow:auto}
+    .saving-box{width:100%;max-width:430px;padding:47px 26px 34px;border-radius:145px 145px 15px 15px;border:1px solid #d7c9a6;background:#fffbf1;box-shadow:0 20px 60px #4b5a3d0d}
+    .saving h2{font-size:25px;line-height:1.6;font-weight:500}.saving p{font-size:14px;color:#626f5b}.saving small{font-size:12px;color:#86866e}
+    .spinner{border-color:#dbdfcd;border-top-color:#2d6353}.saving .spinner{width:40px;height:40px;border-width:3px}
+    footer{padding-top:30px;color:#8b8976;font-size:11px;letter-spacing:.13em}
+    @media(max-width:600px){
+      .shell{padding:18px 16px max(29px,env(safe-area-inset-bottom))}.brandline{padding:0 3px 15px;font-size:12px}.brandline span{font-size:8px;letter-spacing:.11em}
+      .hero{padding:31px 23px 26px;border-radius:88px 88px 15px 15px}.hero:before{inset:8px;border-radius:80px 80px 9px 9px}.hero-copy{width:100%;padding-top:11px}
+      .hero .eyebrow{font-size:9px;letter-spacing:.15em;margin-bottom:11px}.hero .eyebrow:before{width:17px}.hero h1{font-size:28px;line-height:1.5;letter-spacing:.045em;margin-bottom:10px}.hero .intro{font-size:12px;max-width:250px;line-height:1.9}
+      .hero-art{width:60%;opacity:.32}.bath-arch{right:-12px;width:145px;height:247px;bottom:25px}.bath-pool{right:-74px;bottom:3px}.hero-event{gap:11px;margin-top:21px;padding-top:14px;flex-direction:column}.hero-event small{font-size:9px;letter-spacing:.14em;margin-bottom:1px}.hero-hotel{font-size:17px}.hero-date{font-size:20px;letter-spacing:.1em}.hero-event>div:last-child{display:flex;align-items:center;gap:12px}.hero-event>div:last-child small{margin:0}
+      .name-picker{padding:25px 21px 22px;margin-top:18px}.picker-symbol{width:41px;height:48px;font-size:20px;margin-bottom:13px}.name-picker h2{font-size:24px}.name-picker>p{font-size:12px;line-height:1.9}.access-form{margin-top:20px}.name-picker .name-notice{font-size:11px;margin-top:18px;padding-top:15px}
+      .event-info{grid-template-columns:1fr 1fr;margin-top:19px}.event-info>div:first-child{grid-column:span 2}.event-info>div{padding:11px 13px}.event-info small{font-size:10px}.event-info strong{font-size:13px}
+      .stepper{margin:23px 0 21px;gap:6px}.stepper li{font-size:11px;gap:5px}.stepper span{width:25px;height:25px;font-size:11px}.stepper li:not(:last-child):after{margin-left:2px}
+      .identity{padding:17px}.identity strong{font-size:23px}.identity .original strong{font-size:13px}.identity small{font-size:10px}.identity-note{font-size:11px}
+      .card{padding:22px 18px;margin:17px 0;border-radius:13px}.section-head{margin-bottom:20px;gap:10px}h2{font-size:22px;letter-spacing:.025em}.section-head p{font-size:12px;line-height:1.85}.section-no{width:30px;height:39px;font-size:13px}
+      .field-label{font-size:13px}.field-label em{font-size:11px;margin-left:3px}.choices{gap:7px}.choice span{padding:13px 3px;font-size:12px;min-height:49px}.count-grid{gap:9px}.count-grid label{font-size:12px}.count-grid input{padding:10px 5px}.row-two{grid-template-columns:1fr;gap:19px}
+      input[type=number],.text-input,textarea,.participant-select,.hotpot-pair input{font-size:16px;min-width:0}.help,.field-note{font-size:11px;line-height:1.9}.count-total{font-size:12px}.muted-box{font-size:12px;padding:13px}.notice{font-size:12px}.hotpot-room{padding:13px;font-size:12px}.hotpot-room strong{font-size:12px}.hotpot-scope{font-size:12px}.hotpot-choice span{font-size:13px;padding:13px 7px}.hotpot-pair label{font-size:13px}.hotpot-total{font-size:11px}.hotpot-serving{max-width:none}
+      .actions{flex-direction:column-reverse;gap:15px;align-items:stretch;margin-top:24px}.actions .button{width:100%}.actions p{max-width:none;text-align:center;font-size:11px}.button{font-size:15px;padding:14px 16px;min-height:54px}.review-actions{flex-direction:column}.review-actions .button:first-child{order:2}
+      .summary-row{grid-template-columns:1fr;gap:4px;padding:14px 0;font-size:14px}.summary-row dt{font-size:11px;letter-spacing:.06em}.review-note{font-size:12px}.success-head{padding-top:12px}.success-head h2{font-size:25px}.success-head p{font-size:13px}.error{font-size:13px}.saving-box{padding:40px 20px 29px}.saving h2{font-size:23px}.saving p{font-size:13px}.saving small{font-size:11px}
+      .center-state:not(.name-picker){padding:37px 19px}.center-state:not(.name-picker) h2{font-size:21px}footer{font-size:10px;letter-spacing:.09em;padding-top:25px}
+    }
+    @media(prefers-reduced-motion:reduce){.spinner{animation-duration:2s}}
+
+      .detail-fieldset{border:0;padding:0;margin:0}.vehicle-list{display:grid;gap:13px;margin-top:17px}.vehicle-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}.vehicle-row label{min-width:0;font-size:13px;color:var(--ink)}.vehicle-row input{margin-top:7px;text-transform:uppercase;width:100%;min-width:0}.button.compact{min-height:48px;padding:10px 16px;font-size:13px;margin-top:12px}.vehicle-row .button{margin-top:0}.check-line{display:flex;gap:11px;align-items:center;min-height:48px;line-height:1.6;font-size:14px;color:#315044;cursor:pointer}.check-line input[type=checkbox]{width:22px;height:22px;flex:0 0 22px;accent-color:#24584f;margin:0}.vehicle-list+.button{margin-bottom:5px}.child-supplies{margin-top:20px;padding:20px;border:1px solid #ddd6c2;border-radius:15px;background:#f6f4ea}.supply-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.supply-option{padding:10px 14px;border:1px solid #ded8c8;border-radius:11px;background:#fffdf6;min-width:0}.supply-quantity{padding:7px 0 5px}.supply-quantity label{display:block;font-size:12px;color:#65766b;margin-bottom:6px}.supply-quantity input{width:100%;min-height:48px;font-size:16px}.supply-grid [hidden]{display:none!important}.child-supplies textarea{font-size:16px}.field-label em.required-note{color:#8a6035}
+    @media(max-width:600px){.child-supplies{padding:15px 12px}.supply-grid{grid-template-columns:1fr;gap:10px}.vehicle-row{grid-template-columns:minmax(0,1fr) auto;gap:8px}.vehicle-row input{font-size:16px}.vehicle-row .button{padding:11px 12px;min-height:50px}.check-line{font-size:14px;min-height:50px}.detail-fieldset .choices{gap:6px}.detail-fieldset .choice span{font-size:12px;padding:13px 4px}.supply-option{padding:9px 12px}}
+    .child-ages-panel{margin:18px 0;padding:17px;background:#f5f3e9;border:1px solid #ddd6c2;border-radius:13px}.child-age-rows{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:12px}.child-age-row{min-width:0}.child-age-row label{display:block;font-size:13px;line-height:1.6;color:#315044}.child-age-row select{width:100%;min-width:0;min-height:48px;font-size:16px;padding:11px 12px;margin-top:7px;border:1px solid #cbd0bf;border-radius:9px;background:#fffdf6;color:#244d43}.child-age-row .button{margin:7px 0 0;width:100%;min-height:44px}.manual-age-actions{display:flex;gap:10px;flex-wrap:wrap}.manual-age-actions .button{flex:1;min-height:48px}.child-ages-panel [hidden]{display:none!important}
+    @media(max-width:600px){.child-ages-panel{padding:15px 12px}.child-age-rows{grid-template-columns:1fr;gap:13px}.manual-age-actions{flex-direction:column;gap:0}.child-age-row select{font-size:16px;min-height:50px}}
+    .bed-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bed-choice-grid .choice{min-width:0}.bed-choice-grid .choice span{min-height:50px;padding:13px 8px}
+</style>
+
+  <style id="roman-cartoon-theme">
+    /* Original artwork and restrained decorative motion; forms stay on opaque paper. */
+    :root{--paper:#fffdf6;--cream:#f3edde;--green:#20594f;--gold:#aa8748;--line:#dfd5bf}
+    body{background:radial-gradient(ellipse at 0 5%,#e5ead9 0,transparent 36%),radial-gradient(ellipse at 100% 37%,#e3eadf 0,transparent 40%),#f3edde}
+    .shell{width:min(100%,1120px);padding:22px 30px 46px}
+    .brandline{gap:16px;padding:0 6px 17px;font-weight:600;letter-spacing:.14em}
+    .brand-meta{display:flex;align-items:center;gap:17px}
+    .brandline .brand-meta>span{font-size:9px;letter-spacing:.16em;font-weight:400}
+    .motion-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 11px;border:1px solid #cfc3a3;border-radius:24px;background:#fffcf3;color:#50694f;font-size:11px;letter-spacing:.035em;box-shadow:none;flex-shrink:0}
+    .motion-toggle:before{content:"≋";font-size:19px;line-height:1;color:#987d43}
+    .motion-toggle[aria-pressed="false"]{color:#747966;background:#f1efe4}
+    .motion-toggle:disabled{cursor:default;opacity:.8}
+    .hero{display:grid;grid-template-columns:minmax(0,.81fr) minmax(0,1.35fr);padding:0;border:1px solid #d4c39b;border-radius:36px 36px 20px 20px;background:#fff9e9;color:#244b3e;box-shadow:0 16px 50px #514d2410;overflow:hidden;isolation:isolate}
+    .hero:before{inset:9px;border:1px solid #b3985a72;border-radius:29px 29px 13px 13px;z-index:3}
+    .hero-copy{display:flex;flex-direction:column;justify-content:center;width:100%;padding:35px 27px 35px 33px;min-width:0;z-index:2;background:linear-gradient(130deg,#fffdf6,#fbf1da)}
+    .hero .eyebrow{color:#997d43;font-size:9px;line-height:1.8;letter-spacing:.16em;gap:8px;margin:0 0 16px}
+    .hero .eyebrow:before{width:20px;background:#b8944e;flex-shrink:0}
+    .hero h1{font-size:34px;line-height:1.52;letter-spacing:.06em;font-weight:600;color:#244d3a;margin-bottom:15px;text-wrap:balance}
+    .hero .intro{color:#6a765f;font-size:13px;line-height:2;max-width:none;margin:0}
+    .hero-event{display:flex;flex-direction:column;gap:15px;margin-top:24px;padding-top:18px;border-top:1px solid #d4bc8370}
+    .hero-event small{color:#8b805e;font-size:10px;margin-bottom:2px}
+    .hero-hotel{font-size:17px;color:#425c45;font-weight:600;line-height:1.8}
+    .hero-date{color:#89713e;font-size:21px;letter-spacing:.1em}
+    .roman-scene{position:relative;isolation:isolate;min-width:0;min-height:440px;overflow:hidden;background:#d9dfca}
+    .roman-scene:after{content:"";position:absolute;inset:0;box-shadow:inset 16px 0 30px #a38d4411;pointer-events:none;z-index:3}
+    .roman-scene-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 50%;display:block;pointer-events:none}
+    .roman-scene-decoration{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+    .roman-steam{position:absolute;bottom:32%;left:66%;width:36px;height:115px;opacity:.28;background:radial-gradient(ellipse at 45% 55%,#fffef2 0,#fffef29c 30%,transparent 68%);border-radius:50%;filter:blur(4px);transform:rotate(12deg)}
+    .roman-steam.s2{left:81%;bottom:35%;height:100px;width:30px;opacity:.35;transform:rotate(-12deg)}
+    .roman-steam.s3{left:58%;bottom:32%;height:83px;width:27px;opacity:.24}
+    .roman-ripple{position:absolute;left:66%;bottom:28%;width:100px;height:25px;border:1px solid #ffffe2a3;border-radius:50%;opacity:.65;transform:translateX(-50%)}
+    .roman-ripple.r2{width:72px;height:18px;bottom:35%;left:86%;opacity:.4}
+    .roman-sparkle{position:absolute;left:78%;top:63%;color:#fff9cd;font-size:19px;line-height:1;opacity:.7;text-shadow:0 0 10px #fff8d3}
+    .roman-sparkle.g2{left:63%;top:57%;font-size:12px}.roman-sparkle.g3{left:90%;top:52%;font-size:14px}
+    .roman-duck{position:absolute;left:70%;top:61%;width:66px;height:62px;transform:rotate(-3deg);filter:drop-shadow(0 5px 3px #415c432b);overflow:visible}
+    .duck-wing{transform-box:fill-box;transform-origin:18% 45%}
+    html[data-motion="on"] .roman-scene-image{animation:roman-scene-breathe 22s ease-in-out infinite alternate}
+    html[data-motion="on"] .roman-steam{animation:roman-steam-rise 7s ease-in-out infinite}
+    html[data-motion="on"] .roman-steam.s2{animation-delay:-3s;animation-duration:8s}
+    html[data-motion="on"] .roman-steam.s3{animation-delay:-5s;animation-duration:9s}
+    html[data-motion="on"] .roman-ripple{animation:roman-ripple-flow 5s ease-out infinite}
+    html[data-motion="on"] .roman-ripple.r2{animation-delay:-2.5s;animation-duration:6s}
+    html[data-motion="on"] .roman-sparkle{animation:roman-glimmer 5s ease-in-out infinite}
+    html[data-motion="on"] .roman-sparkle.g2{animation-delay:-2s}.roman-sparkle.g3{animation-delay:-3.5s}
+    html[data-motion="on"] .roman-duck{animation:roman-duck-float 4.5s ease-in-out infinite}
+    html[data-motion="on"] .duck-wing{animation:roman-duck-wave 8s ease-in-out infinite}
+    html[data-page-hidden="true"] .roman-scene-image,html[data-page-hidden="true"] .roman-scene-decoration *,html[data-motion="off"] .roman-scene-image,html[data-motion="off"] .roman-scene-decoration *{animation-play-state:paused!important}
+    @keyframes roman-scene-breathe{from{transform:scale(1)}to{transform:scale(1.018)}}
+    @keyframes roman-steam-rise{0%{transform:translate(0,13px) rotate(-8deg) scale(.8);opacity:0}30%{opacity:.38}100%{transform:translate(10px,-32px) rotate(12deg) scale(1.2);opacity:0}}
+    @keyframes roman-ripple-flow{0%{transform:translateX(-50%) scale(.45);opacity:0}20%{opacity:.65}100%{transform:translateX(-50%) scale(1.35);opacity:0}}
+    @keyframes roman-glimmer{0%,100%{opacity:.18;transform:scale(.8)}50%{opacity:.9;transform:scale(1.1)}}
+    @keyframes roman-duck-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
+    @keyframes roman-duck-wave{0%,70%,100%{transform:rotate(0)}76%,88%{transform:rotate(-15deg)}82%,94%{transform:rotate(3deg)}}
+    #main-state{max-width:880px;margin:0 auto}
+    #loading-state,.name-picker{position:relative;max-width:650px;margin-left:auto;margin-right:auto}
+    .name-picker{margin-top:25px;padding:33px 43px 28px;border-radius:70px 70px 18px 18px;border:1px solid #ceb882;background:#fffdf6;box-shadow:0 12px 37px #5d542413}
+    .name-picker:before{content:"";position:absolute;inset:8px;border:1px solid #d9c89d8c;border-radius:62px 62px 12px 12px;pointer-events:none}
+    .name-picker>*{position:relative;z-index:1}
+    .picker-symbol{width:42px;height:42px;border:0;border-radius:50%;box-shadow:none;background:#edf0e2;margin-bottom:12px;font-size:22px}
+    .name-picker h2{font-size:26px;line-height:1.6;color:#2c513b}
+    .name-picker .access-form{margin-top:21px;max-width:470px}
+    .name-picker .button{border-radius:28px;background:linear-gradient(120deg,#32695d,#194e43);min-height:56px}
+    .button{transition:background-color .18s ease,box-shadow .18s ease,transform .18s ease}
+    .button:active:not(:disabled){transform:translateY(1px)}
+    .card{background:#fffdf6;box-shadow:0 10px 28px #5c542608;border-color:#dcd1b8}
+    .section-no{background:#faf4e5;border-color:#c4a96d}
+    .identity{box-shadow:0 6px 20px #2c564310}
+    footer{position:relative;margin-top:10px;padding-top:25px}
+    footer:before{content:"";display:block;width:62px;height:1px;margin:0 auto 15px;background:#c5ac78}
+    @media(min-width:981px){.hero{min-height:440px}.hero h1{max-width:310px}.hero .intro{max-width:300px}}
+    @media(min-width:601px) and (max-width:980px){.shell{padding:20px 23px 38px}.hero{grid-template-columns:minmax(0,.95fr) minmax(0,1.2fr)}.hero-copy{padding:30px 22px}.hero h1{font-size:29px}.hero .eyebrow{font-size:8px;letter-spacing:.09em}.hero-hotel{font-size:16px}.roman-scene{min-height:410px}.roman-scene-image{object-position:39% 50%}.brandline .brand-meta>span{display:none}}
+    @media(max-width:600px){
+      .shell{padding:12px 13px max(27px,env(safe-area-inset-bottom))}.brandline{padding:0 3px 11px;gap:8px;font-size:12px}.brand-meta{gap:0}.brandline .brand-meta>span{display:none}.motion-toggle{font-size:10px;min-height:44px;padding:7px 10px;gap:5px}
+      .hero{display:flex;flex-direction:column;border-radius:30px 30px 14px 14px}.hero:before{inset:7px;border-radius:24px 24px 9px 9px}.hero-copy{padding:26px 23px 22px;text-align:center;align-items:center;background:linear-gradient(140deg,#fffcf2,#faf0d8)}
+      .hero .eyebrow{justify-content:center;font-size:8px;letter-spacing:.14em;margin:0 0 10px}.hero .eyebrow:before{width:15px}.hero h1{font-size:26px;line-height:1.55;letter-spacing:.055em;max-width:300px;margin:0 0 10px}.hero .intro{font-size:11px;line-height:1.9;max-width:300px}
+      .hero-event{align-items:center;gap:7px;margin-top:14px;padding-top:12px;width:100%;border-top-color:#d4bc836b}.hero-event small{font-size:9px;letter-spacing:.14em}.hero-hotel{font-size:15px;letter-spacing:.03em}.hero-date{font-size:19px;letter-spacing:.12em}.hero-event>div:last-child{display:flex;align-items:center;gap:10px}
+      .roman-scene{width:100%;min-height:0;aspect-ratio:3/2}.roman-scene-image{object-position:center;object-fit:cover}.roman-scene:after{box-shadow:inset 0 9px 17px #b49c4920}
+      .roman-steam{height:63px;width:24px;filter:blur(3px)}.roman-steam.s2{height:60px;width:22px}.roman-steam.s3{height:54px;width:20px}.roman-ripple{width:60px;height:14px}.roman-ripple.r2{width:45px;height:10px}.roman-sparkle{font-size:13px}.roman-duck{width:40px;height:38px;left:72%;top:60%}
+      .name-picker{padding:24px 23px 23px;margin-top:17px;border-radius:49px 49px 14px 14px}.name-picker:before{inset:6px;border-radius:43px 43px 9px 9px}.picker-symbol{width:34px;height:34px;font-size:18px;margin-bottom:9px}.name-picker h2{font-size:23px}.name-picker>p{font-size:12px}.name-picker .access-form{margin-top:20px}.name-picker .name-notice{font-size:10px;margin-top:17px;padding-top:13px}.name-picker .button{font-size:15px;min-height:55px}
+      #main-state{padding:0 1px}.card{padding:22px 17px}.section-head p{font-size:12px}.actions .button{min-height:54px}footer{font-size:10px;letter-spacing:.08em}
+    }
+    @media(prefers-reduced-motion:reduce){.roman-scene-image,.roman-scene-decoration *{animation:none!important;transition:none!important}.button{transition:none}.button:active:not(:disabled){transform:none}}
+  </style>
+  <style id="roman-fusion-theme">
+    /* Keep artwork and readable HTML in one continuous scene. No field is part of the image. */
+    :root{--paper:#fffdf7;--cream:#f5efdf;--green:#215443;--gold:#ae8747;--line:#dfcfad}
+    body{background:radial-gradient(ellipse at 4% 0,#e7ecd9 0,transparent 35%),radial-gradient(ellipse at 98% 30%,#e5ebdb 0,transparent 38%),linear-gradient(125deg,#f8f2e5,#f5efdf 55%,#f4eddd);color:#234b3e}
+    .shell{width:min(100%,1180px);padding:20px 30px 46px}
+    .brandline{position:relative;z-index:5;padding:0 12px 12px}
+    .motion-toggle{background:#fffaf0;border-color:#c8ad78;color:#335b43}
+    .hero{display:block;min-height:485px;border:0;border-radius:30px 30px 0 0;background:#fbf6e8;box-shadow:none;overflow:hidden}
+    .hero:before{display:none}
+    .hero:after{content:"";position:absolute;inset:auto 0 0;height:110px;background:linear-gradient(0deg,#f5efdf,rgba(245,239,223,.85) 25%,transparent);z-index:3;pointer-events:none}
+    .hero-copy{width:44%;min-height:485px;padding:42px 28px 55px 38px;background:linear-gradient(90deg,#fbf6e8 62%,#fbf6e8db 84%,transparent);align-items:flex-start;text-align:left;justify-content:center}
+    .hero .eyebrow{font-size:10px;color:#8b713e;letter-spacing:.1em;margin-bottom:14px}
+    .hero h1{font-size:44px;line-height:1.45;letter-spacing:.055em;max-width:8em;color:#174c39;margin:0 0 15px;text-wrap:balance}
+    .hero .intro{font-size:13px;line-height:1.9;max-width:290px;color:#62705b}
+    .hero-event{width:100%;max-width:320px;gap:12px;margin-top:21px;padding-top:15px;border-top-color:#ccb78680;align-items:flex-start}
+    .hero-event small{font-size:10px;letter-spacing:.1em;color:#80714f}
+    .hero-hotel{font-size:18px;line-height:1.6;color:#355a43;overflow-wrap:anywhere}
+    .hero-date{font-size:22px;letter-spacing:.09em;color:#886b35}
+    .roman-scene{position:absolute;inset:0 0 0 28%;width:auto;min-height:0;aspect-ratio:auto;z-index:0;background:#fbf6e8}
+    .roman-scene-image{object-position:35% center}
+    .roman-scene:after{box-shadow:none;background:linear-gradient(90deg,#fbf6e8 0,rgba(251,246,232,.9) 6%,rgba(251,246,232,.25) 19%,transparent 36%),linear-gradient(0deg,#f5efdf 0,transparent 23%);z-index:3}
+    #main-state{position:relative;max-width:880px;margin:0 auto;padding-top:4px}
+    #loading-state,.name-picker{position:relative;z-index:4;margin-top:0}
+    .name-picker{max-width:680px;padding:32px 43px;border-radius:75px 75px 20px 20px;background:linear-gradient(145deg,#fffefa,#fff9ec);border-color:#ccb77f;box-shadow:0 10px 35px #7863360b}
+    .name-picker:before{border-color:#d7c38d9c}
+    .name-picker h2{color:#24573d}
+    .picker-symbol{background:#edf0df;color:#ac8843}
+    .card{position:relative;border:1px solid #d8c49d;border-radius:30px 30px 16px 16px;background:linear-gradient(128deg,#fffefa 0,#fffcf3 70%,#fbf4e5);box-shadow:inset 0 0 0 5px #fffdf7,inset 0 0 0 6px #e6d9bd80,0 8px 27px #806d3b08;padding:30px;margin:23px 0}
+    .section-head{padding-bottom:17px;border-bottom:1px solid #e5d6b9;margin-bottom:23px;align-items:center}
+    .section-head h2{color:#23503a;letter-spacing:.04em}
+    .section-no{border-radius:50% 50% 7px 7px;background:#faf1df;color:#96763c;border-color:#c3a467}
+    .identity{background:linear-gradient(120deg,#24563f,#3b7056);border:1px solid #507d60;border-radius:20px;box-shadow:0 6px 20px #2453390d}
+    .participant-switch .link-button{min-height:44px;padding:5px 0;text-decoration:none;font-weight:600}
+    .event-info{border-color:#dac9a5;background:#dac9a5;border-radius:15px}
+    .event-info>div{background:#faf6e9}
+    .stepper{gap:10px;margin:26px 0;padding:8px 0}
+    .stepper li{gap:8px;color:#897b59;font-size:13px}
+    .stepper span{width:32px;height:32px;background:#fffbef;border-color:#c2a56c;color:#8e733f}
+    .stepper .active{color:#22543d}
+    .stepper .active span{background:#28603e;border-color:#28603e;box-shadow:0 0 0 3px #e3e9d6}
+    .stepper li:not(:last-child):after{background:#c8b27d}
+    .field-label,.count-grid label{color:#34583f}
+    .participant-select,.text-input,input[type=number],textarea,.child-age-row select{background:#fffefa;border-color:#cfc4a9;border-radius:11px;font-size:16px;min-height:51px}
+    .choice span,.hotpot-choice span{border-color:#cec2a5;border-radius:12px;background:#fffefa}
+    .choice input:checked+span,.hotpot-choice input:checked+span{background:#eaf0e2;color:#22533b;border-color:#3b6747;box-shadow:inset 0 0 0 1px #3b6747}
+    .bed-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .child-ages-panel{background:linear-gradient(120deg,#eef1df,#e8edda);border-color:#d3d9b8}
+    .child-supplies{background:#f7f4e8;border-color:#dbd0b4}
+    .supply-option{background:#fffdf7;border-color:#ded0ad}
+    .notice,.hotpot-room{background:#edf0e1;color:#516444;border-color:#d8dfc7}
+    .notice.warning{background:#fff0d8;color:#795721}
+    .button,.name-picker .button{border-radius:28px;background:linear-gradient(115deg,#326a48,#174936);border-color:#416d49;box-shadow:inset 0 0 0 1px #ffffff15,0 4px 13px #3553390d;min-height:54px}
+    .button:hover:not(:disabled),.name-picker .button:hover:not(:disabled){background:#194e37;border-color:#194e37}
+    .button.secondary{background:#fffaf0;border-color:#a5b493;color:#345c3e;box-shadow:none}
+    .button.secondary:hover:not(:disabled){background:#edf1e2}
+    .button.compact,.vehicle-row .button{border-radius:12px}
+    .summary-row{border-bottom-color:#e1d2b1;padding:17px 0}
+    .summary-row dt{color:#6f765b}
+    .summary-row dd{color:#264d38}
+    #review-state .card,#success-state .card{border-radius:48px 48px 19px 19px;padding-top:36px}
+    .success-icon{border-radius:50%;background:#e5edce;border-color:#b2c28f;color:#265b37;width:72px;height:72px;font-size:32px;box-shadow:0 0 0 7px #f2f5e7}
+    .success-head h2{color:#205237;font-size:31px}
+    .saved-badge{background:#f7edcf;color:#8b6d35;border:1px solid #ddc692}
+    .saving-box{background:linear-gradient(145deg,#fffdf7,#fbf1dc);border-color:#cdb781}
+    .saving .spinner{border-top-color:#326144}
+    @media(min-width:601px) and (max-width:980px){
+      .shell{padding:18px 23px 38px}.hero{min-height:455px}.hero-copy{min-height:455px;width:48%;padding:35px 20px 48px 26px}.hero h1{font-size:35px;max-width:7em}.roman-scene{left:31%}.hero-hotel{font-size:16px}.hero-event{max-width:275px}.hero .eyebrow{font-size:9px}
+    }
+    @media(max-width:600px){
+      .shell{padding:10px 13px max(28px,env(safe-area-inset-bottom))}.brandline{padding:0 3px 9px;font-size:12px}
+      .hero{display:block;min-height:0;border-radius:22px 22px 0 0;background:#fbf6e8}
+      .hero:after{height:45px}
+      .roman-scene{inset:0 0 auto;width:100%;height:clamp(210px,66vw,330px);min-height:0;aspect-ratio:auto}
+      .roman-scene-image{object-position:center 38%;object-fit:cover}
+      .roman-scene:after{background:linear-gradient(0deg,#fbf6e8 0,rgba(251,246,232,.96) 7%,rgba(251,246,232,.58) 20%,transparent 44%);box-shadow:none}
+      .hero-copy{width:100%;min-height:0;padding:clamp(173px,53vw,268px) 19px 26px;background:transparent;align-items:center;text-align:center}
+      .hero .eyebrow{display:none}
+      .hero h1{font-size:30px;line-height:1.4;letter-spacing:.055em;max-width:7em;margin:0 0 10px;color:#154b35;text-shadow:0 1px 9px #fffdf5}
+      .hero .intro{display:none}
+      .hero-event{width:100%;max-width:none;gap:7px;margin-top:5px;padding-top:10px;border-top-color:#d0ba8880;align-items:center}
+      .hero-event small{font-size:10px;letter-spacing:.08em}.hero-hotel{font-size:16px;line-height:1.65;letter-spacing:0}.hero-date{font-size:20px;letter-spacing:.08em}
+      .hero-event>div:last-child{display:flex;align-items:center;justify-content:center;gap:10px}
+      .hero-event>div:first-child small{display:none}
+      #main-state{padding:0 1px}.event-info{margin-top:8px}.event-info>div{padding:11px 12px}
+      .name-picker{margin-top:0;padding:25px 22px 22px;border-radius:48px 48px 17px 17px}.name-picker h2{font-size:23px}.name-picker .name-notice{font-size:11px}
+      .stepper{gap:6px;margin:20px 0;padding:5px 0}.stepper li{font-size:12px;gap:5px;line-height:1.5}.stepper span{width:27px;height:27px;font-size:12px}.stepper li:not(:last-child):after{margin-left:2px;min-width:3px}
+      .identity{padding:17px;border-radius:16px}.identity strong{font-size:23px}.identity .original strong{font-size:13px}
+      .card{padding:24px 18px;border-radius:27px 27px 15px 15px;margin:18px 0;box-shadow:inset 0 0 0 4px #fffdf7,inset 0 0 0 5px #e6d9bd70,0 5px 18px #806d3b05}
+      .section-head{padding-bottom:14px;margin-bottom:20px;gap:9px}.section-head h2{font-size:22px;line-height:1.5;letter-spacing:.015em}.section-head p{font-size:12px;line-height:1.8}.section-no{flex:0 0 30px}
+      .choices{gap:7px}.choice span{font-size:13px;padding:13px 4px;min-height:50px}.count-grid{gap:9px}.count-grid label{font-size:13px}
+      .bed-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.bed-choice-grid .choice span{font-size:14px;min-height:52px}
+      .participant-select,.text-input,input[type=number],textarea,.child-age-row select{font-size:16px;min-width:0;min-height:52px}
+      .child-age-rows,.supply-grid{grid-template-columns:1fr}.child-supplies{padding:15px 12px}.check-line{min-height:50px;font-size:14px}
+      .field-label{font-size:14px}.help,.field-note,.identity-note{font-size:12px;line-height:1.8}
+      .actions{gap:12px}.actions .button{width:100%;min-height:54px;font-size:15px}.actions p{font-size:12px}
+      .summary-row{grid-template-columns:1fr;gap:5px;font-size:15px;padding:15px 0}.summary-row dt{font-size:12px}.summary-row dd{line-height:1.8}
+      #review-state .card,#success-state .card{border-radius:34px 34px 17px 17px;padding:28px 19px 23px}
+      .success-head h2{font-size:27px}.success-head p{font-size:14px}.success-icon{width:66px;height:66px;font-size:30px}
+      .review-note,.notice{font-size:13px}.saved-badge{font-size:12px}.edit-time{font-size:12px}.saving h2{font-size:24px}
+      footer{font-size:11px;letter-spacing:.06em}
+    }
+    @media(max-width:370px){.hero h1{font-size:28px}.hero-hotel{font-size:15px}.stepper li{font-size:11px}.stepper{gap:5px}.stepper span{width:25px;height:25px}.card{padding:23px 16px}.section-head h2{font-size:21px}.identity .original strong{font-size:12px}}
+  </style>
+</head>
+<body>
+<aside id="qa-fixture-banner" style="padding:10px 14px;border-bottom:2px solid #b78a31;background:#fff0c4;color:#543d11;font:14px/1.6 sans-serif;text-align:center;"><strong>測試頁・範例資料・無正式寫入</strong><br><span id="qa-store-status" role="status" data-save-count="0">資料只存在本次測試頁記憶體，重新整理即重設。</span></aside>
+<div class="shell">
+  <header class="brandline">瑞恩中醫 <div class="brand-meta"><span>YEAR-END GATHERING</span><button id="motion-toggle" class="motion-toggle" type="button" aria-label="背景動畫" aria-pressed="false"><span id="motion-label">動畫暫停</span></button></div></header>
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-copy"><div class="eyebrow">ROMAN BATH · YEAR-END GATHERING</div><h1 id="page-title">瑞恩尾牙，相聚同歡</h1><p class="intro">把餐點與住宿安排好，<br>留一段好好相聚的時光。</p><div class="hero-event"><div><small>活動地點</small><strong id="hero-hotel" class="hero-hotel">飯店待確認</strong></div><div><small>活動日期</small><strong id="activity-date-info" class="hero-date">日期待確認</strong></div></div></div>
+    <div class="roman-scene" aria-hidden="true">
+      <img class="roman-scene-image" src="https://roroo0902.github.io/ryan-year-end-party/assets/roman-bath-hero.webp" width="1536" height="1024" alt="" fetchpriority="high" decoding="async">
+      <div class="roman-scene-decoration"><span class="roman-steam s1"></span><span class="roman-steam s2"></span><span class="roman-steam s3"></span><span class="roman-ripple r1"></span><span class="roman-ripple r2"></span><span class="roman-sparkle g1">✦</span><span class="roman-sparkle g2">✦</span><span class="roman-sparkle g3">✦</span>
+        <svg class="roman-duck" viewBox="0 0 90 80" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><ellipse cx="47" cy="70" rx="34" ry="5" fill="#ebf4d5" opacity=".58"/><path d="M28 47C24 41 16 38 14 29C11 17 20 8 32 10C44 10 50 20 46 31C42 39 45 43 54 43C62 43 69 40 75 35C79 51 76 65 61 68C45 72 22 65 23 55Z" fill="#f8ce69" stroke="#b88f3e" stroke-width="1.6"/><path d="M17 28L6 31Q5 35 17 37L23 33Z" fill="#db8c3c" stroke="#b77a35" stroke-width="1.2"/><circle cx="28" cy="23" r="2.3" fill="#4e4a35"/><circle cx="28.5" cy="22.2" r=".65" fill="#fff8d9"/><path class="duck-wing" d="M41 49Q56 41 65 50Q62 62 48 61Q40 58 41 49Z" fill="#edb64e" stroke="#c79840" stroke-width="1.4"/><path d="M29 15Q36 12 40 19" fill="none" stroke="#ffe4a2" stroke-width="3" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="loading-state" class="center-state" aria-live="polite"><div class="spinner" aria-hidden="true"></div><h2>正在讀取你的填寫資料</h2><p>請稍候，馬上就好。</p></section>
+  <section id="access-state" class="center-state name-picker" hidden><div class="picker-symbol" aria-hidden="true">✦</div><h2>一起泡湯，好好相聚</h2><p>請先選擇自己的姓名，再填寫用餐與住宿安排。</p><form id="access-form" class="access-form"><label class="field-label" for="participant-select">我的姓名</label><select id="participant-select" class="participant-select" required disabled><option value="">姓名名單載入中…</option></select><p id="participant-status" class="picker-status" role="status">正在讀取可填寫的名單…</p><button id="participant-start" class="button full" type="submit" disabled>開始填寫 →</button></form><div id="access-error" class="error" role="alert" hidden></div><button id="retry-participants" class="link-button" type="button" hidden>重新載入姓名名單</button><p class="name-notice">請選擇自己的姓名。此入口不驗證身分，請勿代他人修改。</p></section>
+  <div id="main-state" hidden>
+    <div class="event-info"><div><small>住宿飯店</small><strong id="hotel-info">待確認</strong></div><div><small>入住日期</small><strong id="checkin-info">待確認</strong></div><div><small>退房日期</small><strong id="checkout-info">待確認</strong></div></div>
+    <p id="event-notice" class="notice" hidden></p><p id="deadline-note" class="help" hidden></p>
+    <ol class="stepper" aria-label="填寫進度"><li id="step-1" class="active"><span>1</span>填寫資料</li><li id="step-2"><span>2</span>核對內容</li><li id="step-3"><span>3</span>完成回填</li></ol>
+    <div id="closed-note" class="notice warning" hidden>目前已暫停回填。你仍可查看已儲存的內容，如需修改請聯絡主辦人。</div>
+    <div class="identity"><div><small>這份回填屬於</small><strong id="group-name"></strong></div><div class="original"><small>原登記人數</small><strong id="original-count"></strong></div></div>
+    <div class="participant-switch"><button id="change-participant" class="link-button" type="button">← 返回選擇姓名</button></div>
+    <p class="identity-note">請填寫這一組的實際安排；原登記人數只供核對，尚未區分成人、兒童及嬰兒。</p>
+
+    <form id="registration-form">
+      <section class="card"><div class="section-head"><div><h2>住宿安排</h2><p>用餐與住宿可分別決定，不一定要相同人數。</p></div><span class="section-no">01</span></div>
+        <fieldset style="border:0;padding:0;margin:0"><legend class="field-label">是否需要住宿？</legend><div class="choices"><label class="choice"><input type="radio" name="stay" value="yes"><span>需要住宿</span></label><label class="choice"><input type="radio" name="stay" value="no"><span>不住宿</span></label><label class="choice"><input type="radio" name="stay" value="undecided" checked><span>還在確認</span></label></div></fieldset>
+        <div id="stay-counts" hidden><div class="count-grid"><label for="stay-adults">成人<input id="stay-adults" type="number" min="0" max="20" step="1" inputmode="numeric" placeholder="人數"></label><label for="stay-children">兒童<input id="stay-children" type="number" min="0" max="20" step="1" inputmode="numeric" value="0"></label><label for="stay-infants">嬰兒<input id="stay-infants" type="number" min="0" max="20" step="1" inputmode="numeric" value="0"></label></div><p id="stay-total" class="count-total" aria-live="polite">請填寫住宿人數</p><p class="help">嬰兒也需要計入人數。兒童／嬰兒分類及計價方式，將依飯店方案再確認。</p><div id="stay-age-anchor"></div><div class="divider"></div><div><fieldset class="detail-fieldset"><legend class="field-label">床位需求 <em>選填</em></legend><div class="choices bed-choice-grid"><label class="choice"><input type="radio" name="bed-needs-choice" value="一大床"><span>一大床</span></label><label class="choice"><input type="radio" name="bed-needs-choice" value="兩中床"><span>兩中床</span></label><label class="choice"><input type="radio" name="bed-needs-choice" value="都可以"><span>都可以</span></label><label class="choice"><input type="radio" name="bed-needs-choice" value="other"><span>其他</span></label></div></fieldset><div id="bed-needs-other-field" class="block-field" hidden><label class="field-label" for="bed-needs">其他床位需求 <em>請填寫說明</em></label><input id="bed-needs" class="text-input" maxlength="500" placeholder="請說明其他床位需求" disabled></div><p class="help">需求會交由主辦人與飯店確認，填寫不代表已保留。</p></div></div>
+        <div id="stay-pending" class="muted-box">沒關係，可以先填「還在確認」，之後回到首頁選擇自己的姓名再修改。</div>
+      </section>
+      <section id="meals-section" class="card" hidden><div class="section-head"><div><h2>用餐安排</h2><p>請依各餐實際參加人數填寫。</p></div><span class="section-no">02</span></div><div id="meal-fields"></div></section>
+      <section id="hotpot-section" class="card" hidden><div class="section-head"><div><h2 id="hotpot-title">鴛鴦鍋物點餐</h2><p id="hotpot-date" hidden></p></div><span id="hotpot-section-number" class="section-no">02</span></div>
+        <p id="hotpot-note" class="notice" hidden></p>
+        <div class="hotpot-room"><strong id="hotpot-room-label"></strong><p id="hotpot-room-members" hidden></p><p id="hotpot-room-reminder"></p></div>
+        <fieldset style="border:0;padding:0;margin:0"><legend class="field-label">這一組是否需要鍋物餐點？</legend><div class="choices"><label class="choice"><input type="radio" name="hotpot" value="yes"><span>需要訂餐</span></label><label class="choice"><input type="radio" name="hotpot" value="no"><span>不訂餐</span></label><label class="choice"><input type="radio" name="hotpot" value="undecided" checked><span>還在確認</span></label></div></fieldset>
+        <div id="hotpot-details" hidden>
+          <div class="hotpot-serving"><label class="field-label" for="hotpot-servings">本組需要的餐份數</label><input id="hotpot-servings" type="number" min="1" max="20" step="1" inputmode="numeric" placeholder="餐份數"></div>
+          <p class="hotpot-scope">只填自己這一組需要的份數，不要重複填整間房的人數。</p><p class="help">餐份不會自動帶入住宿人數。兒童、嬰兒是否需供餐，請依實際需求填寫；不確定可先選「還在確認」。</p>
+          <div class="divider"></div><fieldset style="border:0;padding:0;margin:0"><legend class="field-label">湯底選擇 <em>每房四選二，請選兩種不同湯底</em></legend><div id="hotpot-broth-options" class="hotpot-choice-grid"></div><p id="hotpot-broth-count" class="help" aria-live="polite">請選擇兩種湯底</p></fieldset>
+          <div class="divider"></div><h3>主食份數</h3><p class="help">每份餐選一份主食，兩項合計需等於本組餐份數。</p><div class="hotpot-pair"><label for="hotpot-rice"><span id="hotpot-rice-label">白飯</span><input id="hotpot-rice" type="number" min="0" max="20" step="1" inputmode="numeric" value="0"></label><label for="hotpot-noodles"><span id="hotpot-noodles-label">冬粉</span><input id="hotpot-noodles" type="number" min="0" max="20" step="1" inputmode="numeric" value="0"></label></div><p id="hotpot-staple-total" class="hotpot-total" aria-live="polite"></p>
+          <div class="divider"></div><h3>肉盤份數</h3><p class="help">每份餐選一份肉盤，兩項合計需等於本組餐份數。</p><div class="hotpot-pair"><label for="hotpot-beef"><span id="hotpot-beef-label">小肥牛</span><input id="hotpot-beef" type="number" min="0" max="20" step="1" inputmode="numeric" value="0"></label><label for="hotpot-pork"><span id="hotpot-pork-label">梅花豬</span><input id="hotpot-pork" type="number" min="0" max="20" step="1" inputmode="numeric" value="0"></label></div><p id="hotpot-meat-total" class="hotpot-total" aria-live="polite"></p>
+          <p class="help">素食、過敏或其他餐食需求，請填在下方「餐食需求」，由主辦人與飯店協調。</p>
+        </div><div id="hotpot-pending" class="muted-box">可先保留「還在確認」，之後再回來補齊鍋物選項。</div>
+      </section>
+      <section class="card"><div class="section-head"><div><h2>交通、同行孩童與其他需求</h2><p>讓主辦人更方便確認餐點與入住安排。</p></div><span id="extra-section-number" class="section-no">03</span></div>
+        <fieldset class="detail-fieldset"><legend class="field-label">是否自行開車？</legend><div class="choices"><label class="choice"><input type="radio" name="driving" value="yes"><span>自行開車</span></label><label class="choice"><input type="radio" name="driving" value="no"><span>不開車</span></label><label class="choice"><input type="radio" name="driving" value="undecided" checked><span>尚未確定</span></label></div></fieldset>
+        <div id="vehicle-details" hidden><div id="vehicle-rows" class="vehicle-list"></div><button id="add-vehicle" type="button" class="button secondary compact">＋新增車輛</button><label class="check-line" for="plates-pending"><input id="plates-pending" type="checkbox"><span>部分或全部車號尚未確定，稍後補填</span></label><p class="help">每組最多填 5 台車。車號會提供主辦人統整停車安排，之後仍可修改。</p></div>
+        <div class="divider"></div>
+        <fieldset class="detail-fieldset"><legend class="field-label">是否有兒童或嬰兒同行？</legend><div class="choices"><label class="choice"><input type="radio" name="child-attendance" value="yes"><span>有同行</span></label><label class="choice"><input type="radio" name="child-attendance" value="no"><span>沒有</span></label><label class="choice"><input type="radio" name="child-attendance" value="undecided" checked><span>還在確認</span></label></div></fieldset>
+        <p id="children-count-hint" class="help" hidden>已依上方填寫的兒童／嬰兒人數選擇「有同行」。如需變更，請先修改上方人數。</p><p id="crib-hint" class="field-note" hidden>原登記有嬰兒床需求，請核對同行孩童、住宿安排與下方嬰兒床數量。</p>
+        <div id="extra-age-anchor"><div id="child-ages-panel" class="child-ages-panel" hidden><div class="field-label">每位兒童／嬰兒年齡 <em>必填</em></div><p id="age-count-note" class="help"></p><p id="legacy-age-note" class="field-note" hidden>請重新確認每位兒童／嬰兒的年齡。原本的文字內容仍保留在下方「同行補充說明」。</p><div id="child-age-rows" class="child-age-rows"></div><p id="no-child-ages" class="help" hidden>請新增同行兒童或嬰兒，並選擇年齡。</p><div id="manual-age-actions" class="manual-age-actions"><button id="add-child-age" class="button secondary compact" type="button">＋新增兒童</button><button id="add-infant-age" class="button secondary compact" type="button">＋新增嬰兒</button></div><p class="help">年齡以活動當日為準；兒童填足歲，嬰兒填月齡。不需提供完整出生日期。</p></div></div>
+        <div id="child-supplies" class="child-supplies" hidden><fieldset class="detail-fieldset"><legend class="field-label">是否需要兒童／嬰兒用品？</legend><div class="choices"><label class="choice"><input type="radio" name="supply-needs" value="yes"><span>需要用品</span></label><label class="choice"><input type="radio" name="supply-needs" value="no"><span>不需要</span></label><label class="choice"><input type="radio" name="supply-needs" value="undecided" checked><span>還在確認</span></label></div></fieldset>
+          <div id="supply-options" hidden><div class="supply-grid">
+            <div id="supply-card-cribs" class="supply-option"><label class="check-line" for="supply-check-cribs"><input id="supply-check-cribs" type="checkbox"><span>嬰兒床</span></label><div id="supply-quantity-cribs" class="supply-quantity" hidden><label for="cribs">嬰兒床數量（張）</label><input id="cribs" type="number" min="1" max="5" step="1" inputmode="numeric" value="1" disabled></div></div>
+            <div id="supply-card-bedRails" class="supply-option"><label class="check-line" for="supply-check-bedRails"><input id="supply-check-bedRails" type="checkbox"><span>床圍／床邊護欄</span></label><div id="supply-quantity-bedRails" class="supply-quantity" hidden><label for="supply-bedRails">床圍／床邊護欄數量（組）</label><input id="supply-bedRails" type="number" min="1" max="5" step="1" inputmode="numeric" value="1" disabled></div></div>
+            <div id="supply-card-bathtubs" class="supply-option"><label class="check-line" for="supply-check-bathtubs"><input id="supply-check-bathtubs" type="checkbox"><span>嬰兒澡盆</span></label><div id="supply-quantity-bathtubs" class="supply-quantity" hidden><label for="supply-bathtubs">嬰兒澡盆數量（個）</label><input id="supply-bathtubs" type="number" min="1" max="5" step="1" inputmode="numeric" value="1" disabled></div></div>
+            <div id="supply-card-sterilizers" class="supply-option"><label class="check-line" for="supply-check-sterilizers"><input id="supply-check-sterilizers" type="checkbox"><span>奶瓶消毒鍋</span></label><div id="supply-quantity-sterilizers" class="supply-quantity" hidden><label for="supply-sterilizers">奶瓶消毒鍋數量（台）</label><input id="supply-sterilizers" type="number" min="1" max="5" step="1" inputmode="numeric" value="1" disabled></div></div>
+            <div id="supply-card-bottleWarmers" class="supply-option"><label class="check-line" for="supply-check-bottleWarmers"><input id="supply-check-bottleWarmers" type="checkbox"><span>溫奶器</span></label><div id="supply-quantity-bottleWarmers" class="supply-quantity" hidden><label for="supply-bottleWarmers">溫奶器數量（台）</label><input id="supply-bottleWarmers" type="number" min="1" max="5" step="1" inputmode="numeric" value="1" disabled></div></div>
+            <div id="supply-card-highChairs" class="supply-option"><label class="check-line" for="supply-check-highChairs"><input id="supply-check-highChairs" type="checkbox"><span>兒童餐椅</span></label><div id="supply-quantity-highChairs" class="supply-quantity" hidden><label for="supply-highChairs">兒童餐椅數量（張）</label><input id="supply-highChairs" type="number" min="1" max="5" step="1" inputmode="numeric" value="1" disabled></div></div>
+          </div><p id="crib-stay-note" class="help" hidden>嬰兒床需先在上方選擇「需要住宿」，再登記床數。</p><div class="block-field"><label class="field-label" for="supply-other">其他用品需求 <em>選填</em></label><textarea id="supply-other" maxlength="500" rows="2" placeholder="例如：其他希望飯店協助提供的兒童用品"></textarea></div></div><p class="notice">此處為需求登記，實際提供品項與數量，待主辦人向飯店確認。</p></div>
+        <div class="block-field">
+        <label class="field-label" for="guests">同行補充說明 <em id="guests-label-note">選填</em></label><textarea id="guests" maxlength="2000" rows="3" placeholder="例如：同行成人 1 位、需要和另一組一起安排"></textarea><p class="help">孩童年齡請以上方選單為準；原本填寫的文字內容會保留在這裡。</p></div>
+        <div class="block-field"><label class="field-label" for="diet">餐食需求 <em>選填</em></label><textarea id="diet" maxlength="1000" rows="2" placeholder="例如：1 位素食、花生過敏、需要兒童餐"></textarea></div>
+        <div class="block-field"><label class="field-label" for="contact">方便聯絡的方式 <em>選填</em></label><input id="contact" class="text-input" maxlength="200" autocomplete="off" placeholder="例如：電話，或請透過原有 LINE 聯絡"></div>
+        <div class="block-field"><label class="field-label" for="notes">其他備註 <em>選填</em></label><textarea id="notes" maxlength="2000" rows="2" placeholder="其他希望主辦人協助的事項"></textarea></div>
+      </section>
+      <div id="form-error" class="error" role="alert" tabindex="-1" hidden></div>
+      <div class="actions"><p>提交後仍可回到首頁選擇自己的姓名修改。<br>資料僅用於本次活動與住宿安排。</p><button id="change-participant-bottom" type="button" class="button secondary">返回選擇姓名</button><button id="review-button" type="submit" class="button">下一步，核對內容 <span class="arrow">→</span></button></div>
+    </form>
+
+    <section id="review-state" hidden><div class="card"><div class="section-head"><div><h2>確認這次的安排</h2><p>核對無誤後，按下方按鈕完成回填。</p></div><span class="section-no">✓</span></div><dl id="review-summary" class="summary-list"></dl></div><p class="review-note">停車、住宿、兒童用品及特殊餐食會由主辦人統整後，再向飯店確認。</p><div id="save-error" class="error" role="alert" tabindex="-1" hidden></div><button id="reload-latest" type="button" class="link-button" hidden>載入最新資料（會取代本頁未送出內容）</button><div class="actions review-actions"><button id="back-button" type="button" class="button secondary">返回修改</button><button id="save-button" type="button" class="button">確認並送出 <span class="arrow">→</span></button></div></section>
+
+    <section id="success-state" hidden><div class="card"><div class="success-head"><div class="success-icon" aria-hidden="true">✓</div><span class="saved-badge">資料已儲存並核對</span><h2>已收到你的回填</h2><p>謝謝你，期待一起相聚！<br>以下是這次成功儲存的內容。</p></div><div class="divider"></div><dl id="success-summary" class="summary-list"></dl><p id="saved-time" class="edit-time"></p></div><p class="notice">之後若要修改人數，或補填新開放的餐別，回到填寫網站選擇自己的姓名即可。</p><button id="edit-button" type="button" class="button secondary full">再次修改資料</button></section>
+  </div>
+  <footer>瑞恩中醫 · 用餐與住宿安排</footer>
+</div>
+<div id="saving-overlay" class="saving" role="dialog" aria-modal="true" aria-labelledby="saving-title" hidden><div class="saving-box"><div class="spinner" aria-hidden="true"></div><h2 id="saving-title">正在儲存並核對資料</h2><p>請先不要關閉頁面或重複送出。<br>確認完成後，會顯示你的回填摘要。</p><small>這可能需要幾秒鐘，謝謝你的耐心等候。</small></div></div>
+<script data-motion>
+(function () {
+  'use strict';
+  const root=document.documentElement,button=document.getElementById('motion-toggle'),label=document.getElementById('motion-label');
+  if(!root||!button||!label)return;
+  const storageKey='ryan-party-motion';
+  let preference='on',media=null;
+  try { const saved=window.localStorage.getItem(storageKey); if(saved==='on'||saved==='off')preference=saved; } catch (_) {}
+  try { if(typeof window.matchMedia==='function')media=window.matchMedia('(prefers-reduced-motion: reduce)'); } catch (_) {}
+  function applyMotion() {
+    const reduced=!!(media&&media.matches),enabled=preference==='on'&&!reduced;
+    root.dataset.motion=enabled?'on':'off';
+    root.dataset.pageHidden=document.hidden?'true':'false';
+    button.disabled=reduced;
+    button.setAttribute('aria-pressed',enabled?'true':'false');
+    button.title=reduced?'已依裝置設定減少動畫':enabled?'暫停背景動畫':'開啟背景動畫';
+    label.textContent=reduced?'已減少動畫':enabled?'動畫開啟':'動畫暫停';
+  }
+  button.addEventListener('click',function () {
+    if(media&&media.matches)return;
+    preference=preference==='on'?'off':'on';
+    try { window.localStorage.setItem(storageKey,preference); } catch (_) {}
+    applyMotion();
+  });
+  document.addEventListener('visibilitychange',applyMotion);
+  if(media){if(typeof media.addEventListener==='function')media.addEventListener('change',applyMotion);else if(typeof media.addListener==='function')media.addListener(applyMotion);}
+  applyMotion();
+})();
+</script>
+<script id="bootstrap" type="application/json">{"token":""}</script>
+<script id="qa-memory-api">
+(function () {
+  'use strict';
+  const copy=value=>JSON.parse(JSON.stringify(value));
+  const config={formSchema:'transport-child-supplies-v2',title:'瑞恩尾牙，相聚同歡',hotelName:'享沐時光莊園渡假酒店',activityDate:'2027-01-09',checkinDate:'',checkoutDate:'',deadline:'',open:true,notice:'這是版面與操作測試，所有內容均為範例資料，不會寫入正式 Google Sheet。',meals:[],version:'fusion-fixture-v1',hotpot:{enabled:true,title:'鴛鴦鍋物點餐',date:'',note:'測試本組餐份與兩種湯底。',broths:[{id:'spicy',label:'麻辣鍋'},{id:'pickled',label:'酸菜白肉鍋'},{id:'tomato',label:'田野番茄鍋'},{id:'kombu',label:'昆布鍋'}],staples:[{id:'rice',label:'白飯'},{id:'noodles',label:'冬粉'}],meats:[{id:'beef',label:'小肥牛'},{id:'pork',label:'梅花豬'}]}};
+  const group={id:'G99',name:'範例組',originalLabel:'2+2',originalCount:4,cribRequested:1,roomId:'DEMO',roomMembers:['範例組']};
+  let registration={stay:'yes',adults:2,children:1,infants:1,cribs:1,bedNeeds:'兩中床',guests:'測試資料',diet:'',contact:'',notes:'僅用於版面驗收',meals:[],hotpot:{attendance:'undecided',servings:null,broths:[],rice:null,noodles:null,beef:null,pork:null},transport:{driving:'yes',plates:['TEST-1234'],platesPending:false},childSupplies:{attendance:'yes',needs:'yes',bedRails:0,bathtubs:0,sterilizers:1,bottleWarmers:0,highChairs:1,other:''},childAges:{children:[6],infants:[8]}};
+  let version=0,lastRequest='',lastResponse=null,saves=0;
+  function invoke(method,args) {
+    if(method==='getParticipantOptions')return {ok:true,participants:[{id:'G99',name:'範例組'}],event:{hotelName:config.hotelName,activityDate:config.activityDate}};
+    if(args[0]!=='G99')return {ok:false,code:'ACCESS_DENIED',message:'測試頁僅提供範例組。'};
+    if(method==='getRegistration')return {ok:true,group:copy(group),config:copy(config),version,registration:copy(registration)};
+    if(method==='saveRegistration'){
+      if(args.length!==5)return {ok:false,code:'VALIDATION',message:'測試參數不完整。'};
+      if(args[1]===lastRequest&&lastResponse)return copy(lastResponse);
+      if(args[2]!==version)return {ok:false,code:'CONFLICT',message:'測試回覆版本不同，請重新載入。'};
+      if(args[4]!==config.version)return {ok:false,code:'CONFIG_CHANGED',message:'測試設定版本不同，請重新載入。'};
+      const payload=copy(args[3]);
+      validatePayload(payload,config.hotpot);
+      registration=payload;version++;saves++;lastRequest=args[1];
+      const note=document.getElementById('qa-store-status');
+      note.textContent='已模擬儲存 '+saves+' 次；僅存在此頁記憶體，沒有寫入正式資料。';
+      note.setAttribute('data-save-count',String(saves));
+      lastResponse={ok:true,version,registration:copy(registration),updatedAt:new Date().toISOString()};
+      return copy(lastResponse);
+    }
+    return {ok:false,code:'BAD_REQUEST',message:'測試頁不提供這項功能。'};
+  }
+  function runner(success,failure){
+    const api={withSuccessHandler(fn){return runner(fn,failure);},withFailureHandler(fn){return runner(success,fn);}};
+    ['getParticipantOptions','getRegistration','saveRegistration'].forEach(method=>{api[method]=function(...args){window.setTimeout(()=>{try{const result=invoke(method,args);if(success)success(result);}catch(error){if(failure)failure(error);}},method==='saveRegistration'?500:80);};});
+    return api;
+  }
+  window.PARTY_CONFIG=Object.freeze({webAppUrl:'',title:config.title});
+  window.google={script:{run:runner()}};
+  window.fetch=function(){return Promise.reject(new Error('測試頁禁止網路 API 呼叫'));};
+})();
+</script>
+<script data-app>
+'use strict';
+/* pure helpers:start */
+function extractToken(value) {
+  const raw = String(value || '').trim();
+  if (/^[a-f0-9]{64}$/.test(raw)) return raw;
+  try { const url = new URL(raw); if (url.protocol !== 'https:') return ''; const token = new URLSearchParams(url.hash.slice(1)).get('token') || new URLSearchParams(url.hash.slice(1)).get('invite') || url.searchParams.get('invite') || ''; return /^[a-f0-9]{64}$/.test(token) ? token : ''; } catch (_) { return ''; }
+}
+function countValue(value, label, maximum = 20) {
+  if (value === '' || value == null) throw new Error('請填寫' + label + '，沒有則填 0。');
+  const number = Number(value);
+  if (!Number.isSafeInteger(number) || number < 0 || number > maximum) throw new Error(label + '需為 0 至 ' + maximum + ' 的整數。');
+  return number;
+}
+function countSummary(part) { return '成人 ' + part.adults + ' 人／兒童 ' + part.children + ' 人／嬰兒 ' + part.infants + ' 人'; }
+function totalCount(part) { return Number(part.adults || 0) + Number(part.children || 0) + Number(part.infants || 0); }
+function decisionLabel(value) { return value === 'yes' ? '參加' : value === 'no' ? '不參加' : '還在確認'; }
+function formatActivityDate(value) { const date=String(value||'').trim(); return /^\d{4}-\d{2}-\d{2}$/.test(date)?date.replace(/-/g,'/'):date; }
+function validateHotpot(hotpot, config) {
+  if (!config || config.enabled !== true) return hotpot;
+  if (!hotpot || typeof hotpot !== 'object' || !['yes','no','undecided'].includes(hotpot.attendance)) throw new Error('請選擇鍋物訂餐安排。');
+  if (hotpot.attendance !== 'yes') return hotpot;
+  const servings=countValue(hotpot.servings,'本組鍋物餐份數');
+  if(servings<1)throw new Error('選擇鍋物訂餐時，本組餐份數至少需要 1 份。');
+  ['rice','noodles','beef','pork'].forEach(key=>countValue(hotpot[key],'鍋物餐點份數'));
+  const validIds=(config.broths||[]).map(option=>option.id);
+  if(!Array.isArray(hotpot.broths)||hotpot.broths.length!==2||new Set(hotpot.broths).size!==2||hotpot.broths.some(id=>!validIds.includes(id)))throw new Error('鍋物湯底請選擇兩種不同的選項。');
+  if(hotpot.rice+hotpot.noodles!==servings)throw new Error('主食份數合計需等於本組鍋物餐份數（'+servings+' 份）。');
+  if(hotpot.beef+hotpot.pork!==servings)throw new Error('肉盤份數合計需等於本組鍋物餐份數（'+servings+' 份）。');
+  return hotpot;
+}
+const CHILD_SUPPLY_OPTIONS = [['cribs','嬰兒床','張'],['bedRails','床圍／床邊護欄','組'],['bathtubs','嬰兒澡盆','個'],['sterilizers','奶瓶消毒鍋','台'],['bottleWarmers','溫奶器','台'],['highChairs','兒童餐椅','張']];
+function bedPreference(value) { const text=String(value||'').trim();return {choice:['一大床','兩中床','都可以'].includes(text)?text:text?'other':'',other:['一大床','兩中床','都可以'].includes(text)?'':text}; }
+function captureBedNeeds(stay,choice,other) {
+  if(stay!=='yes')return '';
+  if(['一大床','兩中床','都可以'].includes(choice))return choice;
+  if(choice!=='other')return '';
+  const value=String(other||'').trim();if(!value)throw new Error('選擇「其他」床位需求時，請填寫說明。');if(value.length>500)throw new Error('其他床位需求請填寫 500 字以內。');return value;
+}
+function hasChildCounts(payload) { return (payload.stay==='yes'&&(payload.children>0||payload.infants>0))||(payload.meals||[]).some(m=>m.attendance==='yes'&&(m.children>0||m.infants>0)); }
+function childAgeCounts(payload) {
+  const counts={children:0,infants:0};
+  if(payload.stay==='yes'){counts.children=Number(payload.children||0);counts.infants=Number(payload.infants||0);}
+  (payload.meals||[]).forEach(meal=>{if(meal.attendance==='yes'){counts.children=Math.max(counts.children,Number(meal.children||0));counts.infants=Math.max(counts.infants,Number(meal.infants||0));}});
+  return counts;
+}
+function validateChildAges(payload,hasChildren) {
+  const ages=payload.childAges;
+  if(!ages||!Array.isArray(ages.children)||!Array.isArray(ages.infants))throw new Error('請確認每位兒童／嬰兒的年齡。');
+  if(!hasChildren)return ages;
+  const counts=childAgeCounts(payload),total=ages.children.length+ages.infants.length;
+  if(counts.children+counts.infants>0&&(ages.children.length!==counts.children||ages.infants.length!==counts.infants))throw new Error('年齡欄位需對應填寫的兒童／嬰兒人數，請重新確認。');
+  if(counts.children+counts.infants===0&&(total<1||total>20))throw new Error('請新增每位同行兒童／嬰兒的年齡，最多 20 位。');
+  ages.children.forEach(value=>countValue(value,'每位兒童年齡',17));ages.infants.forEach(value=>countValue(value,'每位嬰兒月齡',35));return ages;
+}
+function normalizedPlate(value) { const raw=String(value||'');if(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/.test(raw))throw new Error('車牌號碼不可包含換行或控制字元。');return raw.normalize('NFKC').trim().toUpperCase().replace(/[ \t]+/g,' '); }
+function validateTransport(transport) {
+  if(!transport||!['yes','no','undecided'].includes(transport.driving)||!Array.isArray(transport.plates)||typeof transport.platesPending!=='boolean')throw new Error('請確認交通與車號資料。');
+  if(transport.driving!=='yes')return transport;
+  if(transport.plates.length>5)throw new Error('每組最多填寫 5 台車。');
+  if(transport.plates.some(plate=>typeof plate!=='string'||!plate.trim()||plate.length>20||/[\u0000-\u001f\u007f-\u009f\u2028\u2029<>=`"'\\]/.test(plate)))throw new Error('車牌號碼請填寫 1 至 20 個字元，不可包含換行。');
+  if(!transport.plates.length&&!transport.platesPending)throw new Error('請填寫車牌號碼，或勾選「車號尚未確定」。');
+  return transport;
+}
+function validatePayload(payload, hotpotConfig) {
+  if (!['yes','no','undecided'].includes(payload.stay)) throw new Error('請選擇住宿安排。');
+  if (payload.stay === 'yes' && (totalCount(payload) < 1 || totalCount(payload) > 20)) throw new Error('選擇住宿時，住宿總人數需為 1 至 20 人。');
+  if (payload.stay === 'yes' && payload.cribs > totalCount(payload)) throw new Error('嬰兒床數量不能超過住宿總人數。');
+  for (const meal of payload.meals || []) {
+    if (!['yes','no','undecided'].includes(meal.attendance)) throw new Error('請選擇各餐的參加安排。');
+    if (meal.attendance === 'yes' && (totalCount(meal) < 1 || totalCount(meal) > 20)) throw new Error('選擇參加用餐時，該餐總人數需為 1 至 20 人。');
+  }
+  validateTransport(payload.transport);
+  const supplies=payload.childSupplies;
+  if(!supplies||!['yes','no','undecided'].includes(supplies.attendance)||!['yes','no','undecided'].includes(supplies.needs))throw new Error('請確認同行孩童與用品需求。');
+  const hasChildren=hasChildCounts(payload)||supplies.attendance==='yes';
+  validateChildAges(payload,hasChildren);
+  if(hasChildren&&supplies.attendance!=='yes')throw new Error('已填寫兒童／嬰兒人數，請確認同行孩童資料。');
+  const quantity=CHILD_SUPPLY_OPTIONS.reduce((total,[key,label])=>total+countValue(key==='cribs'?(payload.cribs||0):supplies[key],label+'數量',5),0);
+  if(typeof supplies.other!=='string'||supplies.other.length>500)throw new Error('其他用品需求請填寫 500 字以內。');
+  if(supplies.attendance==='yes'&&supplies.needs==='yes'&&!quantity&&!supplies.other.trim())throw new Error('請勾選需要的用品並填數量，或填寫其他用品需求。');
+  validateHotpot(payload.hotpot,hotpotConfig);
+  return payload;
+}
+/* pure helpers:end */
+/* transport helpers:start */
+function partyConnectionMessage(method,timedOut) {
+  if(method==='saveRegistration')return timedOut?'連線逾時，尚未確認儲存結果。請保留本頁並重試，系統會核對同一次送出，避免重複登記。':'暫時無法確認儲存結果。請保留本頁並重試，系統會避免重複登記。';
+  return timedOut?'讀取資料逾時，請稍後再試。':'暫時無法讀取填寫資料，請稍後再試。';
+}
+function partyApiEnvelope(value) {
+  if(!value||typeof value!=='object'||Array.isArray(value)||typeof value.ok!=='boolean')throw new Error('INVALID_RESPONSE');
+  return value;
+}
+function callPartyApi(method,args) {
+  const arities={getParticipantOptions:0,getRegistration:1,saveRegistration:5};
+  if(!Object.prototype.hasOwnProperty.call(arities,method)||!Array.isArray(args)||args.length!==arities[method])return Promise.reject(new Error('無法執行這項操作，請重新整理頁面後再試。'));
+  if(window.google&&window.google.script&&window.google.script.run){
+    return new Promise((resolve,reject)=>{
+      const runner=window.google.script.run.withSuccessHandler(value=>{try{resolve(partyApiEnvelope(value));}catch(_){reject(new Error(partyConnectionMessage(method,false)));}}).withFailureHandler(()=>reject(new Error(partyConnectionMessage(method,false))));
+      runner[method].apply(runner,args);
+    });
+  }
+  return fetchPartyApi(method,args);
+}
+async function fetchPartyApi(method,args) {
+  const endpoint=String(window.PARTY_CONFIG&&window.PARTY_CONFIG.webAppUrl||'');
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint))throw new Error('目前尚未設定有效的填寫服務，請稍後再試或聯絡主辦人。');
+  if(typeof window.fetch!=='function')throw new Error('此瀏覽器暫不支援填寫服務，請更新瀏覽器後再開啟。');
+  const controller=typeof window.AbortController==='function'?new window.AbortController():null;
+  let timer=null,timedOut=false;
+  const timeout=new Promise((resolve,reject)=>{timer=window.setTimeout(()=>{timedOut=true;reject(new Error('TIMEOUT'));if(controller)controller.abort();},60000);});
+  const work=(async()=>{
+    const options={method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:method,args}),credentials:'omit',redirect:'follow',mode:'cors',cache:'no-store',referrerPolicy:'no-referrer'};
+    if(controller)options.signal=controller.signal;
+    const response=await window.fetch(endpoint,options);
+    if(!response||response.ok!==true||response.type==='opaque'||response.type==='opaqueredirect')throw new Error('HTTP_RESPONSE');
+    return partyApiEnvelope(await response.json());
+  })();
+  try{return await Promise.race([work,timeout]);}
+  catch(_){throw new Error(partyConnectionMessage(method,timedOut));}
+  finally{if(timer!==null)window.clearTimeout(timer);}
+}
+function replaceContents(node,...children) {
+  if(typeof node.replaceChildren==='function'){node.replaceChildren.apply(node,children);return;}
+  while(node.firstChild)node.removeChild(node.firstChild);
+  children.forEach(child=>node.appendChild(child));
+}
+function scrollPartyTop() {try{window.scrollTo({top:0,behavior:'smooth'});}catch(_){window.scrollTo(0,0);}}
+function partyRequestId() {
+  const random=window.crypto;
+  if(random&&typeof random.randomUUID==='function')return random.randomUUID();
+  if(!random||typeof random.getRandomValues!=='function')throw new Error('瀏覽器無法建立送出識別碼，請更新瀏覽器後再試。');
+  const bytes=new Uint8Array(16);random.getRandomValues(bytes);return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+}
+/* transport helpers:end */
+(function () {
+  const $ = id => document.getElementById(id);
+  let token = '', data = null, version = 0, reviewPayload = null, pendingRequest = null, dirty = false, saving = false, loadSequence = 0, participantSequence = 0;
+  let vehicleInputs = [], childAttendanceManual = 'undecided', childrenForced = false, childAgeInputs = {children:[],infants:[]}, ageLayout = '';
+  function el(tag, className, text) { const node = document.createElement(tag); if (className) node.className = className; if (text !== undefined) node.textContent = text; return node; }
+  function showError(id, message) { $(id).textContent = message; $(id).hidden = false; if ($(id).hasAttribute('tabindex')) $(id).focus(); }
+  function rpc(method, args) { return callPartyApi(method,args); }
+  function scrollTop() { scrollPartyTop(); }
+  function setStep(step) { for (let i=1;i<=3;i++) { $('step-'+i).classList.toggle('active', i===step); if (i===step) $('step-'+i).setAttribute('aria-current','step'); else $('step-'+i).removeAttribute('aria-current'); } }
+  function activeMeals() { return data && data.config && Array.isArray(data.config.meals) ? data.config.meals : []; }
+  function hotpotConfig() { return data && data.config && data.config.hotpot || null; }
+  function hotpotEnabled() { const config=hotpotConfig();return !!config&&config.enabled===true; }
+  function hotpotLabel(kind,id) { const config=hotpotConfig(),option=config&&Array.isArray(config[kind])&&config[kind].find(item=>item.id===id); const fallback={spicy:'麻辣鍋',pickled:'酸菜白肉鍋',tomato:'田野番茄鍋',kombu:'昆布鍋',rice:'白飯',noodles:'冬粉',beef:'小肥牛',pork:'梅花豬'};return option&&option.label||fallback[id]||'未確認選項'; }
+  function selected(name) { const choice = document.querySelector('input[name="'+name+'"]:checked'); return choice ? choice.value : 'undecided'; }
+  function setSelected(name, value) { document.querySelectorAll('input[name="'+name+'"]').forEach(input => { input.checked = input.value === value; }); }
+  function updateCounts() {
+    const stay = selected('stay'); $('stay-counts').hidden = stay !== 'yes'; $('stay-pending').hidden = stay === 'yes';
+    $('stay-pending').textContent = stay === 'no' ? '已選擇不住宿。你仍可在下方填寫用餐與其他需求。' : '沒關係，可以先填「還在確認」，之後回到首頁選擇自己的姓名再修改。';
+    ['adults','children','infants'].forEach(k => { $('stay-'+k).required = stay === 'yes'; $('stay-'+k).disabled = stay !== 'yes'; });
+    const otherBed=stay==='yes'&&selected('bed-needs-choice')==='other';$('bed-needs-other-field').hidden=!otherBed;$('bed-needs').disabled=!otherBed;$('bed-needs').required=otherBed;document.querySelectorAll('input[name="bed-needs-choice"]').forEach(input=>{input.disabled=stay!=='yes';});
+    const values = ['adults','children','infants'].map(k => $('stay-'+k).value);
+    $('stay-total').textContent = values.every(v => v !== '' && Number.isSafeInteger(Number(v)) && Number(v)>=0) ? '住宿合計 ' + values.reduce((s,v)=>s+Number(v),0) + ' 人' : '請填寫住宿人數';
+    activeMeals().forEach((meal,index) => { const yes = selected('meal-'+index) === 'yes'; $('meal-counts-'+index).hidden = !yes; ['adults','children','infants'].forEach(k=>{ const input=$('meal-'+index+'-'+k); input.required=yes; input.disabled=!yes; }); });
+    updateHotpotCounts(); updateTravelAndChildren();
+  }
+  function renderVehicles(values) {
+    replaceContents($('vehicle-rows'));vehicleInputs=[];
+    (values.length?values:['']).forEach((value,index)=>{
+      const row=el('div','vehicle-row'),label=el('label','','車牌號碼 '+(index+1)),input=el('input','text-input');
+      input.id='vehicle-plate-'+index;input.type='text';input.maxLength=20;input.autocomplete='off';input.autocapitalize='characters';input.spellcheck=false;input.placeholder='例如：ABC-1234';input.value=value;label.htmlFor=input.id;label.append(input);row.append(label);vehicleInputs.push(input);
+      if(values.length>1){const remove=el('button','button secondary compact','移除');remove.type='button';remove.setAttribute('aria-label','移除第 '+(index+1)+' 台車');remove.addEventListener('click',()=>{const next=vehicleInputs.map(item=>item.value);next.splice(index,1);renderVehicles(next);dirty=true;updateTravelAndChildren();});row.append(remove);}
+      $('vehicle-rows').append(row);
+    });
+    $('add-vehicle').disabled=vehicleInputs.length>=5;
+  }
+  function countsHaveChildren() {
+    return (selected('stay')==='yes'&&['children','infants'].some(key=>Number($('stay-'+key).value)>0))||activeMeals().some((meal,index)=>selected('meal-'+index)==='yes'&&['children','infants'].some(key=>Number($('meal-'+index+'-'+key).value)>0));
+  }
+  function ageValues() { return {children:childAgeInputs.children.map(input=>input.value),infants:childAgeInputs.infants.map(input=>input.value)}; }
+  function visibleChildCounts() {
+    const payload={stay:selected('stay'),children:$('stay-children').value,infants:$('stay-infants').value,meals:activeMeals().map((meal,index)=>({attendance:selected('meal-'+index),children:$('meal-'+index+'-children').value,infants:$('meal-'+index+'-infants').value}))};
+    const counts=childAgeCounts(payload);['children','infants'].forEach(key=>{counts[key]=Number.isSafeInteger(counts[key])&&counts[key]>=0&&counts[key]<=20?counts[key]:0;});return counts;
+  }
+  function renderChildAges(values,mode) {
+    replaceContents($('child-age-rows'));childAgeInputs={children:[],infants:[]};ageLayout=mode+':'+values.children.length+':'+values.infants.length;
+    ['children','infants'].forEach(kind=>values[kind].forEach((value,index)=>{
+      const child=kind==='children',title='第 '+(index+1)+' 位'+(child?'兒童年齡':'嬰兒月齡'),row=el('div','child-age-row'),label=el('label','',title),select=el('select');select.id='child-age-'+kind+'-'+index;label.htmlFor=select.id;
+      const placeholder=el('option','',child?'請選擇年齡':'請選擇月齡');placeholder.value='';select.append(placeholder);
+      for(let n=0;n<=(child?17:35);n++){const option=el('option','',n+(child?' 歲':' 個月')+(n===0?(child?'（未滿 1 歲）':'（未滿 1 個月）'):''));option.value=String(n);select.append(option);}
+      select.value=value==null?'':String(value);row.append(label,select);childAgeInputs[kind].push(select);
+      if(mode==='manual'){const remove=el('button','button secondary compact','移除這位'+(child?'兒童':'嬰兒'));remove.type='button';remove.setAttribute('aria-label','移除'+title);remove.addEventListener('click',()=>{const next=ageValues();next[kind].splice(index,1);renderChildAges(next,'manual');dirty=true;updateTravelAndChildren();});row.append(remove);}
+      $('child-age-rows').append(row);
+    }));
+  }
+  function updateChildAges(withChildren) {
+    const counts=visibleChildCounts(),counted=counts.children+counts.infants>0,values=ageValues(),mode=counted?'counted':'manual';
+    if(counted)['children','infants'].forEach(key=>{values[key]=Array.from({length:counts[key]},(_,index)=>values[key][index]==null?'':values[key][index]);});
+    if(ageLayout!==mode+':'+values.children.length+':'+values.infants.length)renderChildAges(values,mode);
+    const anchor=selected('stay')==='yes'&&(Number($('stay-children').value)>0||Number($('stay-infants').value)>0)?$('stay-age-anchor'):$('extra-age-anchor');
+    if($('child-ages-panel').parentNode!==anchor)anchor.appendChild($('child-ages-panel'));
+    $('child-ages-panel').hidden=!withChildren;$('manual-age-actions').hidden=counted;
+    const total=childAgeInputs.children.length+childAgeInputs.infants.length;$('add-child-age').disabled=total>=20;$('add-infant-age').disabled=total>=20;$('no-child-ages').hidden=counted||total>0;
+    $('age-count-note').textContent=counted?'已依住宿與各餐填寫的人數，準備 '+counts.children+' 位兒童、'+counts.infants+' 位嬰兒的年齡欄位；同一位不重複登記。':'未填住宿／餐別孩童人數時，請逐位新增同行孩童，最多 20 位。';
+    $('legacy-age-note').hidden=!withChildren||!data||!data.registration||!!data.registration.childAges;
+    ['children','infants'].forEach(kind=>childAgeInputs[kind].forEach(input=>{input.required=withChildren;input.disabled=!withChildren;}));
+  }
+  function updateTravelAndChildren() {
+    const driving=selected('driving')==='yes';$('vehicle-details').hidden=!driving;
+    vehicleInputs.forEach(input=>{input.disabled=!driving;input.required=driving&&!$('plates-pending').checked;});$('plates-pending').disabled=!driving;
+    const forced=countsHaveChildren();
+    if(forced){if(!childrenForced)childAttendanceManual=selected('child-attendance');setSelected('child-attendance','yes');}else if(childrenForced)setSelected('child-attendance',childAttendanceManual);
+    childrenForced=forced;
+    document.querySelectorAll('input[name="child-attendance"]').forEach(input=>{input.disabled=forced;});$('children-count-hint').hidden=!forced;
+    const withChildren=selected('child-attendance')==='yes',needs=withChildren&&selected('supply-needs')==='yes';
+    $('child-supplies').hidden=!withChildren;$('supply-options').hidden=!needs;
+    document.querySelectorAll('input[name="supply-needs"]').forEach(input=>{input.disabled=!withChildren;});
+    $('guests').required=false;updateChildAges(withChildren);
+    CHILD_SUPPLY_OPTIONS.forEach(([key])=>{const allowed=needs&&(key!=='cribs'||selected('stay')==='yes'),check=$('supply-check-'+key),input=$(key==='cribs'?'cribs':'supply-'+key);check.disabled=!allowed;input.disabled=!allowed||!check.checked;input.required=allowed&&check.checked;$('supply-quantity-'+key).hidden=!allowed||!check.checked;if(key==='cribs')$('supply-card-cribs').hidden=selected('stay')!=='yes';});
+    $('crib-stay-note').hidden=selected('stay')==='yes';$('supply-other').disabled=!needs;
+  }
+  function populateTravelAndChildren(p) {
+    const travel=p.transport||{};setSelected('driving',travel.driving||'undecided');$('plates-pending').checked=!!travel.platesPending;renderVehicles(Array.isArray(travel.plates)?travel.plates:[]);
+    const supplies=p.childSupplies||{},legacyCribs=p.cribs!=null?p.cribs:!data.registration&&data.group.cribRequested?1:0;
+    childAttendanceManual=supplies.attendance||(legacyCribs>0?'yes':'undecided');childrenForced=false;setSelected('child-attendance',childAttendanceManual);
+    setSelected('supply-needs',supplies.needs||(legacyCribs>0&&selected('stay')==='yes'?'yes':'undecided'));
+    CHILD_SUPPLY_OPTIONS.forEach(([key])=>{const value=key==='cribs'?legacyCribs:Number(supplies[key]||0);$('supply-check-'+key).checked=value>0;$(key==='cribs'?'cribs':'supply-'+key).value=value>0?value:1;});$('supply-other').value=supplies.other||'';const ages=p.childAges||{};renderChildAges({children:Array.isArray(ages.children)?ages.children:[],infants:Array.isArray(ages.infants)?ages.infants:[]},'manual');
+  }
+  function updateHotpotCounts() {
+    const enabled=hotpotEnabled(),attendance=selected('hotpot'),yes=enabled&&attendance==='yes';
+    $('hotpot-details').hidden=!yes;$('hotpot-pending').hidden=yes;
+    $('hotpot-pending').textContent=attendance==='no'?'已選擇本組不訂鍋物餐點，其他資料仍可照常填寫。':'可先保留「還在確認」，之後再回來補齊鍋物選項。';
+    ['servings','rice','noodles','beef','pork'].forEach(key=>{const input=$('hotpot-'+key);input.disabled=!yes;input.required=yes;});
+    const choices=Array.from($('hotpot-broth-options').querySelectorAll('input[type="checkbox"]'));
+    const picked=choices.filter(input=>input.checked).length;
+    choices.forEach(input=>{input.disabled=!yes||(picked>=2&&!input.checked);});
+    $('hotpot-broth-count').textContent='已選 '+picked+'／2 種湯底'+(picked===2?'；若要更換，請先取消其中一種。':'，請選滿兩種不同湯底。');
+    const raw=$('hotpot-servings').value,servings=raw===''?null:Number(raw);
+    [['staple','rice','noodles'],['meat','beef','pork']].forEach(([kind,first,second])=>{const a=$('hotpot-'+first).value,b=$('hotpot-'+second).value,total=a===''||b===''?null:Number(a)+Number(b);const target=$('hotpot-'+kind+'-total');target.textContent=(kind==='staple'?'主食':'肉盤')+'合計 '+(total==null?'待填':total+' 份')+(servings==null?'':'／本組 '+servings+' 份');target.classList.toggle('mismatch',yes&&servings!=null&&total!==servings);});
+  }
+  function renderHotpot(saved) {
+    const config=hotpotConfig(),enabled=hotpotEnabled(),mealCount=activeMeals().length?1:0;$('hotpot-section').hidden=!enabled;$('hotpot-section-number').textContent=String(2+mealCount).padStart(2,'0');$('extra-section-number').textContent=String(2+mealCount+(enabled?1:0)).padStart(2,'0');
+    const hp=saved||{};setSelected('hotpot',hp.attendance||'undecided');
+    $('hotpot-servings').value=hp.servings!=null?hp.servings:'';
+    ['rice','noodles','beef','pork'].forEach(key=>{$('hotpot-'+key).value=hp[key]!=null?hp[key]:0;$('hotpot-'+key+'-label').textContent=hotpotLabel(key==='rice'||key==='noodles'?'staples':'meats',key);});
+    replaceContents($('hotpot-broth-options'));
+    if(!enabled)return;
+    $('hotpot-title').textContent=config.title||'鴛鴦鍋物點餐';$('hotpot-date').textContent=config.date||'';$('hotpot-date').hidden=!config.date;
+    $('hotpot-note').textContent=config.note||'';$('hotpot-note').hidden=!config.note;
+    const roomId=String(data.group.roomId||''),members=Array.isArray(data.group.roomMembers)?data.group.roomMembers.filter(name=>typeof name==='string'&&name):[];
+    $('hotpot-room-label').textContent=roomId?'暫編房間：'+roomId+'（非飯店實際房號）':'暫編房間：待安排';
+    $('hotpot-room-members').textContent='同房登記：'+members.join('、');$('hotpot-room-members').hidden=members.length<2;
+    $('hotpot-room-reminder').textContent=!roomId?'房間尚未安排，仍可先填本組餐份；房間與湯底將由主辦人確認。':members.length>1?'同房共用一鍋，請與同房者選擇一致的兩種湯底（口味不可重複）。若各組選擇不同，將標記待協調，不會覆蓋彼此的選擇。':'每房共用一鍋，請選擇兩種不同湯底。餐份只填本組實際需要的數量。';
+    (config.broths||[]).forEach(option=>{const label=el('label','hotpot-choice'),input=el('input');input.type='checkbox';input.name='hotpot-broth';input.value=option.id;input.checked=Array.isArray(hp.broths)&&hp.broths.includes(option.id);label.append(input,el('span','',option.label));$('hotpot-broth-options').append(label);});
+  }
+  function renderMeals(registration) {
+    replaceContents($('meal-fields')); $('meals-section').hidden = activeMeals().length === 0;
+    activeMeals().forEach((meal,index) => {
+      const saved = (registration && registration.meals || []).find(item => item.id === meal.id);
+      const block=el('div','meal-block'), title=el('h3','',meal.label), meta=el('p','meal-meta',[meal.date,meal.note].filter(Boolean).join(' · ')); block.append(title,meta);
+      const fieldset=el('fieldset'); fieldset.style.cssText='border:0;padding:0;margin:0'; const legend=el('legend','sr-only',meal.label+' 是否參加'); fieldset.append(legend); const choices=el('div','choices');
+      [['yes','參加'],['no','不參加'],['undecided','還在確認']].forEach(([value,label]) => { const choice=el('label','choice'), input=el('input'); input.type='radio'; input.name='meal-'+index; input.value=value; input.checked=value===(saved ? saved.attendance : 'undecided'); choice.append(input,el('span','',label)); choices.append(choice); }); fieldset.append(choices); block.append(fieldset);
+      const counts=el('div','count-grid'); counts.id='meal-counts-'+index;
+      [['adults','成人'],['children','兒童'],['infants','嬰兒']].forEach(([key,label])=>{ const lab=el('label','',label), input=el('input'); input.id='meal-'+index+'-'+key; lab.htmlFor=input.id; input.type='number'; input.min='0'; input.max='20'; input.step='1'; input.inputMode='numeric'; input.placeholder='人數'; input.value=saved&&saved[key]!=null ? saved[key] : key==='adults' ? '' : 0; lab.append(input); counts.append(lab); });
+      block.append(counts); $('meal-fields').append(block);
+    });
+  }
+  function populate(registration) {
+    const p=registration||{}; setSelected('stay',p.stay||'undecided');
+    ['adults','children','infants'].forEach(k=>{$('stay-'+k).value=p[k]!=null ? p[k] : k==='adults' ? '' : 0;});
+    const bed=bedPreference(p.bedNeeds);setSelected('bed-needs-choice',bed.choice);$('bed-needs').value=bed.other; ['guests','diet','contact','notes'].forEach(k=>{$(k).value=p[k]||'';});
+    $('crib-hint').hidden=!data.group.cribRequested; renderMeals(registration);renderHotpot(p.hotpot);populateTravelAndChildren(p);updateCounts();
+  }
+  function applyEventHeader(event) {
+    if(!event||typeof event!=='object'||Array.isArray(event))return;
+    $('hero-hotel').textContent=event.hotelName||'飯店待確認';
+    $('activity-date-info').textContent=formatActivityDate(event.activityDate)||'日期待確認';
+  }
+  async function loadParticipantOptions(message) {
+    const sequence=++participantSequence;
+    $('loading-state').hidden=true;$('main-state').hidden=true;$('access-state').hidden=false;
+    $('participant-select').disabled=true;$('participant-start').disabled=true;$('retry-participants').hidden=true;
+    const placeholder=el('option','','姓名名單載入中…');placeholder.value='';replaceContents($('participant-select'),placeholder);
+    $('participant-status').textContent='正在讀取可填寫的名單…';$('access-error').hidden=!message;if(message)showError('access-error',message);
+    try {
+      const response=await rpc('getParticipantOptions',[]);
+      if(sequence!==participantSequence)return;
+      if(!response||!response.ok||!Array.isArray(response.participants))throw new Error(response&&response.message||'暫時無法讀取姓名名單，請稍後再試。');
+      applyEventHeader(response.event);
+      const participants=response.participants.filter(p=>p&&/^G\d{2,}$/.test(p.id)&&typeof p.name==='string'&&p.name.trim());
+      const first=el('option','','請選擇自己的姓名');first.value='';replaceContents($('participant-select'),first);
+      participants.forEach(p=>{const option=el('option','',p.name);option.value=p.id;$('participant-select').append(option);});
+      $('participant-select').value='';$('participant-select').disabled=participants.length===0;
+      $('participant-status').textContent=participants.length ? '姓名選好後，按「開始填寫」。' : '目前沒有開放填寫的姓名，請聯絡主辦人。';
+      if(!participants.length)$('retry-participants').hidden=false;
+    } catch(error) {
+      if(sequence!==participantSequence)return;
+      $('participant-status').textContent='姓名名單暫時無法載入';$('retry-participants').hidden=false;
+      showError('access-error',error.message||'暫時無法讀取姓名名單，請稍後再試。');
+    }
+  }
+  function resetParticipantSession() {
+    loadSequence++;participantSequence++;token='';data=null;version=0;reviewPayload=null;pendingRequest=null;dirty=false;
+    $('registration-form').reset();vehicleInputs=[];replaceContents($('vehicle-rows'));childAgeInputs={children:[],infants:[]};ageLayout='';replaceContents($('child-age-rows'));childAttendanceManual='undecided';childrenForced=false;replaceContents($('meal-fields'));replaceContents($('hotpot-broth-options'));$('hotpot-section').hidden=true;replaceContents($('review-summary'));replaceContents($('success-summary'));
+    $('group-name').textContent='';$('original-count').textContent='';$('form-error').hidden=true;$('save-error').hidden=true;$('reload-latest').hidden=true;
+    $('page-title').textContent='瑞恩尾牙，相聚同歡';
+  }
+  function showParticipantPicker() {
+    if(saving)return;
+    if(dirty&&!window.confirm('目前尚有未送出的內容。返回姓名選單後，這些修改將不會保留。確定繼續？'))return;
+    resetParticipantSession();loadParticipantOptions();scrollTop();
+  }
+  async function loadRegistration() {
+    const sequence=++loadSequence, reference=token;
+    $('loading-state').hidden=false; $('access-state').hidden=true; $('main-state').hidden=true;$('change-participant').disabled=true;
+    try {
+      const response=await rpc('getRegistration',[reference]);
+      if(sequence!==loadSequence||reference!==token)return;
+      if (!response||!response.ok) throw new Error(response&&response.message||'無法讀取這份填寫資料，請重新選擇姓名。');
+      data=response; version=Number(response.version)||0; pendingRequest=null; dirty=false; const c=data.config;
+      applyEventHeader(c);
+      $('page-title').textContent=c.title||'瑞恩尾牙，相聚同歡'; $('hotel-info').textContent=c.hotelName||'待確認'; $('checkin-info').textContent=c.checkinDate||'待確認'; $('checkout-info').textContent=c.checkoutDate||'待確認';
+      $('event-notice').textContent=c.notice||''; $('event-notice').hidden=!c.notice; $('deadline-note').textContent=c.deadline ? '回填截止：'+c.deadline : ''; $('deadline-note').hidden=!c.deadline;
+      $('group-name').textContent=data.group.name; $('original-count').textContent=data.group.originalLabel+'（共 '+data.group.originalCount+' 人）';
+      $('closed-note').hidden=c.open!==false; $('review-button').disabled=c.open===false; $('edit-button').disabled=c.open===false;
+      populate(data.registration); $('registration-form').hidden=false; $('review-state').hidden=true; $('success-state').hidden=true; $('form-error').hidden=true; $('save-error').hidden=true; $('reload-latest').hidden=true;
+      $('main-state').hidden=false; setStep(1); if(c.open===false && data.registration){showSuccess(data.registration,null,false);} scrollTop();
+    } catch(error) { if(sequence===loadSequence){token='';data=null;version=0;reviewPayload=null;pendingRequest=null;dirty=false;await loadParticipantOptions(error.message||'暫時無法讀取資料，請稍後重試。');} }
+    finally { if(sequence===loadSequence){$('loading-state').hidden=true;$('change-participant').disabled=false;} }
+  }
+  function capture() {
+    const stay=selected('stay'), p={stay,adults:null,children:null,infants:null,cribs:null,bedNeeds:captureBedNeeds(stay,selected('bed-needs-choice'),$('bed-needs').value),guests:$('guests').value.trim(),diet:$('diet').value.trim(),contact:$('contact').value.trim(),notes:$('notes').value.trim(),meals:[]};
+    if(stay==='yes'){['adults','children','infants'].forEach((k,i)=>{p[k]=countValue($('stay-'+k).value,'住宿'+['成人','兒童','嬰兒'][i]+'人數');});p.cribs=0;}else if(stay==='no'){p.adults=0;p.children=0;p.infants=0;p.cribs=0;p.bedNeeds='';}
+    activeMeals().forEach((meal,index)=>{const attendance=selected('meal-'+index), m={id:meal.id,attendance,adults:null,children:null,infants:null}; if(attendance==='yes'){['adults','children','infants'].forEach((k,i)=>{m[k]=countValue($('meal-'+index+'-'+k).value,meal.label+['成人','兒童','嬰兒'][i]+'人數');});}else if(attendance==='no'){m.adults=0;m.children=0;m.infants=0;} p.meals.push(m);});
+    if(hotpotEnabled()){
+      const attendance=selected('hotpot'),hp={attendance,servings:null,broths:[],rice:null,noodles:null,beef:null,pork:null};
+      if(attendance==='yes'){hp.servings=countValue($('hotpot-servings').value,'本組鍋物餐份數');hp.broths=Array.from($('hotpot-broth-options').querySelectorAll('input[type="checkbox"]')).filter(input=>input.checked).map(input=>input.value).sort();['rice','noodles','beef','pork'].forEach(key=>{hp[key]=countValue($('hotpot-'+key).value,hotpotLabel(key==='rice'||key==='noodles'?'staples':'meats',key)+'份數');});}else if(attendance==='no'){hp.servings=0;hp.rice=0;hp.noodles=0;hp.beef=0;hp.pork=0;}
+      p.hotpot=hp;
+    }
+    const driving=selected('driving'),platesPending=driving==='yes'&&$('plates-pending').checked;
+    let plates=driving==='yes'?vehicleInputs.map(input=>normalizedPlate(input.value)):[];
+    if(driving==='yes'&&!platesPending&&plates.some(plate=>!plate))throw new Error('請填寫每台車的車牌號碼，移除空白車輛，或勾選「車號尚未確定」。');
+    plates=Array.from(new Set(plates.filter(Boolean)));p.transport={driving,plates,platesPending};
+    const attendance=countsHaveChildren()?'yes':selected('child-attendance'),needs=attendance==='yes'?selected('supply-needs'):attendance==='no'?'no':'undecided';
+    p.childSupplies={attendance,needs,other:attendance==='yes'&&needs==='yes'?$('supply-other').value.trim():''};
+    CHILD_SUPPLY_OPTIONS.forEach(([key,label])=>{const active=attendance==='yes'&&needs==='yes'&&(key!=='cribs'||stay==='yes')&&$('supply-check-'+key).checked,value=active?countValue($(key==='cribs'?'cribs':'supply-'+key).value,label+'數量',5):0;if(active&&value<1)throw new Error('已勾選的'+label+'數量至少為 1。');if(key==='cribs')p.cribs=value;else p.childSupplies[key]=value;});
+    p.childAges={children:[],infants:[]};if(attendance==='yes')['children','infants'].forEach(kind=>{p.childAges[kind]=childAgeInputs[kind].map((input,index)=>countValue(input.value,'第 '+(index+1)+' 位'+(kind==='children'?'兒童年齡':'嬰兒月齡'),kind==='children'?17:35));});
+    return validatePayload(p,hotpotConfig());
+  }
+  function renderSummary(target,p) {
+    const rows=[]; rows.push(['聯絡人',data.group.name]); rows.push(['住宿安排',p.stay==='yes' ? '需要住宿，共 '+totalCount(p)+' 人\n'+countSummary(p) : p.stay==='no' ? '不住宿' : '還在確認']);
+    if(p.stay==='yes'&&p.bedNeeds)rows.push(['床位需求',p.bedNeeds]);
+    for(const meal of activeMeals()){const m=(p.meals||[]).find(item=>item.id===meal.id); rows.push([meal.label,!m ? '尚未填寫' : m.attendance==='yes' ? '參加，共 '+totalCount(m)+' 人\n'+countSummary(m) : decisionLabel(m.attendance)]);}
+    const hp=p.hotpot||(!hotpotEnabled()&&data.registration&&data.registration.hotpot);
+    if(hp){rows.push([hotpotEnabled()?'鍋物訂餐':'鍋物（保留先前回覆）',hp.attendance==='yes'?'本組需要 '+hp.servings+' 份':hp.attendance==='no'?'本組不訂餐':'還在確認']);if(hp.attendance==='yes'){rows.push(['鍋物湯底',(hp.broths||[]).map(id=>hotpotLabel('broths',id)).join('＋')]);rows.push(['鍋物主食',hotpotLabel('staples','rice')+' '+hp.rice+' 份／'+hotpotLabel('staples','noodles')+' '+hp.noodles+' 份']);rows.push(['鍋物肉盤',hotpotLabel('meats','beef')+' '+hp.beef+' 份／'+hotpotLabel('meats','pork')+' '+hp.pork+' 份']);}}
+    const travel=p.transport||{driving:'undecided',plates:[],platesPending:false};rows.push(['交通安排',travel.driving==='yes'?'自行開車':travel.driving==='no'?'不開車':'尚未確定']);
+    if(travel.driving==='yes')rows.push(['車牌號碼',(travel.plates||[]).join('、')+(travel.platesPending?((travel.plates||[]).length?'；另有車號待補':'車號待補'):'')]);
+    const supplies=p.childSupplies||{attendance:hasChildCounts(p)||p.cribs>0?'yes':'undecided',needs:p.cribs>0?'yes':'undecided'};
+    rows.push(['同行孩童',supplies.attendance==='yes'?'有兒童／嬰兒同行':supplies.attendance==='no'?'沒有兒童／嬰兒同行':'還在確認']);
+    if(supplies.attendance==='yes'){const parts=CHILD_SUPPLY_OPTIONS.map(([key,label,unit])=>{const quantity=key==='cribs'?p.cribs:supplies[key];return quantity>0?label+' '+quantity+' '+unit:'';}).filter(Boolean);if(supplies.other)parts.push('其他：'+supplies.other);rows.push(['兒童／嬰兒用品',supplies.needs==='yes'?parts.join('\n'):supplies.needs==='no'?'不需要用品':'還在確認']);}
+    if(supplies.attendance==='yes'){const ages=p.childAges,parts=[];if(ages){(ages.children||[]).forEach((age,index)=>parts.push('兒童 '+(index+1)+'：'+age+' 歲'));(ages.infants||[]).forEach((age,index)=>parts.push('嬰兒 '+(index+1)+'：'+age+' 個月'));}rows.push(['孩童年齡',parts.length?parts.join('\n'):'待重新確認年齡']);}
+    [['guests','同行補充說明'],['diet','餐食需求'],['contact','聯絡方式'],['notes','其他備註']].forEach(([key,label])=>{if(p[key])rows.push([label,p[key]]);});
+    replaceContents($(target)); for(const [label,value] of rows){const row=el('div','summary-row');row.append(el('dt','',label),el('dd','',String(value)));$(target).append(row);}
+  }
+  function showSuccess(p,updatedAt,fresh) { renderSummary('success-summary',p); $('registration-form').hidden=true; $('review-state').hidden=true; $('success-state').hidden=false; $('saved-time').textContent=updatedAt ? '最後更新：'+new Date(updatedAt).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false}) : '顯示目前已儲存的內容'; const head=$('success-state').querySelector('h2');head.textContent=fresh===false?'目前已儲存的回填':'已收到你的回填';setStep(3);scrollTop(); }
+  function requestId() { return partyRequestId(); }
+  async function save() {
+    if(saving||!reviewPayload||data.config.open===false)return;
+    const signature=JSON.stringify(reviewPayload);
+    try{if(!pendingRequest||pendingRequest.signature!==signature)pendingRequest={id:requestId(),signature,version};}catch(error){showError('save-error',error.message);return;}
+    const submission={reference:token,requestId:pendingRequest.id,version:pendingRequest.version,payload:reviewPayload,configVersion:data.config.version};
+    saving=true;$('save-button').disabled=true;$('back-button').disabled=true;$('change-participant').disabled=true;$('change-participant-bottom').disabled=true;$('saving-overlay').hidden=false;$('save-error').hidden=true;$('reload-latest').hidden=true;
+    try {
+      const response=await rpc('saveRegistration',[submission.reference,submission.requestId,submission.version,submission.payload,submission.configVersion]);
+      if(!response||!response.ok){if(response&&['CONFLICT','CONFIG_CHANGED','CLOSED'].includes(response.code))$('reload-latest').hidden=false;throw new Error(response&&response.message||'尚未確認儲存完成，請稍後重試。');}
+      if(!response.registration||!Number.isSafeInteger(Number(response.version)))throw new Error('回覆資料不完整，尚未確認儲存完成。請保留本頁並重試。');
+      version=Number(response.version);data.registration=response.registration;dirty=false;pendingRequest=null;populate(response.registration);showSuccess(response.registration,response.updatedAt,true);
+    } catch(error){showError('save-error',error.message||'暫時無法確認儲存結果，請保留本頁並重試。');$('save-button').textContent='重試並確認儲存 →';}
+    finally{saving=false;$('saving-overlay').hidden=true;$('save-button').disabled=false;$('back-button').disabled=false;$('change-participant').disabled=false;$('change-participant-bottom').disabled=false;if(!$('save-error').hidden)$('save-error').focus();}
+  }
+  $('participant-select').addEventListener('change',()=>{$('participant-start').disabled=!/^G\d{2,}$/.test($('participant-select').value);});
+  $('access-form').addEventListener('submit',event=>{event.preventDefault();const selectedId=$('participant-select').value;if(!/^G\d{2,}$/.test(selectedId)){showError('access-error','請先選擇自己的姓名。');return;}resetParticipantSession();token=selectedId;$('access-error').hidden=true;loadRegistration();});
+  $('retry-participants').addEventListener('click',()=>loadParticipantOptions());
+  $('change-participant').addEventListener('click',showParticipantPicker);
+  $('change-participant-bottom').addEventListener('click',showParticipantPicker);
+  [['add-child-age','children'],['add-infant-age','infants']].forEach(([id,kind])=>$(id).addEventListener('click',()=>{const next=ageValues();if(next.children.length+next.infants.length>=20)return;next[kind].push('');renderChildAges(next,'manual');dirty=true;updateTravelAndChildren();childAgeInputs[kind][childAgeInputs[kind].length-1].focus();}));
+  $('add-vehicle').addEventListener('click',()=>{if(vehicleInputs.length>=5)return;renderVehicles(vehicleInputs.map(input=>input.value).concat(''));dirty=true;updateTravelAndChildren();vehicleInputs[vehicleInputs.length-1].focus();});
+  document.querySelectorAll('input[name="child-attendance"]').forEach(input=>input.addEventListener('change',()=>{if(!childrenForced)childAttendanceManual=selected('child-attendance');}));
+  $('registration-form').addEventListener('input',()=>{dirty=true;updateCounts();});
+  $('registration-form').addEventListener('change',()=>{dirty=true;updateCounts();});
+  $('registration-form').addEventListener('submit',event=>{event.preventDefault();$('form-error').hidden=true;try{reviewPayload=capture();renderSummary('review-summary',reviewPayload);$('registration-form').hidden=true;$('review-state').hidden=false;$('success-state').hidden=true;$('save-error').hidden=true;$('save-button').textContent='確認並送出 →';setStep(2);scrollTop();}catch(error){showError('form-error',error.message);}});
+  $('back-button').addEventListener('click',()=>{$('review-state').hidden=true;$('registration-form').hidden=false;setStep(1);scrollTop();});
+  $('save-button').addEventListener('click',save);
+  $('edit-button').addEventListener('click',()=>{$('success-state').hidden=true;$('registration-form').hidden=false;$('review-state').hidden=true;setStep(1);scrollTop();});
+  $('reload-latest').addEventListener('click',()=>{if(window.confirm('將載入最新已儲存的資料，取代本頁尚未送出的修改。是否繼續？'))loadRegistration();});
+  window.addEventListener('beforeunload',event=>{if(dirty||saving){event.preventDefault();event.returnValue='';}});
+  try{token=extractToken(JSON.parse($('bootstrap').textContent||'{}').token);}catch(_){token='';}
+  if(!token&&typeof window.location!=='undefined')token=extractToken(window.location.href);
+  if(token)loadRegistration();else{loadParticipantOptions();}
+})();
+</script>
+</body>
+</html>
