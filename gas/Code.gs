@@ -7,7 +7,7 @@ function doGet(e) {
   const template = HtmlService.createTemplateFromFile('Index');
   template.bootstrapJson = JSON.stringify({token:/^[a-f0-9]{64}$/.test(token) ? token : ''})
     .replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
-  return template.evaluate().setTitle('瑞恩中醫｜尾牙用餐與住宿回填')
+  return template.evaluate().setTitle('瑞恩尾牙，相聚同歡')
     .addMetaTag('viewport','width=device-width, initial-scale=1')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
@@ -179,7 +179,7 @@ function config_(ss) {
   const deadline=deadlineTime_(values.deadline);
   if(deadline!==null && !Number.isFinite(deadline)) fail_('CONFIGURATION','回填截止日需要管理者確認。');
   const meals=mealDefinitions_(ss).filter(function(meal){return meal.enabled;}).map(function(meal){return {id:meal.id,label:meal.label,date:meal.date,note:meal.note};});
-  const result={formSchema:'transport-child-supplies-v2',title:String(values.activity_title || '瑞恩中醫｜尾牙用餐與住宿回填'),hotelName:String(values.hotel_name || ''),activityDate:activityDate,checkinDate:dateText_(values.checkin_date),checkoutDate:dateText_(values.checkout_date),deadline:dateText_(values.deadline),open:enabled_(values.registration_open) && (deadline===null || Date.now()<=deadline),notice:String(values.notice || ''),meals:meals,hotpot:hotpotConfig_(ss)};
+  const result={formSchema:'transport-child-supplies-v2',title:String(values.activity_title || '瑞恩尾牙，相聚同歡'),hotelName:String(values.hotel_name || ''),activityDate:activityDate,checkinDate:dateText_(values.checkin_date),checkoutDate:dateText_(values.checkout_date),deadline:dateText_(values.deadline),open:enabled_(values.registration_open) && (deadline===null || Date.now()<=deadline),notice:String(values.notice || ''),meals:meals,hotpot:hotpotConfig_(ss)};
   const assignments=groups_(ss).map(function(group){return [group.id,String(group.values[5] || '')];}).sort(function(a,b){return a[0].localeCompare(b[0]);});
   result.version=sha_(JSON.stringify({config:result,assignments:assignments}));
   return result;
