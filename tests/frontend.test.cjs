@@ -32,6 +32,12 @@ assert.equal(h.formatActivityDate('2032-02-03'),'2032/02/03');
 assert.equal(h.formatActivityDate(''),'');
 assert.equal(h.formatActivityDate(null),'');
 assert.equal(h.formatActivityDate('日期待確認'),'日期待確認');
+assert.equal(h.bedPreference('').choice,'');
+for(const choice of ['一大床','兩中床','都可以']){assert.equal(h.bedPreference(choice).choice,choice);assert.equal(h.bedPreference(choice).other,'');assert.equal(h.captureBedNeeds('yes',choice,'不應提交的舊自訂內容'),choice);}
+assert.equal(h.bedPreference('兩小床、需加床').choice,'other');assert.equal(h.bedPreference('兩小床、需加床').other,'兩小床、需加床');
+assert.equal(h.captureBedNeeds('yes','undecided','隱藏舊內容'),'');assert.equal(h.captureBedNeeds('no','other','隱藏舊內容'),'');assert.equal(h.captureBedNeeds('undecided','other','隱藏舊內容'),'');
+assert.throws(()=>h.captureBedNeeds('yes','other','   '));assert.throws(()=>h.captureBedNeeds('yes','other','x'.repeat(501)));assert.equal(h.captureBedNeeds('yes','other','  需加床  '),'需加床');
+assert.match(html,/class="choices bed-choice-grid"/);assert.match(html,/\.bed-choice-grid\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
 const emptySupplies={attendance:'undecided',needs:'undecided',bedRails:0,bathtubs:0,sterilizers:0,bottleWarmers:0,highChairs:0,other:''};
 const base = {childAges:{children:[],infants:[]},transport:{driving:'undecided',plates:[],platesPending:false},childSupplies:emptySupplies,stay:'yes',adults:2,children:0,infants:0,cribs:0,guests:'',meals:[]};
 assert.equal(h.validatePayload(base), base);

@@ -143,6 +143,7 @@
     @media(max-width:600px){.child-supplies{padding:15px 12px}.supply-grid{grid-template-columns:1fr;gap:10px}.vehicle-row{grid-template-columns:minmax(0,1fr) auto;gap:8px}.vehicle-row input{font-size:16px}.vehicle-row .button{padding:11px 12px;min-height:50px}.check-line{font-size:14px;min-height:50px}.detail-fieldset .choices{gap:6px}.detail-fieldset .choice span{font-size:12px;padding:13px 4px}.supply-option{padding:9px 12px}}
     .child-ages-panel{margin:18px 0;padding:17px;background:#f5f3e9;border:1px solid #ddd6c2;border-radius:13px}.child-age-rows{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:12px}.child-age-row{min-width:0}.child-age-row label{display:block;font-size:13px;line-height:1.6;color:#315044}.child-age-row select{width:100%;min-width:0;min-height:48px;font-size:16px;padding:11px 12px;margin-top:7px;border:1px solid #cbd0bf;border-radius:9px;background:#fffdf6;color:#244d43}.child-age-row .button{margin:7px 0 0;width:100%;min-height:44px}.manual-age-actions{display:flex;gap:10px;flex-wrap:wrap}.manual-age-actions .button{flex:1;min-height:48px}.child-ages-panel [hidden]{display:none!important}
     @media(max-width:600px){.child-ages-panel{padding:15px 12px}.child-age-rows{grid-template-columns:1fr;gap:13px}.manual-age-actions{flex-direction:column;gap:0}.child-age-row select{font-size:16px;min-height:50px}}
+    .bed-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bed-choice-grid .choice{min-width:0}.bed-choice-grid .choice span{min-height:50px;padding:13px 8px}
 </style>
 </head>
 <body>
@@ -167,7 +168,7 @@
     <form id="registration-form">
       <section class="card"><div class="section-head"><div><h2>住宿安排</h2><p>用餐與住宿可分別決定，不一定要相同人數。</p></div><span class="section-no">01</span></div>
         <fieldset style="border:0;padding:0;margin:0"><legend class="field-label">是否需要住宿？</legend><div class="choices"><label class="choice"><input type="radio" name="stay" value="yes"><span>需要住宿</span></label><label class="choice"><input type="radio" name="stay" value="no"><span>不住宿</span></label><label class="choice"><input type="radio" name="stay" value="undecided" checked><span>還在確認</span></label></div></fieldset>
-        <div id="stay-counts" hidden><div class="count-grid"><label for="stay-adults">成人<input id="stay-adults" type="number" min="0" max="20" step="1" inputmode="numeric" placeholder="人數"></label><label for="stay-children">兒童<input id="stay-children" type="number" min="0" max="20" step="1" inputmode="numeric" value="0"></label><label for="stay-infants">嬰兒<input id="stay-infants" type="number" min="0" max="20" step="1" inputmode="numeric" value="0"></label></div><p id="stay-total" class="count-total" aria-live="polite">請填寫住宿人數</p><p class="help">嬰兒也需要計入人數。兒童／嬰兒分類及計價方式，將依飯店方案再確認。</p><div id="stay-age-anchor"></div><div class="divider"></div><div><label class="field-label" for="bed-needs">床位需求 <em>選填</em></label><input id="bed-needs" class="text-input" maxlength="500" placeholder="例如：兩小床、需加床"><p class="help">需求會交由主辦人與飯店確認，填寫不代表已保留。</p></div></div>
+        <div id="stay-counts" hidden><div class="count-grid"><label for="stay-adults">成人<input id="stay-adults" type="number" min="0" max="20" step="1" inputmode="numeric" placeholder="人數"></label><label for="stay-children">兒童<input id="stay-children" type="number" min="0" max="20" step="1" inputmode="numeric" value="0"></label><label for="stay-infants">嬰兒<input id="stay-infants" type="number" min="0" max="20" step="1" inputmode="numeric" value="0"></label></div><p id="stay-total" class="count-total" aria-live="polite">請填寫住宿人數</p><p class="help">嬰兒也需要計入人數。兒童／嬰兒分類及計價方式，將依飯店方案再確認。</p><div id="stay-age-anchor"></div><div class="divider"></div><div><fieldset class="detail-fieldset"><legend class="field-label">床位需求 <em>選填</em></legend><div class="choices bed-choice-grid"><label class="choice"><input type="radio" name="bed-needs-choice" value="一大床"><span>一大床</span></label><label class="choice"><input type="radio" name="bed-needs-choice" value="兩中床"><span>兩中床</span></label><label class="choice"><input type="radio" name="bed-needs-choice" value="都可以"><span>都可以</span></label><label class="choice"><input type="radio" name="bed-needs-choice" value="other"><span>其他</span></label></div></fieldset><div id="bed-needs-other-field" class="block-field" hidden><label class="field-label" for="bed-needs">其他床位需求 <em>請填寫說明</em></label><input id="bed-needs" class="text-input" maxlength="500" placeholder="請說明其他床位需求" disabled></div><p class="help">需求會交由主辦人與飯店確認，填寫不代表已保留。</p></div></div>
         <div id="stay-pending" class="muted-box">沒關係，可以先填「還在確認」，之後回到首頁選擇自己的姓名再修改。</div>
       </section>
       <section id="meals-section" class="card" hidden><div class="section-head"><div><h2>用餐安排</h2><p>請依各餐實際參加人數填寫。</p></div><span class="section-no">02</span></div><div id="meal-fields"></div></section>
@@ -250,6 +251,13 @@ function validateHotpot(hotpot, config) {
   return hotpot;
 }
 const CHILD_SUPPLY_OPTIONS = [['cribs','嬰兒床','張'],['bedRails','床圍／床邊護欄','組'],['bathtubs','嬰兒澡盆','個'],['sterilizers','奶瓶消毒鍋','台'],['bottleWarmers','溫奶器','台'],['highChairs','兒童餐椅','張']];
+function bedPreference(value) { const text=String(value||'').trim();return {choice:['一大床','兩中床','都可以'].includes(text)?text:text?'other':'',other:['一大床','兩中床','都可以'].includes(text)?'':text}; }
+function captureBedNeeds(stay,choice,other) {
+  if(stay!=='yes')return '';
+  if(['一大床','兩中床','都可以'].includes(choice))return choice;
+  if(choice!=='other')return '';
+  const value=String(other||'').trim();if(!value)throw new Error('選擇「其他」床位需求時，請填寫說明。');if(value.length>500)throw new Error('其他床位需求請填寫 500 字以內。');return value;
+}
 function hasChildCounts(payload) { return (payload.stay==='yes'&&(payload.children>0||payload.infants>0))||(payload.meals||[]).some(m=>m.attendance==='yes'&&(m.children>0||m.infants>0)); }
 function childAgeCounts(payload) {
   const counts={children:0,infants:0};
@@ -366,6 +374,7 @@ function partyRequestId() {
     const stay = selected('stay'); $('stay-counts').hidden = stay !== 'yes'; $('stay-pending').hidden = stay === 'yes';
     $('stay-pending').textContent = stay === 'no' ? '已選擇不住宿。你仍可在下方填寫用餐與其他需求。' : '沒關係，可以先填「還在確認」，之後回到首頁選擇自己的姓名再修改。';
     ['adults','children','infants'].forEach(k => { $('stay-'+k).required = stay === 'yes'; $('stay-'+k).disabled = stay !== 'yes'; });
+    const otherBed=stay==='yes'&&selected('bed-needs-choice')==='other';$('bed-needs-other-field').hidden=!otherBed;$('bed-needs').disabled=!otherBed;$('bed-needs').required=otherBed;document.querySelectorAll('input[name="bed-needs-choice"]').forEach(input=>{input.disabled=stay!=='yes';});
     const values = ['adults','children','infants'].map(k => $('stay-'+k).value);
     $('stay-total').textContent = values.every(v => v !== '' && Number.isSafeInteger(Number(v)) && Number(v)>=0) ? '住宿合計 ' + values.reduce((s,v)=>s+Number(v),0) + ' 人' : '請填寫住宿人數';
     activeMeals().forEach((meal,index) => { const yes = selected('meal-'+index) === 'yes'; $('meal-counts-'+index).hidden = !yes; ['adults','children','infants'].forEach(k=>{ const input=$('meal-'+index+'-'+k); input.required=yes; input.disabled=!yes; }); });
@@ -475,7 +484,7 @@ function partyRequestId() {
   function populate(registration) {
     const p=registration||{}; setSelected('stay',p.stay||'undecided');
     ['adults','children','infants'].forEach(k=>{$('stay-'+k).value=p[k]!=null ? p[k] : k==='adults' ? '' : 0;});
-    $('bed-needs').value=p.bedNeeds||''; ['guests','diet','contact','notes'].forEach(k=>{$(k).value=p[k]||'';});
+    const bed=bedPreference(p.bedNeeds);setSelected('bed-needs-choice',bed.choice);$('bed-needs').value=bed.other; ['guests','diet','contact','notes'].forEach(k=>{$(k).value=p[k]||'';});
     $('crib-hint').hidden=!data.group.cribRequested; renderMeals(registration);renderHotpot(p.hotpot);populateTravelAndChildren(p);updateCounts();
   }
   function applyEventHeader(event) {
@@ -536,7 +545,7 @@ function partyRequestId() {
     finally { if(sequence===loadSequence){$('loading-state').hidden=true;$('change-participant').disabled=false;} }
   }
   function capture() {
-    const stay=selected('stay'), p={stay,adults:null,children:null,infants:null,cribs:null,bedNeeds:$('bed-needs').value.trim(),guests:$('guests').value.trim(),diet:$('diet').value.trim(),contact:$('contact').value.trim(),notes:$('notes').value.trim(),meals:[]};
+    const stay=selected('stay'), p={stay,adults:null,children:null,infants:null,cribs:null,bedNeeds:captureBedNeeds(stay,selected('bed-needs-choice'),$('bed-needs').value),guests:$('guests').value.trim(),diet:$('diet').value.trim(),contact:$('contact').value.trim(),notes:$('notes').value.trim(),meals:[]};
     if(stay==='yes'){['adults','children','infants'].forEach((k,i)=>{p[k]=countValue($('stay-'+k).value,'住宿'+['成人','兒童','嬰兒'][i]+'人數');});p.cribs=0;}else if(stay==='no'){p.adults=0;p.children=0;p.infants=0;p.cribs=0;p.bedNeeds='';}
     activeMeals().forEach((meal,index)=>{const attendance=selected('meal-'+index), m={id:meal.id,attendance,adults:null,children:null,infants:null}; if(attendance==='yes'){['adults','children','infants'].forEach((k,i)=>{m[k]=countValue($('meal-'+index+'-'+k).value,meal.label+['成人','兒童','嬰兒'][i]+'人數');});}else if(attendance==='no'){m.adults=0;m.children=0;m.infants=0;} p.meals.push(m);});
     if(hotpotEnabled()){
