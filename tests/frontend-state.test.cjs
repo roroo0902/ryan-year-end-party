@@ -65,13 +65,32 @@ function harness(options={}) {
   return {get,calls,prompts,radios,scrollCalls,timers,expireFetch(){for(const timer of Array.from(timers.values()))timer.fn();},confirm(value){confirmation=value;},event(id,name){const handler=get(id).events[name];assert.ok(handler,id+' '+name+' handler');handler({preventDefault(){}});},next(method){const call=calls.shift();assert.equal(call&&call.method,method);return call;}};
 }
 const options={ok:true,participants:[{id:'G01',name:'測試甲'},{id:'G02',name:'測試乙'}]};
-const config={title:'測試回填',hotelName:'',checkinDate:'',checkoutDate:'',deadline:'',open:true,notice:'待確認',meals:[],version:'configuration-v1'};
+const config={title:'測試回填',hotelName:'',activityDate:'',checkinDate:'',checkoutDate:'',deadline:'',open:true,notice:'待確認',meals:[],version:'configuration-v1'};
 const hotpotConfig={enabled:true,title:'鍋物點餐測試',date:'',note:'只填本組餐份',broths:[{id:'spicy',label:'麻辣鍋'},{id:'pickled',label:'酸菜白肉鍋'},{id:'tomato',label:'田野番茄鍋'},{id:'kombu',label:'昆布鍋'}],staples:[{id:'rice',label:'白飯'},{id:'noodles',label:'冬粉'}],meats:[{id:'beef',label:'小肥牛'},{id:'pork',label:'梅花豬'}]};
 function record(id,version=0,registration=null,configChanges={}){return {ok:true,group:{id,name:id==='G01'?'測試甲':'測試乙',originalLabel:'2',originalCount:2,cribRequested:0,roomId:'R01',roomMembers:['測試甲','測試乙']},config:{...config,...configChanges},version,registration};}
 async function flush(){for(let i=0;i<15;i++)await Promise.resolve();}
 async function openPerson(h,id,version=0,payload=null,configChanges={}){h.get('participant-select').value=id;h.event('participant-select','change');assert.equal(h.get('participant-start').disabled,false);h.event('access-form','submit');const call=h.next('getRegistration');assert.equal(call.args[0],id);call.resolve(record(id,version,payload,configChanges));await flush();}
 
 (async()=>{
+  const eventPage=harness({static:true});
+  const publicEvent={hotelName:'測試溫泉會館',activityDate:'2032-02-03'};
+  eventPage.next('getParticipantOptions').resolve({...options,event:publicEvent});await flush();
+  assert.equal(eventPage.get('hero-hotel').textContent,'測試溫泉會館');
+  assert.equal(eventPage.get('activity-date-info').textContent,'2032/02/03');
+  await openPerson(eventPage,'G01',0,null,publicEvent);
+  assert.equal(eventPage.get('checkin-info').textContent,'待確認');
+  assert.equal(eventPage.get('checkout-info').textContent,'待確認');
+  assert.equal(eventPage.get('activity-date-info').textContent,'2032/02/03');
+  assert.equal(eventPage.get('meals-section').hidden,true);
+  eventPage.event('change-participant','click');
+  assert.equal(eventPage.get('hero-hotel').textContent,'測試溫泉會館');
+  assert.equal(eventPage.get('activity-date-info').textContent,'2032/02/03');
+  eventPage.next('getParticipantOptions').resolve({...options,event:publicEvent});await flush();
+  await openPerson(eventPage,'G02',0,null,{...publicEvent,activityDate:'',checkinDate:'2032-02-04',checkoutDate:'2032-02-05'});
+  assert.equal(eventPage.get('activity-date-info').textContent,'日期待確認');
+  assert.equal(eventPage.get('checkin-info').textContent,'2032-02-04');
+  assert.equal(eventPage.get('checkout-info').textContent,'2032-02-05');
+
   const h=harness();
   assert.equal(h.get('participant-select').disabled,true);
   h.next('getParticipantOptions').resolve(options);await flush();

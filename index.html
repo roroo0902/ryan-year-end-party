@@ -15,13 +15,134 @@
   <style>
     .hotpot-room{background:#edf2e9;border-radius:9px;padding:12px 14px;margin-bottom:17px;font-size:12px;color:var(--green)}.hotpot-room strong{font-weight:650}.hotpot-room p{font-size:11px;line-height:1.8;color:var(--muted);margin:5px 0 0}.hotpot-choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:10px}.hotpot-choice{position:relative;cursor:pointer}.hotpot-choice input{position:absolute;opacity:0;width:1px;height:1px}.hotpot-choice span{display:flex;align-items:center;justify-content:space-between;gap:9px;border:1px solid #d5dcd2;border-radius:9px;padding:13px 14px;background:#fff;font-size:13px;color:var(--ink)}.hotpot-choice span:after{content:"";width:17px;height:17px;flex-shrink:0;border:1px solid #b9c7b4;border-radius:5px}.hotpot-choice input:checked+span{border-color:var(--green);background:#edf3eb;box-shadow:inset 0 0 0 1px var(--green);font-weight:650}.hotpot-choice input:checked+span:after{content:"✓";display:grid;place-items:center;background:var(--green);border-color:var(--green);color:#fff;font-size:12px}.hotpot-choice input:disabled:not(:checked)+span{opacity:.5}.hotpot-choice input:focus-visible+span{outline:3px solid var(--gold);outline-offset:3px}.hotpot-serving{max-width:180px}.hotpot-pair{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:10px}.hotpot-pair label{font-size:12px;font-weight:550}.hotpot-pair input{margin-top:6px}.hotpot-total{font-size:11px;text-align:right;color:var(--muted);margin:8px 0 0}.hotpot-total.mismatch{color:var(--red)}.hotpot-scope{font-size:12px;color:var(--green);font-weight:600;line-height:1.8;margin:12px 0 0}@media(max-width:600px){.hotpot-choice-grid{gap:8px}.hotpot-choice span{font-size:12px;padding:12px 10px}.hotpot-pair{gap:9px}.hotpot-serving{max-width:none}.hotpot-scope{font-size:11px}}
   </style>
+  <style>
+    /* Limestone, warm metal and water: a CSS-only Roman bath motif. */
+    :root{--ink:#203e3b;--green:#174f4a;--muted:#6c7770;--line:#ded9ca;--paper:#fffcf5;--cream:#f1ecdf;--gold:#a98b52;--red:#a43c32;--serif:"Noto Serif TC","Songti TC","PMingLiU","Noto Serif CJK TC",serif}
+    html{min-width:320px;background:var(--cream)}
+    body{background:radial-gradient(ellipse at 15% 0,#fffaf0 0,transparent 55%),var(--cream);font-size:16px;line-height:1.8}
+    .shell{width:min(100%,900px);padding:27px 28px 42px}
+    .shell>*{min-width:0}
+    .brandline{padding:0 3px 20px;font-size:13px;letter-spacing:.19em}
+    .brandline span{color:#8b866f;font-size:9px;letter-spacing:.17em}
+    h1,h2,.hero-hotel,.identity strong,.saving h2{font-family:var(--serif)}
+    h2{font-size:23px;font-weight:600;letter-spacing:.055em}
+    h3{font-size:16px;letter-spacing:.03em}
+    .hero{position:relative;isolation:isolate;overflow:hidden;padding:38px 38px 32px;border-radius:120px 120px 19px 19px;background:#164944;color:#fff9e9;box-shadow:0 16px 42px #1c413b12;border:1px solid #42625a}
+    .hero:before{position:absolute;inset:10px;content:"";border:1px solid #c4ac743b;border-radius:112px 112px 11px 11px;pointer-events:none;z-index:3}
+    .hero-copy{position:relative;z-index:2;width:75%;padding-top:13px}
+    .hero .eyebrow{margin:0 0 15px;color:#d6c398;font-size:10px;letter-spacing:.2em;gap:10px}
+    .hero .eyebrow:before{background:#bda46d;width:24px}
+    .hero h1{font-size:35px;font-weight:500;line-height:1.5;letter-spacing:.065em;margin:0 0 12px;overflow-wrap:anywhere;text-wrap:balance}
+    .hero .intro{color:#d5dfd2;font-size:13px;line-height:1.9;margin:0;max-width:390px}
+    .hero-event{display:flex;gap:23px;flex-wrap:wrap;margin-top:28px;padding-top:19px;border-top:1px solid #d5c79c38}
+    .hero-event>div{min-width:0}
+    .hero-event small{display:block;font-size:10px;font-weight:400;letter-spacing:.16em;color:#c9c5a9;margin-bottom:3px}
+    .hero-hotel{display:block;font-weight:500;letter-spacing:.055em;font-size:18px;line-height:1.6;overflow-wrap:anywhere}
+    .hero-date{display:block;font-size:20px;line-height:1.45;font-weight:400;letter-spacing:.09em;font-variant-numeric:tabular-nums}
+    .hero-art{position:absolute;right:0;top:0;bottom:0;width:38%;opacity:.8;pointer-events:none;z-index:0}
+    .bath-arch{position:absolute;right:32px;bottom:34px;width:164px;height:250px;border-radius:100px 100px 0 0;border:1px solid #d9c7926b;background:linear-gradient(145deg,#d3ceb022,#d3ceb003)}
+    .bath-arch:before{content:"";position:absolute;inset:12px;border:1px solid #ddcda448;border-radius:90px 90px 0 0}
+    .bath-arch:after{content:"";position:absolute;left:50%;top:-16px;width:1px;height:39px;background:#dfc89475;transform:rotate(9deg)}
+    .bath-column{position:absolute;bottom:0;top:87px;width:21px;border-top:5px double #d6c18b73;border-bottom:5px double #d6c18b73;background:repeating-linear-gradient(90deg,transparent 0,transparent 4px,#cfbb842b 5px,#cfbb842b 6px)}
+    .bath-column.left{left:-14px}.bath-column.right{right:-14px}
+    .bath-pool{position:absolute;width:278px;height:72px;right:-20px;bottom:8px;border-radius:50%;border:1px solid #d7c69770;background:linear-gradient(180deg,#79a69a22,#79a69a05)}
+    .bath-pool:before,.bath-pool:after{content:"";position:absolute;inset:12px 21px;border:1px solid #c3d7be4d;border-radius:50%}
+    .bath-pool:after{inset:24px 50px}
+    .center-state{border:1px solid #dcd4c1;border-radius:20px;background:linear-gradient(145deg,#fffdf7,#fbf7ec);box-shadow:0 10px 32px #5c584608;margin-top:23px}
+    .name-picker{padding:28px 36px 27px;position:relative}
+    .picker-symbol{border-radius:28px 28px 5px 5px;width:47px;height:55px;background:transparent;border:1px solid #bca571;color:var(--gold);font-size:23px;margin-bottom:14px;box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px #cdbb946b}
+    .name-picker h2{font-size:27px}
+    .name-picker>p{font-size:13px;color:var(--muted)}
+    .access-form{max-width:470px;margin-top:23px}
+    .field-label{font-size:14px;line-height:1.8;margin-bottom:9px;color:#34534b}
+    .field-label em{font-size:11px;display:inline-block;font-weight:400}
+    .participant-select,.text-input,input[type=number],textarea{font-size:16px;min-height:51px;border:1px solid #cdcdbd;border-radius:9px;background:#fffefa;color:#203e3b;padding:12px;min-width:0;max-width:100%}
+    .participant-select{min-height:56px;padding-right:36px}
+    input::placeholder,textarea::placeholder{color:#8b9285;opacity:1}
+    .participant-select:disabled{color:#778273;background:#f1f0e5}
+    .picker-status{font-size:12px!important;min-height:22px;margin-top:8px!important}
+    .name-picker .name-notice{max-width:470px;font-size:11px;line-height:1.9;border-top-color:#dfd8c7;padding-top:17px;margin-top:20px}
+    .event-info{grid-template-columns:1.3fr 1fr 1fr;border-color:#dcd5c4;border-radius:12px;background:#dcd5c4;margin:23px 0 15px}
+    .event-info>div{background:#f9f6ed;padding:13px 16px}
+    .event-info small{font-size:11px;color:#7c806e}
+    .event-info strong{font-size:14px;color:#38544c}
+    .notice{background:#e9eee2;color:#4d6355;border-radius:9px;font-size:13px;line-height:1.8}
+    .stepper{margin:29px 0 25px;gap:12px}
+    .stepper li{font-size:13px;gap:8px;color:#858d7d}
+    .stepper span{width:29px;height:29px;border-color:#bdc6b5;background:#f7f5eb;font-size:12px}
+    .stepper li:not(:last-child):after{background:#d3d5c5}
+    .identity{background:linear-gradient(120deg,#194e46,#296055);border:1px solid #386359;padding:20px 24px;border-radius:13px}
+    .identity small{font-size:11px;letter-spacing:.13em;color:#c3d1bc}
+    .identity strong{font-size:25px;font-weight:500;letter-spacing:.07em;overflow-wrap:anywhere}
+    .identity .original strong{font-family:inherit;font-size:16px;letter-spacing:.02em}
+    .identity-note{font-size:12px;line-height:1.9;margin-top:10px}
+    .participant-switch .link-button{font-size:12px;min-height:32px}
+    .card{border:1px solid #ddd6c4;background:var(--paper);border-radius:16px;padding:29px;margin:21px 0;box-shadow:0 7px 23px #625e4606}
+    .section-head{margin-bottom:24px;gap:15px}
+    .section-head>div{min-width:0}
+    .section-head p{font-size:13px;line-height:1.8;margin-top:6px}
+    .section-no{width:34px;height:43px;border:1px solid #c6b27e;border-radius:20px 20px 4px 4px;background:#f7f2e5;color:#8d7847;font-family:Georgia,serif;font-size:14px;letter-spacing:.02em}
+    .choices{gap:10px;margin:11px 0 20px}
+    .choice{min-width:0}
+    .choice span{min-height:51px;padding:12px 7px;background:#fffefa;border-color:#d1d3c4;font-size:14px;line-height:1.8;color:#677568}
+    .choice input:checked+span{background:#e9efe3;color:#174f4a;border-color:#295b4c;box-shadow:inset 0 0 0 1px #295b4c;font-weight:600}
+    .count-grid{gap:13px}.count-grid label{font-size:13px;color:#53694f}
+    .count-grid input{margin-top:7px}.count-total{font-size:13px}
+    .row-two{gap:18px}.row-two>div{min-width:0}
+    .help{font-size:12px;line-height:1.9}.field-note{font-size:12px}
+    .muted-box{background:#f4f2e9;border:1px dashed #d4d1bd;border-radius:9px;padding:16px;color:#727969;font-size:13px;line-height:1.9}
+    .divider{background:#e4dece;margin:24px 0}.block-field{margin-top:22px}
+    .hotpot-room{background:#e9eee3;color:#4d6654;padding:15px 16px;border:1px solid #d7dfcf;border-radius:9px;font-size:13px;line-height:1.8;margin-bottom:22px;overflow-wrap:anywhere}
+    .hotpot-room strong{font-size:13px}.hotpot-room p{margin:6px 0 0}
+    .hotpot-scope{border-left-color:var(--gold);font-size:13px;background:#f6f1e4}
+    .hotpot-serving{max-width:230px}.hotpot-serving input{margin-top:2px}
+    .hotpot-choice-grid{gap:10px}.hotpot-choice{min-width:0}.hotpot-choice span{font-size:14px;min-height:52px;padding:13px 10px;background:#fffefa;border-color:#d1d3c4}
+    .hotpot-choice input:checked+span{border-color:#295b4c;background:#e9efe3;color:#174f4a;box-shadow:inset 0 0 0 1px #295b4c}
+    .hotpot-pair{gap:13px}.hotpot-pair label{font-size:14px;color:#53694f;min-width:0}.hotpot-pair input{font-size:16px}
+    .hotpot-total{font-size:12px;color:#476b54}.hotpot-total.mismatch{color:var(--red)}
+    .actions{gap:18px;margin-top:28px}.actions p{font-size:12px;line-height:1.9}
+    .button{background:#1c554c;border:1px solid #1c554c;border-radius:9px;min-height:53px;padding:13px 23px;font-size:15px;letter-spacing:.035em;white-space:normal;line-height:1.6;box-shadow:0 4px 11px #194e4610}
+    .button:hover:not(:disabled){background:#123f39;border-color:#123f39}
+    .button.secondary{background:#faf7ed;border-color:#b6c2aa;color:#315b49;box-shadow:none}
+    .button.secondary:hover:not(:disabled){background:#edf0e2;border-color:#9cac8b}
+    .button:disabled{opacity:.5}.button .arrow{margin-left:17px}.link-button{font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+    .summary-row{grid-template-columns:125px minmax(0,1fr);gap:18px;padding:16px 0;font-size:14px;border-bottom-color:#e5decd}
+    .summary-row dt{font-size:13px;color:#7a7c69}.summary-row dd{min-width:0;color:#315044}
+    .review-note{font-size:13px;line-height:1.8}.success-head h2{font-size:29px;font-weight:500;letter-spacing:.07em}
+    .success-head p{font-size:14px}.success-icon{border-radius:34px 34px 6px 6px;width:62px;height:70px;background:#e8eee0;border:1px solid #b1c3a2;color:#28594a;font-size:27px}
+    .saved-badge{font-size:11px;background:#f0eddd;color:#7a714b;padding:4px 11px;letter-spacing:.04em}
+    .edit-time{font-size:11px}.error{font-size:14px;overflow-wrap:anywhere}
+    .saving{background:rgba(242,238,225,.98);padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));overflow:auto}
+    .saving-box{width:100%;max-width:430px;padding:47px 26px 34px;border-radius:145px 145px 15px 15px;border:1px solid #d7c9a6;background:#fffbf1;box-shadow:0 20px 60px #4b5a3d0d}
+    .saving h2{font-size:25px;line-height:1.6;font-weight:500}.saving p{font-size:14px;color:#626f5b}.saving small{font-size:12px;color:#86866e}
+    .spinner{border-color:#dbdfcd;border-top-color:#2d6353}.saving .spinner{width:40px;height:40px;border-width:3px}
+    footer{padding-top:30px;color:#8b8976;font-size:11px;letter-spacing:.13em}
+    @media(max-width:600px){
+      .shell{padding:18px 16px max(29px,env(safe-area-inset-bottom))}.brandline{padding:0 3px 15px;font-size:12px}.brandline span{font-size:8px;letter-spacing:.11em}
+      .hero{padding:31px 23px 26px;border-radius:88px 88px 15px 15px}.hero:before{inset:8px;border-radius:80px 80px 9px 9px}.hero-copy{width:100%;padding-top:11px}
+      .hero .eyebrow{font-size:9px;letter-spacing:.15em;margin-bottom:11px}.hero .eyebrow:before{width:17px}.hero h1{font-size:28px;line-height:1.5;letter-spacing:.045em;margin-bottom:10px}.hero .intro{font-size:12px;max-width:250px;line-height:1.9}
+      .hero-art{width:60%;opacity:.32}.bath-arch{right:-12px;width:145px;height:247px;bottom:25px}.bath-pool{right:-74px;bottom:3px}.hero-event{gap:11px;margin-top:21px;padding-top:14px;flex-direction:column}.hero-event small{font-size:9px;letter-spacing:.14em;margin-bottom:1px}.hero-hotel{font-size:17px}.hero-date{font-size:20px;letter-spacing:.1em}.hero-event>div:last-child{display:flex;align-items:center;gap:12px}.hero-event>div:last-child small{margin:0}
+      .name-picker{padding:25px 21px 22px;margin-top:18px}.picker-symbol{width:41px;height:48px;font-size:20px;margin-bottom:13px}.name-picker h2{font-size:24px}.name-picker>p{font-size:12px;line-height:1.9}.access-form{margin-top:20px}.name-picker .name-notice{font-size:11px;margin-top:18px;padding-top:15px}
+      .event-info{grid-template-columns:1fr 1fr;margin-top:19px}.event-info>div:first-child{grid-column:span 2}.event-info>div{padding:11px 13px}.event-info small{font-size:10px}.event-info strong{font-size:13px}
+      .stepper{margin:23px 0 21px;gap:6px}.stepper li{font-size:11px;gap:5px}.stepper span{width:25px;height:25px;font-size:11px}.stepper li:not(:last-child):after{margin-left:2px}
+      .identity{padding:17px}.identity strong{font-size:23px}.identity .original strong{font-size:13px}.identity small{font-size:10px}.identity-note{font-size:11px}
+      .card{padding:22px 18px;margin:17px 0;border-radius:13px}.section-head{margin-bottom:20px;gap:10px}h2{font-size:22px;letter-spacing:.025em}.section-head p{font-size:12px;line-height:1.85}.section-no{width:30px;height:39px;font-size:13px}
+      .field-label{font-size:13px}.field-label em{font-size:11px;margin-left:3px}.choices{gap:7px}.choice span{padding:13px 3px;font-size:12px;min-height:49px}.count-grid{gap:9px}.count-grid label{font-size:12px}.count-grid input{padding:10px 5px}.row-two{grid-template-columns:1fr;gap:19px}
+      input[type=number],.text-input,textarea,.participant-select,.hotpot-pair input{font-size:16px;min-width:0}.help,.field-note{font-size:11px;line-height:1.9}.count-total{font-size:12px}.muted-box{font-size:12px;padding:13px}.notice{font-size:12px}.hotpot-room{padding:13px;font-size:12px}.hotpot-room strong{font-size:12px}.hotpot-scope{font-size:12px}.hotpot-choice span{font-size:13px;padding:13px 7px}.hotpot-pair label{font-size:13px}.hotpot-total{font-size:11px}.hotpot-serving{max-width:none}
+      .actions{flex-direction:column-reverse;gap:15px;align-items:stretch;margin-top:24px}.actions .button{width:100%}.actions p{max-width:none;text-align:center;font-size:11px}.button{font-size:15px;padding:14px 16px;min-height:54px}.review-actions{flex-direction:column}.review-actions .button:first-child{order:2}
+      .summary-row{grid-template-columns:1fr;gap:4px;padding:14px 0;font-size:14px}.summary-row dt{font-size:11px;letter-spacing:.06em}.review-note{font-size:12px}.success-head{padding-top:12px}.success-head h2{font-size:25px}.success-head p{font-size:13px}.error{font-size:13px}.saving-box{padding:40px 20px 29px}.saving h2{font-size:23px}.saving p{font-size:13px}.saving small{font-size:11px}
+      .center-state:not(.name-picker){padding:37px 19px}.center-state:not(.name-picker) h2{font-size:21px}footer{font-size:10px;letter-spacing:.09em;padding-top:25px}
+    }
+    @media(prefers-reduced-motion:reduce){.spinner{animation-duration:2s}}
+  </style>
 </head>
 <body>
 <div class="shell">
   <header class="brandline">瑞恩中醫 <span>YEAR-END GATHERING</span></header>
-  <div class="eyebrow">把相聚的細節，安排得剛剛好</div>
-  <h1 id="page-title">尾牙用餐與住宿回填</h1>
-  <p class="intro">先填下你的安排，讓我們準備好餐點與舒適的房間。</p>
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-art" aria-hidden="true"><div class="bath-arch"><span class="bath-column left"></span><span class="bath-column right"></span></div><div class="bath-pool"></div></div>
+    <div class="hero-copy"><div class="eyebrow">GATHER, DINE &amp; UNWIND</div><h1 id="page-title">尾牙用餐與住宿回填</h1><p class="intro">把餐點與住宿安排好，<br>留一段好好相聚的時光。</p><div class="hero-event"><div><small>活動地點</small><strong id="hero-hotel" class="hero-hotel">飯店待確認</strong></div><div><small>活動日期</small><strong id="activity-date-info" class="hero-date">日期待確認</strong></div></div></div>
+  </section>
 
   <section id="loading-state" class="center-state" aria-live="polite"><div class="spinner" aria-hidden="true"></div><h2>正在讀取你的填寫資料</h2><p>請稍候，馬上就好。</p></section>
   <section id="access-state" class="center-state name-picker" hidden><div class="picker-symbol" aria-hidden="true">✦</div><h2>先選擇你的姓名</h2><p>選好姓名，就能填寫或修改用餐與住宿安排。</p><form id="access-form" class="access-form"><label class="field-label" for="participant-select">我的姓名</label><select id="participant-select" class="participant-select" required disabled><option value="">姓名名單載入中…</option></select><p id="participant-status" class="picker-status" role="status">正在讀取可填寫的名單…</p><button id="participant-start" class="button full" type="submit" disabled>開始填寫 →</button></form><div id="access-error" class="error" role="alert" hidden></div><button id="retry-participants" class="link-button" type="button" hidden>重新載入姓名名單</button><p class="name-notice">請選擇自己的姓名。此入口不驗證身分，請勿代他人修改。</p></section>
@@ -90,6 +211,7 @@ function countValue(value, label, maximum = 20) {
 function countSummary(part) { return '成人 ' + part.adults + ' 人／兒童 ' + part.children + ' 人／嬰兒 ' + part.infants + ' 人'; }
 function totalCount(part) { return Number(part.adults || 0) + Number(part.children || 0) + Number(part.infants || 0); }
 function decisionLabel(value) { return value === 'yes' ? '參加' : value === 'no' ? '不參加' : '還在確認'; }
+function formatActivityDate(value) { const date=String(value||'').trim(); return /^\d{4}-\d{2}-\d{2}$/.test(date)?date.replace(/-/g,'/'):date; }
 function validateHotpot(hotpot, config) {
   if (!config || config.enabled !== true) return hotpot;
   if (!hotpot || typeof hotpot !== 'object' || !['yes','no','undecided'].includes(hotpot.attendance)) throw new Error('請選擇鍋物訂餐安排。');
@@ -239,6 +361,11 @@ function partyRequestId() {
     $('bed-needs').value=p.bedNeeds||''; ['guests','diet','contact','notes'].forEach(k=>{$(k).value=p[k]||'';});
     $('crib-hint').hidden=!data.group.cribRequested; renderMeals(registration);renderHotpot(p.hotpot); updateCounts();
   }
+  function applyEventHeader(event) {
+    if(!event||typeof event!=='object'||Array.isArray(event))return;
+    $('hero-hotel').textContent=event.hotelName||'飯店待確認';
+    $('activity-date-info').textContent=formatActivityDate(event.activityDate)||'日期待確認';
+  }
   async function loadParticipantOptions(message) {
     const sequence=++participantSequence;
     $('loading-state').hidden=true;$('main-state').hidden=true;$('access-state').hidden=false;
@@ -249,6 +376,7 @@ function partyRequestId() {
       const response=await rpc('getParticipantOptions',[]);
       if(sequence!==participantSequence)return;
       if(!response||!response.ok||!Array.isArray(response.participants))throw new Error(response&&response.message||'暫時無法讀取姓名名單，請稍後再試。');
+      applyEventHeader(response.event);
       const participants=response.participants.filter(p=>p&&/^G\d{2,}$/.test(p.id)&&typeof p.name==='string'&&p.name.trim());
       const first=el('option','','請選擇自己的姓名');first.value='';replaceContents($('participant-select'),first);
       participants.forEach(p=>{const option=el('option','',p.name);option.value=p.id;$('participant-select').append(option);});
@@ -280,6 +408,7 @@ function partyRequestId() {
       if(sequence!==loadSequence||reference!==token)return;
       if (!response||!response.ok) throw new Error(response&&response.message||'無法讀取這份填寫資料，請重新選擇姓名。');
       data=response; version=Number(response.version)||0; pendingRequest=null; dirty=false; const c=data.config;
+      applyEventHeader(c);
       $('page-title').textContent=c.title||'尾牙用餐與住宿回填'; $('hotel-info').textContent=c.hotelName||'待確認'; $('checkin-info').textContent=c.checkinDate||'待確認'; $('checkout-info').textContent=c.checkoutDate||'待確認';
       $('event-notice').textContent=c.notice||''; $('event-notice').hidden=!c.notice; $('deadline-note').textContent=c.deadline ? '回填截止：'+c.deadline : ''; $('deadline-note').hidden=!c.deadline;
       $('group-name').textContent=data.group.name; $('original-count').textContent=data.group.originalLabel+'（共 '+data.group.originalCount+' 人）';
