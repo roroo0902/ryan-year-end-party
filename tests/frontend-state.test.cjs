@@ -74,6 +74,42 @@ async function flush(){for(let i=0;i<15;i++)await Promise.resolve();}
 async function openPerson(h,id,version=0,payload=null,configChanges={}){h.get('participant-select').value=id;h.event('participant-select','change');assert.equal(h.get('participant-start').disabled,false);h.event('access-form','submit');const call=h.next('getRegistration');assert.equal(call.args[0],id);call.resolve(record(id,version,payload,configChanges));await flush();}
 
 (async()=>{
+  const receivedWarning={ok:false,code:'VERIFY',message:'回覆已收到，但顯示資料尚未核對完成，請保留畫面並重試。'};
+  for(const scenario of [
+    {static:true,match:true},{static:false,match:true},
+    {static:true,version:4},{static:true,version:6},{static:true,otherGroup:true},
+    {static:true,missing:true},{static:true,unreachable:true},{static:true,beforeSave:true}
+  ]){
+    const h=harness({static:scenario.static});
+    h.next('getParticipantOptions').resolve(options);await flush();
+    await openPerson(h,'G01',4);
+    h.get('notes').value='測試以伺服器已儲存內容為準';
+    h.event('registration-form','input');h.event('registration-form','submit');h.event('save-button','click');
+    const submitted=h.next('saveRegistration');
+    const failedBefore=String('資料核對尚未完成，請保留畫面並重試。');
+    submitted.resolve(scenario.beforeSave?{ok:false,code:'VERIFY',message:failedBefore}:receivedWarning);
+    await flush();
+    if(scenario.beforeSave){
+      assert.equal(h.get('success-state').hidden,true);
+      assert.equal(h.get('save-error').textContent,failedBefore);
+    }else{
+      const check=h.next('getRegistration');
+      assert.equal(check.args[0],'G01');
+      if(scenario.unreachable)check.reject(new Error('temporary read error'));
+      else check.resolve(record(scenario.otherGroup?'G02':'G01',scenario.version??5,scenario.missing?null:{...submitted.args[3],notes:'伺服器確認的回覆'}));
+      await flush();
+      assert.equal(h.get('success-state').hidden,!scenario.match);
+      assert.equal(h.get('save-error').hidden,Boolean(scenario.match));
+      if(scenario.match){
+        assert.match(h.get('success-summary').children.map(x=>x.children[1].textContent).join(' '),/伺服器確認的回覆/);
+      }else{
+        assert.equal(h.get('reload-latest').hidden,false);
+        assert.equal(h.get('save-button').hidden,true);
+        assert.doesNotMatch(h.get('save-error').textContent,/請保留畫面並重試/);
+      }
+    }
+    assert.equal(h.calls.length,0,'must not submit a second time to confirm');
+  }
   const eventPage=harness({static:true});
   const publicEvent={hotelName:'測試溫泉會館',activityDate:'2032-02-03'};
   eventPage.next('getParticipantOptions').resolve({...options,event:publicEvent});await flush();
