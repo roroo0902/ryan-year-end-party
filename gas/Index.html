@@ -145,17 +145,106 @@
     @media(max-width:600px){.child-ages-panel{padding:15px 12px}.child-age-rows{grid-template-columns:1fr;gap:13px}.manual-age-actions{flex-direction:column;gap:0}.child-age-row select{font-size:16px;min-height:50px}}
     .bed-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bed-choice-grid .choice{min-width:0}.bed-choice-grid .choice span{min-height:50px;padding:13px 8px}
 </style>
+
+  <style id="roman-cartoon-theme">
+    /* Original artwork and restrained decorative motion; forms stay on opaque paper. */
+    :root{--paper:#fffdf6;--cream:#f3edde;--green:#20594f;--gold:#aa8748;--line:#dfd5bf}
+    body{background:radial-gradient(ellipse at 0 5%,#e5ead9 0,transparent 36%),radial-gradient(ellipse at 100% 37%,#e3eadf 0,transparent 40%),#f3edde}
+    .shell{width:min(100%,1120px);padding:22px 30px 46px}
+    .brandline{gap:16px;padding:0 6px 17px;font-weight:600;letter-spacing:.14em}
+    .brand-meta{display:flex;align-items:center;gap:17px}
+    .brandline .brand-meta>span{font-size:9px;letter-spacing:.16em;font-weight:400}
+    .motion-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 11px;border:1px solid #cfc3a3;border-radius:24px;background:#fffcf3;color:#50694f;font-size:11px;letter-spacing:.035em;box-shadow:none;flex-shrink:0}
+    .motion-toggle:before{content:"≋";font-size:19px;line-height:1;color:#987d43}
+    .motion-toggle[aria-pressed="false"]{color:#747966;background:#f1efe4}
+    .motion-toggle:disabled{cursor:default;opacity:.8}
+    .hero{display:grid;grid-template-columns:minmax(0,.81fr) minmax(0,1.35fr);padding:0;border:1px solid #d4c39b;border-radius:36px 36px 20px 20px;background:#fff9e9;color:#244b3e;box-shadow:0 16px 50px #514d2410;overflow:hidden;isolation:isolate}
+    .hero:before{inset:9px;border:1px solid #b3985a72;border-radius:29px 29px 13px 13px;z-index:3}
+    .hero-copy{display:flex;flex-direction:column;justify-content:center;width:100%;padding:35px 27px 35px 33px;min-width:0;z-index:2;background:linear-gradient(130deg,#fffdf6,#fbf1da)}
+    .hero .eyebrow{color:#997d43;font-size:9px;line-height:1.8;letter-spacing:.16em;gap:8px;margin:0 0 16px}
+    .hero .eyebrow:before{width:20px;background:#b8944e;flex-shrink:0}
+    .hero h1{font-size:34px;line-height:1.52;letter-spacing:.06em;font-weight:600;color:#244d3a;margin-bottom:15px;text-wrap:balance}
+    .hero .intro{color:#6a765f;font-size:13px;line-height:2;max-width:none;margin:0}
+    .hero-event{display:flex;flex-direction:column;gap:15px;margin-top:24px;padding-top:18px;border-top:1px solid #d4bc8370}
+    .hero-event small{color:#8b805e;font-size:10px;margin-bottom:2px}
+    .hero-hotel{font-size:17px;color:#425c45;font-weight:600;line-height:1.8}
+    .hero-date{color:#89713e;font-size:21px;letter-spacing:.1em}
+    .roman-scene{position:relative;isolation:isolate;min-width:0;min-height:440px;overflow:hidden;background:#d9dfca}
+    .roman-scene:after{content:"";position:absolute;inset:0;box-shadow:inset 16px 0 30px #a38d4411;pointer-events:none;z-index:3}
+    .roman-scene-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 50%;display:block;pointer-events:none}
+    .roman-scene-decoration{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+    .roman-steam{position:absolute;bottom:32%;left:66%;width:36px;height:115px;opacity:.28;background:radial-gradient(ellipse at 45% 55%,#fffef2 0,#fffef29c 30%,transparent 68%);border-radius:50%;filter:blur(4px);transform:rotate(12deg)}
+    .roman-steam.s2{left:81%;bottom:35%;height:100px;width:30px;opacity:.35;transform:rotate(-12deg)}
+    .roman-steam.s3{left:58%;bottom:32%;height:83px;width:27px;opacity:.24}
+    .roman-ripple{position:absolute;left:66%;bottom:28%;width:100px;height:25px;border:1px solid #ffffe2a3;border-radius:50%;opacity:.65;transform:translateX(-50%)}
+    .roman-ripple.r2{width:72px;height:18px;bottom:35%;left:86%;opacity:.4}
+    .roman-sparkle{position:absolute;left:78%;top:63%;color:#fff9cd;font-size:19px;line-height:1;opacity:.7;text-shadow:0 0 10px #fff8d3}
+    .roman-sparkle.g2{left:63%;top:57%;font-size:12px}.roman-sparkle.g3{left:90%;top:52%;font-size:14px}
+    .roman-duck{position:absolute;left:70%;top:61%;width:66px;height:62px;transform:rotate(-3deg);filter:drop-shadow(0 5px 3px #415c432b);overflow:visible}
+    .duck-wing{transform-box:fill-box;transform-origin:18% 45%}
+    html[data-motion="on"] .roman-scene-image{animation:roman-scene-breathe 22s ease-in-out infinite alternate}
+    html[data-motion="on"] .roman-steam{animation:roman-steam-rise 7s ease-in-out infinite}
+    html[data-motion="on"] .roman-steam.s2{animation-delay:-3s;animation-duration:8s}
+    html[data-motion="on"] .roman-steam.s3{animation-delay:-5s;animation-duration:9s}
+    html[data-motion="on"] .roman-ripple{animation:roman-ripple-flow 5s ease-out infinite}
+    html[data-motion="on"] .roman-ripple.r2{animation-delay:-2.5s;animation-duration:6s}
+    html[data-motion="on"] .roman-sparkle{animation:roman-glimmer 5s ease-in-out infinite}
+    html[data-motion="on"] .roman-sparkle.g2{animation-delay:-2s}.roman-sparkle.g3{animation-delay:-3.5s}
+    html[data-motion="on"] .roman-duck{animation:roman-duck-float 4.5s ease-in-out infinite}
+    html[data-motion="on"] .duck-wing{animation:roman-duck-wave 8s ease-in-out infinite}
+    html[data-page-hidden="true"] .roman-scene-image,html[data-page-hidden="true"] .roman-scene-decoration *,html[data-motion="off"] .roman-scene-image,html[data-motion="off"] .roman-scene-decoration *{animation-play-state:paused!important}
+    @keyframes roman-scene-breathe{from{transform:scale(1)}to{transform:scale(1.018)}}
+    @keyframes roman-steam-rise{0%{transform:translate(0,13px) rotate(-8deg) scale(.8);opacity:0}30%{opacity:.38}100%{transform:translate(10px,-32px) rotate(12deg) scale(1.2);opacity:0}}
+    @keyframes roman-ripple-flow{0%{transform:translateX(-50%) scale(.45);opacity:0}20%{opacity:.65}100%{transform:translateX(-50%) scale(1.35);opacity:0}}
+    @keyframes roman-glimmer{0%,100%{opacity:.18;transform:scale(.8)}50%{opacity:.9;transform:scale(1.1)}}
+    @keyframes roman-duck-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
+    @keyframes roman-duck-wave{0%,70%,100%{transform:rotate(0)}76%,88%{transform:rotate(-15deg)}82%,94%{transform:rotate(3deg)}}
+    #main-state{max-width:880px;margin:0 auto}
+    #loading-state,.name-picker{position:relative;max-width:650px;margin-left:auto;margin-right:auto}
+    .name-picker{margin-top:25px;padding:33px 43px 28px;border-radius:70px 70px 18px 18px;border:1px solid #ceb882;background:#fffdf6;box-shadow:0 12px 37px #5d542413}
+    .name-picker:before{content:"";position:absolute;inset:8px;border:1px solid #d9c89d8c;border-radius:62px 62px 12px 12px;pointer-events:none}
+    .name-picker>*{position:relative;z-index:1}
+    .picker-symbol{width:42px;height:42px;border:0;border-radius:50%;box-shadow:none;background:#edf0e2;margin-bottom:12px;font-size:22px}
+    .name-picker h2{font-size:26px;line-height:1.6;color:#2c513b}
+    .name-picker .access-form{margin-top:21px;max-width:470px}
+    .name-picker .button{border-radius:28px;background:linear-gradient(120deg,#32695d,#194e43);min-height:56px}
+    .button{transition:background-color .18s ease,box-shadow .18s ease,transform .18s ease}
+    .button:active:not(:disabled){transform:translateY(1px)}
+    .card{background:#fffdf6;box-shadow:0 10px 28px #5c542608;border-color:#dcd1b8}
+    .section-no{background:#faf4e5;border-color:#c4a96d}
+    .identity{box-shadow:0 6px 20px #2c564310}
+    footer{position:relative;margin-top:10px;padding-top:25px}
+    footer:before{content:"";display:block;width:62px;height:1px;margin:0 auto 15px;background:#c5ac78}
+    @media(min-width:981px){.hero{min-height:440px}.hero h1{max-width:310px}.hero .intro{max-width:300px}}
+    @media(min-width:601px) and (max-width:980px){.shell{padding:20px 23px 38px}.hero{grid-template-columns:minmax(0,.95fr) minmax(0,1.2fr)}.hero-copy{padding:30px 22px}.hero h1{font-size:29px}.hero .eyebrow{font-size:8px;letter-spacing:.09em}.hero-hotel{font-size:16px}.roman-scene{min-height:410px}.roman-scene-image{object-position:39% 50%}.brandline .brand-meta>span{display:none}}
+    @media(max-width:600px){
+      .shell{padding:12px 13px max(27px,env(safe-area-inset-bottom))}.brandline{padding:0 3px 11px;gap:8px;font-size:12px}.brand-meta{gap:0}.brandline .brand-meta>span{display:none}.motion-toggle{font-size:10px;min-height:44px;padding:7px 10px;gap:5px}
+      .hero{display:flex;flex-direction:column;border-radius:30px 30px 14px 14px}.hero:before{inset:7px;border-radius:24px 24px 9px 9px}.hero-copy{padding:26px 23px 22px;text-align:center;align-items:center;background:linear-gradient(140deg,#fffcf2,#faf0d8)}
+      .hero .eyebrow{justify-content:center;font-size:8px;letter-spacing:.14em;margin:0 0 10px}.hero .eyebrow:before{width:15px}.hero h1{font-size:26px;line-height:1.55;letter-spacing:.055em;max-width:300px;margin:0 0 10px}.hero .intro{font-size:11px;line-height:1.9;max-width:300px}
+      .hero-event{align-items:center;gap:7px;margin-top:14px;padding-top:12px;width:100%;border-top-color:#d4bc836b}.hero-event small{font-size:9px;letter-spacing:.14em}.hero-hotel{font-size:15px;letter-spacing:.03em}.hero-date{font-size:19px;letter-spacing:.12em}.hero-event>div:last-child{display:flex;align-items:center;gap:10px}
+      .roman-scene{width:100%;min-height:0;aspect-ratio:3/2}.roman-scene-image{object-position:center;object-fit:cover}.roman-scene:after{box-shadow:inset 0 9px 17px #b49c4920}
+      .roman-steam{height:63px;width:24px;filter:blur(3px)}.roman-steam.s2{height:60px;width:22px}.roman-steam.s3{height:54px;width:20px}.roman-ripple{width:60px;height:14px}.roman-ripple.r2{width:45px;height:10px}.roman-sparkle{font-size:13px}.roman-duck{width:40px;height:38px;left:72%;top:60%}
+      .name-picker{padding:24px 23px 23px;margin-top:17px;border-radius:49px 49px 14px 14px}.name-picker:before{inset:6px;border-radius:43px 43px 9px 9px}.picker-symbol{width:34px;height:34px;font-size:18px;margin-bottom:9px}.name-picker h2{font-size:23px}.name-picker>p{font-size:12px}.name-picker .access-form{margin-top:20px}.name-picker .name-notice{font-size:10px;margin-top:17px;padding-top:13px}.name-picker .button{font-size:15px;min-height:55px}
+      #main-state{padding:0 1px}.card{padding:22px 17px}.section-head p{font-size:12px}.actions .button{min-height:54px}footer{font-size:10px;letter-spacing:.08em}
+    }
+    @media(prefers-reduced-motion:reduce){.roman-scene-image,.roman-scene-decoration *{animation:none!important;transition:none!important}.button{transition:none}.button:active:not(:disabled){transform:none}}
+  </style>
 </head>
 <body>
 <div class="shell">
-  <header class="brandline">瑞恩中醫 <span>YEAR-END GATHERING</span></header>
+  <header class="brandline">瑞恩中醫 <div class="brand-meta"><span>YEAR-END GATHERING</span><button id="motion-toggle" class="motion-toggle" type="button" aria-label="背景動畫" aria-pressed="false"><span id="motion-label">動畫暫停</span></button></div></header>
   <section class="hero" aria-labelledby="page-title">
-    <div class="hero-art" aria-hidden="true"><div class="bath-arch"><span class="bath-column left"></span><span class="bath-column right"></span></div><div class="bath-pool"></div></div>
-    <div class="hero-copy"><div class="eyebrow">GATHER, DINE &amp; UNWIND</div><h1 id="page-title">尾牙用餐與住宿回填</h1><p class="intro">把餐點與住宿安排好，<br>留一段好好相聚的時光。</p><div class="hero-event"><div><small>活動地點</small><strong id="hero-hotel" class="hero-hotel">飯店待確認</strong></div><div><small>活動日期</small><strong id="activity-date-info" class="hero-date">日期待確認</strong></div></div></div>
+    <div class="hero-copy"><div class="eyebrow">ROMAN BATH · YEAR-END GATHERING</div><h1 id="page-title">尾牙用餐與住宿回填</h1><p class="intro">把餐點與住宿安排好，<br>留一段好好相聚的時光。</p><div class="hero-event"><div><small>活動地點</small><strong id="hero-hotel" class="hero-hotel">飯店待確認</strong></div><div><small>活動日期</small><strong id="activity-date-info" class="hero-date">日期待確認</strong></div></div></div>
+    <div class="roman-scene" aria-hidden="true">
+      <img class="roman-scene-image" src="https://roroo0902.github.io/ryan-year-end-party/assets/roman-bath-hero.webp" width="1536" height="1024" alt="" fetchpriority="high" decoding="async">
+      <div class="roman-scene-decoration"><span class="roman-steam s1"></span><span class="roman-steam s2"></span><span class="roman-steam s3"></span><span class="roman-ripple r1"></span><span class="roman-ripple r2"></span><span class="roman-sparkle g1">✦</span><span class="roman-sparkle g2">✦</span><span class="roman-sparkle g3">✦</span>
+        <svg class="roman-duck" viewBox="0 0 90 80" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><ellipse cx="47" cy="70" rx="34" ry="5" fill="#ebf4d5" opacity=".58"/><path d="M28 47C24 41 16 38 14 29C11 17 20 8 32 10C44 10 50 20 46 31C42 39 45 43 54 43C62 43 69 40 75 35C79 51 76 65 61 68C45 72 22 65 23 55Z" fill="#f8ce69" stroke="#b88f3e" stroke-width="1.6"/><path d="M17 28L6 31Q5 35 17 37L23 33Z" fill="#db8c3c" stroke="#b77a35" stroke-width="1.2"/><circle cx="28" cy="23" r="2.3" fill="#4e4a35"/><circle cx="28.5" cy="22.2" r=".65" fill="#fff8d9"/><path class="duck-wing" d="M41 49Q56 41 65 50Q62 62 48 61Q40 58 41 49Z" fill="#edb64e" stroke="#c79840" stroke-width="1.4"/><path d="M29 15Q36 12 40 19" fill="none" stroke="#ffe4a2" stroke-width="3" stroke-linecap="round"/></svg>
+      </div>
+    </div>
   </section>
 
   <section id="loading-state" class="center-state" aria-live="polite"><div class="spinner" aria-hidden="true"></div><h2>正在讀取你的填寫資料</h2><p>請稍候，馬上就好。</p></section>
-  <section id="access-state" class="center-state name-picker" hidden><div class="picker-symbol" aria-hidden="true">✦</div><h2>先選擇你的姓名</h2><p>選好姓名，就能填寫或修改用餐與住宿安排。</p><form id="access-form" class="access-form"><label class="field-label" for="participant-select">我的姓名</label><select id="participant-select" class="participant-select" required disabled><option value="">姓名名單載入中…</option></select><p id="participant-status" class="picker-status" role="status">正在讀取可填寫的名單…</p><button id="participant-start" class="button full" type="submit" disabled>開始填寫 →</button></form><div id="access-error" class="error" role="alert" hidden></div><button id="retry-participants" class="link-button" type="button" hidden>重新載入姓名名單</button><p class="name-notice">請選擇自己的姓名。此入口不驗證身分，請勿代他人修改。</p></section>
+  <section id="access-state" class="center-state name-picker" hidden><div class="picker-symbol" aria-hidden="true">✦</div><h2>一起泡湯，好好相聚</h2><p>請先選擇自己的姓名，再填寫用餐與住宿安排。</p><form id="access-form" class="access-form"><label class="field-label" for="participant-select">我的姓名</label><select id="participant-select" class="participant-select" required disabled><option value="">姓名名單載入中…</option></select><p id="participant-status" class="picker-status" role="status">正在讀取可填寫的名單…</p><button id="participant-start" class="button full" type="submit" disabled>開始填寫 →</button></form><div id="access-error" class="error" role="alert" hidden></div><button id="retry-participants" class="link-button" type="button" hidden>重新載入姓名名單</button><p class="name-notice">請選擇自己的姓名。此入口不驗證身分，請勿代他人修改。</p></section>
   <div id="main-state" hidden>
     <div class="event-info"><div><small>住宿飯店</small><strong id="hotel-info">待確認</strong></div><div><small>入住日期</small><strong id="checkin-info">待確認</strong></div><div><small>退房日期</small><strong id="checkout-info">待確認</strong></div></div>
     <p id="event-notice" class="notice" hidden></p><p id="deadline-note" class="help" hidden></p>
@@ -218,6 +307,35 @@
   <footer>瑞恩中醫 · 用餐與住宿安排</footer>
 </div>
 <div id="saving-overlay" class="saving" role="dialog" aria-modal="true" aria-labelledby="saving-title" hidden><div class="saving-box"><div class="spinner" aria-hidden="true"></div><h2 id="saving-title">正在儲存並核對資料</h2><p>請先不要關閉頁面或重複送出。<br>確認完成後，會顯示你的回填摘要。</p><small>這可能需要幾秒鐘，謝謝你的耐心等候。</small></div></div>
+<script data-motion>
+(function () {
+  'use strict';
+  const root=document.documentElement,button=document.getElementById('motion-toggle'),label=document.getElementById('motion-label');
+  if(!root||!button||!label)return;
+  const storageKey='ryan-party-motion';
+  let preference='on',media=null;
+  try { const saved=window.localStorage.getItem(storageKey); if(saved==='on'||saved==='off')preference=saved; } catch (_) {}
+  try { if(typeof window.matchMedia==='function')media=window.matchMedia('(prefers-reduced-motion: reduce)'); } catch (_) {}
+  function applyMotion() {
+    const reduced=!!(media&&media.matches),enabled=preference==='on'&&!reduced;
+    root.dataset.motion=enabled?'on':'off';
+    root.dataset.pageHidden=document.hidden?'true':'false';
+    button.disabled=reduced;
+    button.setAttribute('aria-pressed',enabled?'true':'false');
+    button.title=reduced?'已依裝置設定減少動畫':enabled?'暫停背景動畫':'開啟背景動畫';
+    label.textContent=reduced?'已減少動畫':enabled?'動畫開啟':'動畫暫停';
+  }
+  button.addEventListener('click',function () {
+    if(media&&media.matches)return;
+    preference=preference==='on'?'off':'on';
+    try { window.localStorage.setItem(storageKey,preference); } catch (_) {}
+    applyMotion();
+  });
+  document.addEventListener('visibilitychange',applyMotion);
+  if(media){if(typeof media.addEventListener==='function')media.addEventListener('change',applyMotion);else if(typeof media.addListener==='function')media.addListener(applyMotion);}
+  applyMotion();
+})();
+</script>
 <script id="bootstrap" type="application/json"><?!= bootstrapJson ?></script>
 <script data-app>
 'use strict';

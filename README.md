@@ -89,6 +89,7 @@
 node tests/frontend.test.cjs
 node tests/frontend-state.test.cjs
 node tests/frontend-transport.test.cjs
+node tests/frontend-motion.test.cjs
 node tests/backend.test.mjs
 ```
 
@@ -109,7 +110,9 @@ Node VM 測試是功能與相容條件模擬，不是 Safari、Firefox 或 Edge 
 
 ## 手機介面
 
-採羅馬浴場的石灰岩米白、青綠與霧金色，拱門裝飾以 CSS 呈現；不使用外部字型或飯店照片。表單保留姓名選擇、住宿與鍋物點餐，未開放的一般餐別不顯示空白區塊。區塊依目前開放內容連續編號。
+採羅馬浴場的石灰岩米白、青綠與霧金色，搭配原創卡通迎賓人物、拱廊與溫泉池插圖 `assets/roman-bath-hero.webp`。圖片不含真實飯店照片或填寫資料；GAS 與靜態入口共用公開 HTTPS 圖片網址。桌機將標題與插圖並列，手機改為上下排列，所有表單仍使用不透明米白底，沒有文字覆蓋人物或水面。表單保留姓名選擇、住宿與鍋物點餐，未開放的一般餐別不顯示空白區塊。區塊依目前開放內容連續編號。
+
+裝飾層提供緩慢蒸氣、水波、微光及小鴨漂浮／擺翼動畫，均不接收點擊、不影響欄位。頁首「背景動畫」按鈕可切換，僅將固定的 on/off 偏好保存於 `ryan-party-motion`，不保存表單資料；儲存空間被瀏覽器禁止時仍能操作。`prefers-reduced-motion` 會強制關閉裝飾動畫，分頁不可見時暫停，以降低耗電。動畫控制位於獨立 `data-motion` 腳本，原有資料讀取、核對、送出及儲存提示不受影響。
 
 
 ## 床位需求選項

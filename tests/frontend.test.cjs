@@ -67,7 +67,8 @@ assert.equal(h.validateHotpot({attendance:'undecided',servings:null,broths:[],ri
 assert.equal(h.validateHotpot({attendance:'no',servings:0,broths:[],rice:0,noodles:0,beef:0,pork:0},hotpotConfig).servings,0);
 assert.equal(h.validateHotpot(undefined,{enabled:false}),undefined);
 assert.match(html, /CONFIG_CHANGED/);
-assert.doesNotMatch(html, /localStorage|sessionStorage|innerHTML\s*=/);
+assert.doesNotMatch(app, /localStorage|sessionStorage/, 'Registration data must not be persisted in browser storage.');
+assert.doesNotMatch(html, /innerHTML\s*=/);
 
 const expectedStatic=html.replace('  <base target="_top">\n','').replace('<script id="bootstrap" type="application/json"><?!= bootstrapJson ?></script>','<script id="bootstrap" type="application/json">{"token":""}</script>').replace('<script data-app>','<script src="config.js?v=20261210-static-api-1"></script>\n<script data-app>');
 assert.equal(staticHtml,expectedStatic,'Static page must be generated from the current GAS form.');
@@ -80,7 +81,8 @@ assert.doesNotMatch(html, /id="access-code"|專屬連結／填寫代碼/);
 assert.match(html, /id="participant-select"/);
 assert.match(html, /此入口不驗證身分/);
 assert.match(html,/class="hero" aria-labelledby="page-title"/);
-assert.match(html,/class="hero-art" aria-hidden="true"/);
+assert.match(html,/class="roman-scene" aria-hidden="true"/);
+assert.match(html,/<img[^>]+src="https:\/\/roroo0902\.github\.io\/ryan-year-end-party\/assets\/roman-bath-hero\.webp"[^>]+alt=""/);
 assert.match(html,/id="activity-date-info"/);
 assert.doesNotMatch(html,/享沐時光莊園渡假酒店|2027[/-]01[/-]09|fonts\.googleapis|@import\s/);
 assert.match(html,/input\[type=number\],\.text-input,textarea,\.participant-select,\.hotpot-pair input\{font-size:16px;min-width:0\}/);
