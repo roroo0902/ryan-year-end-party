@@ -140,6 +140,8 @@
 
       .detail-fieldset{border:0;padding:0;margin:0}.vehicle-list{display:grid;gap:13px;margin-top:17px}.vehicle-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}.vehicle-row label{min-width:0;font-size:13px;color:var(--ink)}.vehicle-row input{margin-top:7px;text-transform:uppercase;width:100%;min-width:0}.button.compact{min-height:48px;padding:10px 16px;font-size:13px;margin-top:12px}.vehicle-row .button{margin-top:0}.check-line{display:flex;gap:11px;align-items:center;min-height:48px;line-height:1.6;font-size:14px;color:#315044;cursor:pointer}.check-line input[type=checkbox]{width:22px;height:22px;flex:0 0 22px;accent-color:#24584f;margin:0}.vehicle-list+.button{margin-bottom:5px}.child-supplies{margin-top:20px;padding:20px;border:1px solid #ddd6c2;border-radius:15px;background:#f6f4ea}.supply-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.supply-option{padding:10px 14px;border:1px solid #ded8c8;border-radius:11px;background:#fffdf6;min-width:0}.supply-quantity{padding:7px 0 5px}.supply-quantity label{display:block;font-size:12px;color:#65766b;margin-bottom:6px}.supply-quantity input{width:100%;min-height:48px;font-size:16px}.supply-grid [hidden]{display:none!important}.child-supplies textarea{font-size:16px}.field-label em.required-note{color:#8a6035}
     @media(max-width:600px){.child-supplies{padding:15px 12px}.supply-grid{grid-template-columns:1fr;gap:10px}.vehicle-row{grid-template-columns:minmax(0,1fr) auto;gap:8px}.vehicle-row input{font-size:16px}.vehicle-row .button{padding:11px 12px;min-height:50px}.check-line{font-size:14px;min-height:50px}.detail-fieldset .choices{gap:6px}.detail-fieldset .choice span{font-size:12px;padding:13px 4px}.supply-option{padding:9px 12px}}
+    .child-ages-panel{margin:18px 0;padding:17px;background:#f5f3e9;border:1px solid #ddd6c2;border-radius:13px}.child-age-rows{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:12px}.child-age-row{min-width:0}.child-age-row label{display:block;font-size:13px;line-height:1.6;color:#315044}.child-age-row select{width:100%;min-width:0;min-height:48px;font-size:16px;padding:11px 12px;margin-top:7px;border:1px solid #cbd0bf;border-radius:9px;background:#fffdf6;color:#244d43}.child-age-row .button{margin:7px 0 0;width:100%;min-height:44px}.manual-age-actions{display:flex;gap:10px;flex-wrap:wrap}.manual-age-actions .button{flex:1;min-height:48px}.child-ages-panel [hidden]{display:none!important}
+    @media(max-width:600px){.child-ages-panel{padding:15px 12px}.child-age-rows{grid-template-columns:1fr;gap:13px}.manual-age-actions{flex-direction:column;gap:0}.child-age-row select{font-size:16px;min-height:50px}}
 </style>
 </head>
 <body>
@@ -164,7 +166,7 @@
     <form id="registration-form">
       <section class="card"><div class="section-head"><div><h2>住宿安排</h2><p>用餐與住宿可分別決定，不一定要相同人數。</p></div><span class="section-no">01</span></div>
         <fieldset style="border:0;padding:0;margin:0"><legend class="field-label">是否需要住宿？</legend><div class="choices"><label class="choice"><input type="radio" name="stay" value="yes"><span>需要住宿</span></label><label class="choice"><input type="radio" name="stay" value="no"><span>不住宿</span></label><label class="choice"><input type="radio" name="stay" value="undecided" checked><span>還在確認</span></label></div></fieldset>
-        <div id="stay-counts" hidden><div class="count-grid"><label for="stay-adults">成人<input id="stay-adults" type="number" min="0" max="20" step="1" inputmode="numeric" placeholder="人數"></label><label for="stay-children">兒童<input id="stay-children" type="number" min="0" max="20" step="1" inputmode="numeric" value="0"></label><label for="stay-infants">嬰兒<input id="stay-infants" type="number" min="0" max="20" step="1" inputmode="numeric" value="0"></label></div><p id="stay-total" class="count-total" aria-live="polite">請填寫住宿人數</p><p class="help">嬰兒也需要計入人數。兒童／嬰兒分類及計價方式，將依飯店方案再確認。</p><div class="divider"></div><div><label class="field-label" for="bed-needs">床位需求 <em>選填</em></label><input id="bed-needs" class="text-input" maxlength="500" placeholder="例如：兩小床、需加床"><p class="help">需求會交由主辦人與飯店確認，填寫不代表已保留。</p></div></div>
+        <div id="stay-counts" hidden><div class="count-grid"><label for="stay-adults">成人<input id="stay-adults" type="number" min="0" max="20" step="1" inputmode="numeric" placeholder="人數"></label><label for="stay-children">兒童<input id="stay-children" type="number" min="0" max="20" step="1" inputmode="numeric" value="0"></label><label for="stay-infants">嬰兒<input id="stay-infants" type="number" min="0" max="20" step="1" inputmode="numeric" value="0"></label></div><p id="stay-total" class="count-total" aria-live="polite">請填寫住宿人數</p><p class="help">嬰兒也需要計入人數。兒童／嬰兒分類及計價方式，將依飯店方案再確認。</p><div id="stay-age-anchor"></div><div class="divider"></div><div><label class="field-label" for="bed-needs">床位需求 <em>選填</em></label><input id="bed-needs" class="text-input" maxlength="500" placeholder="例如：兩小床、需加床"><p class="help">需求會交由主辦人與飯店確認，填寫不代表已保留。</p></div></div>
         <div id="stay-pending" class="muted-box">沒關係，可以先填「還在確認」，之後回到首頁選擇自己的姓名再修改。</div>
       </section>
       <section id="meals-section" class="card" hidden><div class="section-head"><div><h2>用餐安排</h2><p>請依各餐實際參加人數填寫。</p></div><span class="section-no">02</span></div><div id="meal-fields"></div></section>
@@ -187,6 +189,7 @@
         <div class="divider"></div>
         <fieldset class="detail-fieldset"><legend class="field-label">是否有兒童或嬰兒同行？</legend><div class="choices"><label class="choice"><input type="radio" name="child-attendance" value="yes"><span>有同行</span></label><label class="choice"><input type="radio" name="child-attendance" value="no"><span>沒有</span></label><label class="choice"><input type="radio" name="child-attendance" value="undecided" checked><span>還在確認</span></label></div></fieldset>
         <p id="children-count-hint" class="help" hidden>已依上方填寫的兒童／嬰兒人數選擇「有同行」。如需變更，請先修改上方人數。</p><p id="crib-hint" class="field-note" hidden>原登記有嬰兒床需求，請核對同行孩童、住宿安排與下方嬰兒床數量。</p>
+        <div id="extra-age-anchor"><div id="child-ages-panel" class="child-ages-panel" hidden><div class="field-label">每位兒童／嬰兒年齡 <em>必填</em></div><p id="age-count-note" class="help"></p><p id="legacy-age-note" class="field-note" hidden>請重新確認每位兒童／嬰兒的年齡。原本的文字內容仍保留在下方「同行補充說明」。</p><div id="child-age-rows" class="child-age-rows"></div><p id="no-child-ages" class="help" hidden>請新增同行兒童或嬰兒，並選擇年齡。</p><div id="manual-age-actions" class="manual-age-actions"><button id="add-child-age" class="button secondary compact" type="button">＋新增兒童</button><button id="add-infant-age" class="button secondary compact" type="button">＋新增嬰兒</button></div><p class="help">年齡以活動當日為準；兒童填足歲，嬰兒填月齡。不需提供完整出生日期。</p></div></div>
         <div id="child-supplies" class="child-supplies" hidden><fieldset class="detail-fieldset"><legend class="field-label">是否需要兒童／嬰兒用品？</legend><div class="choices"><label class="choice"><input type="radio" name="supply-needs" value="yes"><span>需要用品</span></label><label class="choice"><input type="radio" name="supply-needs" value="no"><span>不需要</span></label><label class="choice"><input type="radio" name="supply-needs" value="undecided" checked><span>還在確認</span></label></div></fieldset>
           <div id="supply-options" hidden><div class="supply-grid">
             <div id="supply-card-cribs" class="supply-option"><label class="check-line" for="supply-check-cribs"><input id="supply-check-cribs" type="checkbox"><span>嬰兒床</span></label><div id="supply-quantity-cribs" class="supply-quantity" hidden><label for="cribs">嬰兒床數量（張）</label><input id="cribs" type="number" min="1" max="5" step="1" inputmode="numeric" value="1" disabled></div></div>
@@ -197,13 +200,13 @@
             <div id="supply-card-highChairs" class="supply-option"><label class="check-line" for="supply-check-highChairs"><input id="supply-check-highChairs" type="checkbox"><span>兒童餐椅</span></label><div id="supply-quantity-highChairs" class="supply-quantity" hidden><label for="supply-highChairs">兒童餐椅數量（張）</label><input id="supply-highChairs" type="number" min="1" max="5" step="1" inputmode="numeric" value="1" disabled></div></div>
           </div><p id="crib-stay-note" class="help" hidden>嬰兒床需先在上方選擇「需要住宿」，再登記床數。</p><div class="block-field"><label class="field-label" for="supply-other">其他用品需求 <em>選填</em></label><textarea id="supply-other" maxlength="500" rows="2" placeholder="例如：其他希望飯店協助提供的兒童用品"></textarea></div></div><p class="notice">此處為需求登記，實際提供品項與數量，待主辦人向飯店確認。</p></div>
         <div class="block-field">
-        <label class="field-label" for="guests">同行者與兒童年齡 <em id="guests-label-note">選填；有兒童或嬰兒時請填寫年齡</em></label><textarea id="guests" maxlength="2000" rows="3" placeholder="可每人一行，例如：同行成人 1 位、兒童 5 歲、嬰兒 8 個月"></textarea><p class="help">年齡請以活動當日為準；不需填寫身分證字號或完整出生日期。</p></div>
+        <label class="field-label" for="guests">同行補充說明 <em id="guests-label-note">選填</em></label><textarea id="guests" maxlength="2000" rows="3" placeholder="例如：同行成人 1 位、需要和另一組一起安排"></textarea><p class="help">孩童年齡請以上方選單為準；原本填寫的文字內容會保留在這裡。</p></div>
         <div class="block-field"><label class="field-label" for="diet">餐食需求 <em>選填</em></label><textarea id="diet" maxlength="1000" rows="2" placeholder="例如：1 位素食、花生過敏、需要兒童餐"></textarea></div>
         <div class="block-field"><label class="field-label" for="contact">方便聯絡的方式 <em>選填</em></label><input id="contact" class="text-input" maxlength="200" autocomplete="off" placeholder="例如：電話，或請透過原有 LINE 聯絡"></div>
         <div class="block-field"><label class="field-label" for="notes">其他備註 <em>選填</em></label><textarea id="notes" maxlength="2000" rows="2" placeholder="其他希望主辦人協助的事項"></textarea></div>
       </section>
       <div id="form-error" class="error" role="alert" tabindex="-1" hidden></div>
-      <div class="actions"><p>提交後仍可回到首頁選擇自己的姓名修改。<br>資料僅用於本次活動與住宿安排。</p><button id="review-button" type="submit" class="button">下一步，核對內容 <span class="arrow">→</span></button></div>
+      <div class="actions"><p>提交後仍可回到首頁選擇自己的姓名修改。<br>資料僅用於本次活動與住宿安排。</p><button id="change-participant-bottom" type="button" class="button secondary">返回選擇姓名</button><button id="review-button" type="submit" class="button">下一步，核對內容 <span class="arrow">→</span></button></div>
     </form>
 
     <section id="review-state" hidden><div class="card"><div class="section-head"><div><h2>確認這次的安排</h2><p>核對無誤後，按下方按鈕完成回填。</p></div><span class="section-no">✓</span></div><dl id="review-summary" class="summary-list"></dl></div><p class="review-note">停車、住宿、兒童用品及特殊餐食會由主辦人統整後，再向飯店確認。</p><div id="save-error" class="error" role="alert" tabindex="-1" hidden></div><button id="reload-latest" type="button" class="link-button" hidden>載入最新資料（會取代本頁未送出內容）</button><div class="actions review-actions"><button id="back-button" type="button" class="button secondary">返回修改</button><button id="save-button" type="button" class="button">確認並送出 <span class="arrow">→</span></button></div></section>
@@ -248,6 +251,21 @@ function validateHotpot(hotpot, config) {
 }
 const CHILD_SUPPLY_OPTIONS = [['cribs','嬰兒床','張'],['bedRails','床圍／床邊護欄','組'],['bathtubs','嬰兒澡盆','個'],['sterilizers','奶瓶消毒鍋','台'],['bottleWarmers','溫奶器','台'],['highChairs','兒童餐椅','張']];
 function hasChildCounts(payload) { return (payload.stay==='yes'&&(payload.children>0||payload.infants>0))||(payload.meals||[]).some(m=>m.attendance==='yes'&&(m.children>0||m.infants>0)); }
+function childAgeCounts(payload) {
+  const counts={children:0,infants:0};
+  if(payload.stay==='yes'){counts.children=Number(payload.children||0);counts.infants=Number(payload.infants||0);}
+  (payload.meals||[]).forEach(meal=>{if(meal.attendance==='yes'){counts.children=Math.max(counts.children,Number(meal.children||0));counts.infants=Math.max(counts.infants,Number(meal.infants||0));}});
+  return counts;
+}
+function validateChildAges(payload,hasChildren) {
+  const ages=payload.childAges;
+  if(!ages||!Array.isArray(ages.children)||!Array.isArray(ages.infants))throw new Error('請確認每位兒童／嬰兒的年齡。');
+  if(!hasChildren)return ages;
+  const counts=childAgeCounts(payload),total=ages.children.length+ages.infants.length;
+  if(counts.children+counts.infants>0&&(ages.children.length!==counts.children||ages.infants.length!==counts.infants))throw new Error('年齡欄位需對應填寫的兒童／嬰兒人數，請重新確認。');
+  if(counts.children+counts.infants===0&&(total<1||total>20))throw new Error('請新增每位同行兒童／嬰兒的年齡，最多 20 位。');
+  ages.children.forEach(value=>countValue(value,'每位兒童年齡',17));ages.infants.forEach(value=>countValue(value,'每位嬰兒月齡',35));return ages;
+}
 function normalizedPlate(value) { const raw=String(value||'');if(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/.test(raw))throw new Error('車牌號碼不可包含換行或控制字元。');return raw.normalize('NFKC').trim().toUpperCase().replace(/[ \t]+/g,' '); }
 function validateTransport(transport) {
   if(!transport||!['yes','no','undecided'].includes(transport.driving)||!Array.isArray(transport.plates)||typeof transport.platesPending!=='boolean')throw new Error('請確認交通與車號資料。');
@@ -269,7 +287,7 @@ function validatePayload(payload, hotpotConfig) {
   const supplies=payload.childSupplies;
   if(!supplies||!['yes','no','undecided'].includes(supplies.attendance)||!['yes','no','undecided'].includes(supplies.needs))throw new Error('請確認同行孩童與用品需求。');
   const hasChildren=hasChildCounts(payload)||supplies.attendance==='yes';
-  if (hasChildren && !String(payload.guests || '').trim()) throw new Error('請在「同行者與兒童年齡」填寫每位兒童或嬰兒的年齡。');
+  validateChildAges(payload,hasChildren);
   if(hasChildren&&supplies.attendance!=='yes')throw new Error('已填寫兒童／嬰兒人數，請確認同行孩童資料。');
   const quantity=CHILD_SUPPLY_OPTIONS.reduce((total,[key,label])=>total+countValue(key==='cribs'?(payload.cribs||0):supplies[key],label+'數量',5),0);
   if(typeof supplies.other!=='string'||supplies.other.length>500)throw new Error('其他用品需求請填寫 500 字以內。');
@@ -332,7 +350,7 @@ function partyRequestId() {
 (function () {
   const $ = id => document.getElementById(id);
   let token = '', data = null, version = 0, reviewPayload = null, pendingRequest = null, dirty = false, saving = false, loadSequence = 0, participantSequence = 0;
-  let vehicleInputs = [], childAttendanceManual = 'undecided', childrenForced = false;
+  let vehicleInputs = [], childAttendanceManual = 'undecided', childrenForced = false, childAgeInputs = {children:[],infants:[]}, ageLayout = '';
   function el(tag, className, text) { const node = document.createElement(tag); if (className) node.className = className; if (text !== undefined) node.textContent = text; return node; }
   function showError(id, message) { $(id).textContent = message; $(id).hidden = false; if ($(id).hasAttribute('tabindex')) $(id).focus(); }
   function rpc(method, args) { return callPartyApi(method,args); }
@@ -366,6 +384,34 @@ function partyRequestId() {
   function countsHaveChildren() {
     return (selected('stay')==='yes'&&['children','infants'].some(key=>Number($('stay-'+key).value)>0))||activeMeals().some((meal,index)=>selected('meal-'+index)==='yes'&&['children','infants'].some(key=>Number($('meal-'+index+'-'+key).value)>0));
   }
+  function ageValues() { return {children:childAgeInputs.children.map(input=>input.value),infants:childAgeInputs.infants.map(input=>input.value)}; }
+  function visibleChildCounts() {
+    const payload={stay:selected('stay'),children:$('stay-children').value,infants:$('stay-infants').value,meals:activeMeals().map((meal,index)=>({attendance:selected('meal-'+index),children:$('meal-'+index+'-children').value,infants:$('meal-'+index+'-infants').value}))};
+    const counts=childAgeCounts(payload);['children','infants'].forEach(key=>{counts[key]=Number.isSafeInteger(counts[key])&&counts[key]>=0&&counts[key]<=20?counts[key]:0;});return counts;
+  }
+  function renderChildAges(values,mode) {
+    replaceContents($('child-age-rows'));childAgeInputs={children:[],infants:[]};ageLayout=mode+':'+values.children.length+':'+values.infants.length;
+    ['children','infants'].forEach(kind=>values[kind].forEach((value,index)=>{
+      const child=kind==='children',title='第 '+(index+1)+' 位'+(child?'兒童年齡':'嬰兒月齡'),row=el('div','child-age-row'),label=el('label','',title),select=el('select');select.id='child-age-'+kind+'-'+index;label.htmlFor=select.id;
+      const placeholder=el('option','',child?'請選擇年齡':'請選擇月齡');placeholder.value='';select.append(placeholder);
+      for(let n=0;n<=(child?17:35);n++){const option=el('option','',n+(child?' 歲':' 個月')+(n===0?(child?'（未滿 1 歲）':'（未滿 1 個月）'):''));option.value=String(n);select.append(option);}
+      select.value=value==null?'':String(value);row.append(label,select);childAgeInputs[kind].push(select);
+      if(mode==='manual'){const remove=el('button','button secondary compact','移除這位'+(child?'兒童':'嬰兒'));remove.type='button';remove.setAttribute('aria-label','移除'+title);remove.addEventListener('click',()=>{const next=ageValues();next[kind].splice(index,1);renderChildAges(next,'manual');dirty=true;updateTravelAndChildren();});row.append(remove);}
+      $('child-age-rows').append(row);
+    }));
+  }
+  function updateChildAges(withChildren) {
+    const counts=visibleChildCounts(),counted=counts.children+counts.infants>0,values=ageValues(),mode=counted?'counted':'manual';
+    if(counted)['children','infants'].forEach(key=>{values[key]=Array.from({length:counts[key]},(_,index)=>values[key][index]==null?'':values[key][index]);});
+    if(ageLayout!==mode+':'+values.children.length+':'+values.infants.length)renderChildAges(values,mode);
+    const anchor=selected('stay')==='yes'&&(Number($('stay-children').value)>0||Number($('stay-infants').value)>0)?$('stay-age-anchor'):$('extra-age-anchor');
+    if($('child-ages-panel').parentNode!==anchor)anchor.appendChild($('child-ages-panel'));
+    $('child-ages-panel').hidden=!withChildren;$('manual-age-actions').hidden=counted;
+    const total=childAgeInputs.children.length+childAgeInputs.infants.length;$('add-child-age').disabled=total>=20;$('add-infant-age').disabled=total>=20;$('no-child-ages').hidden=counted||total>0;
+    $('age-count-note').textContent=counted?'已依住宿與各餐填寫的人數，準備 '+counts.children+' 位兒童、'+counts.infants+' 位嬰兒的年齡欄位；同一位不重複登記。':'未填住宿／餐別孩童人數時，請逐位新增同行孩童，最多 20 位。';
+    $('legacy-age-note').hidden=!withChildren||!data||!data.registration||!!data.registration.childAges;
+    ['children','infants'].forEach(kind=>childAgeInputs[kind].forEach(input=>{input.required=withChildren;input.disabled=!withChildren;}));
+  }
   function updateTravelAndChildren() {
     const driving=selected('driving')==='yes';$('vehicle-details').hidden=!driving;
     vehicleInputs.forEach(input=>{input.disabled=!driving;input.required=driving&&!$('plates-pending').checked;});$('plates-pending').disabled=!driving;
@@ -376,7 +422,7 @@ function partyRequestId() {
     const withChildren=selected('child-attendance')==='yes',needs=withChildren&&selected('supply-needs')==='yes';
     $('child-supplies').hidden=!withChildren;$('supply-options').hidden=!needs;
     document.querySelectorAll('input[name="supply-needs"]').forEach(input=>{input.disabled=!withChildren;});
-    $('guests').required=withChildren;$('guests-label-note').textContent=withChildren?'必填；請列出每位兒童／嬰兒的年齡或月齡':'選填；有兒童或嬰兒時請填寫年齡';
+    $('guests').required=false;updateChildAges(withChildren);
     CHILD_SUPPLY_OPTIONS.forEach(([key])=>{const allowed=needs&&(key!=='cribs'||selected('stay')==='yes'),check=$('supply-check-'+key),input=$(key==='cribs'?'cribs':'supply-'+key);check.disabled=!allowed;input.disabled=!allowed||!check.checked;input.required=allowed&&check.checked;$('supply-quantity-'+key).hidden=!allowed||!check.checked;if(key==='cribs')$('supply-card-cribs').hidden=selected('stay')!=='yes';});
     $('crib-stay-note').hidden=selected('stay')==='yes';$('supply-other').disabled=!needs;
   }
@@ -385,7 +431,7 @@ function partyRequestId() {
     const supplies=p.childSupplies||{},legacyCribs=p.cribs!=null?p.cribs:!data.registration&&data.group.cribRequested?1:0;
     childAttendanceManual=supplies.attendance||(legacyCribs>0?'yes':'undecided');childrenForced=false;setSelected('child-attendance',childAttendanceManual);
     setSelected('supply-needs',supplies.needs||(legacyCribs>0&&selected('stay')==='yes'?'yes':'undecided'));
-    CHILD_SUPPLY_OPTIONS.forEach(([key])=>{const value=key==='cribs'?legacyCribs:Number(supplies[key]||0);$('supply-check-'+key).checked=value>0;$(key==='cribs'?'cribs':'supply-'+key).value=value>0?value:1;});$('supply-other').value=supplies.other||'';
+    CHILD_SUPPLY_OPTIONS.forEach(([key])=>{const value=key==='cribs'?legacyCribs:Number(supplies[key]||0);$('supply-check-'+key).checked=value>0;$(key==='cribs'?'cribs':'supply-'+key).value=value>0?value:1;});$('supply-other').value=supplies.other||'';const ages=p.childAges||{};renderChildAges({children:Array.isArray(ages.children)?ages.children:[],infants:Array.isArray(ages.infants)?ages.infants:[]},'manual');
   }
   function updateHotpotCounts() {
     const enabled=hotpotEnabled(),attendance=selected('hotpot'),yes=enabled&&attendance==='yes';
@@ -462,7 +508,7 @@ function partyRequestId() {
   }
   function resetParticipantSession() {
     loadSequence++;participantSequence++;token='';data=null;version=0;reviewPayload=null;pendingRequest=null;dirty=false;
-    $('registration-form').reset();vehicleInputs=[];replaceContents($('vehicle-rows'));childAttendanceManual='undecided';childrenForced=false;replaceContents($('meal-fields'));replaceContents($('hotpot-broth-options'));$('hotpot-section').hidden=true;replaceContents($('review-summary'));replaceContents($('success-summary'));
+    $('registration-form').reset();vehicleInputs=[];replaceContents($('vehicle-rows'));childAgeInputs={children:[],infants:[]};ageLayout='';replaceContents($('child-age-rows'));childAttendanceManual='undecided';childrenForced=false;replaceContents($('meal-fields'));replaceContents($('hotpot-broth-options'));$('hotpot-section').hidden=true;replaceContents($('review-summary'));replaceContents($('success-summary'));
     $('group-name').textContent='';$('original-count').textContent='';$('form-error').hidden=true;$('save-error').hidden=true;$('reload-latest').hidden=true;
     $('page-title').textContent='尾牙用餐與住宿回填';
   }
@@ -505,6 +551,7 @@ function partyRequestId() {
     const attendance=countsHaveChildren()?'yes':selected('child-attendance'),needs=attendance==='yes'?selected('supply-needs'):attendance==='no'?'no':'undecided';
     p.childSupplies={attendance,needs,other:attendance==='yes'&&needs==='yes'?$('supply-other').value.trim():''};
     CHILD_SUPPLY_OPTIONS.forEach(([key,label])=>{const active=attendance==='yes'&&needs==='yes'&&(key!=='cribs'||stay==='yes')&&$('supply-check-'+key).checked,value=active?countValue($(key==='cribs'?'cribs':'supply-'+key).value,label+'數量',5):0;if(active&&value<1)throw new Error('已勾選的'+label+'數量至少為 1。');if(key==='cribs')p.cribs=value;else p.childSupplies[key]=value;});
+    p.childAges={children:[],infants:[]};if(attendance==='yes')['children','infants'].forEach(kind=>{p.childAges[kind]=childAgeInputs[kind].map((input,index)=>countValue(input.value,'第 '+(index+1)+' 位'+(kind==='children'?'兒童年齡':'嬰兒月齡'),kind==='children'?17:35));});
     return validatePayload(p,hotpotConfig());
   }
   function renderSummary(target,p) {
@@ -518,7 +565,8 @@ function partyRequestId() {
     const supplies=p.childSupplies||{attendance:hasChildCounts(p)||p.cribs>0?'yes':'undecided',needs:p.cribs>0?'yes':'undecided'};
     rows.push(['同行孩童',supplies.attendance==='yes'?'有兒童／嬰兒同行':supplies.attendance==='no'?'沒有兒童／嬰兒同行':'還在確認']);
     if(supplies.attendance==='yes'){const parts=CHILD_SUPPLY_OPTIONS.map(([key,label,unit])=>{const quantity=key==='cribs'?p.cribs:supplies[key];return quantity>0?label+' '+quantity+' '+unit:'';}).filter(Boolean);if(supplies.other)parts.push('其他：'+supplies.other);rows.push(['兒童／嬰兒用品',supplies.needs==='yes'?parts.join('\n'):supplies.needs==='no'?'不需要用品':'還在確認']);}
-    [['guests','同行與年齡'],['diet','餐食需求'],['contact','聯絡方式'],['notes','其他備註']].forEach(([key,label])=>{if(p[key])rows.push([label,p[key]]);});
+    if(supplies.attendance==='yes'){const ages=p.childAges,parts=[];if(ages){(ages.children||[]).forEach((age,index)=>parts.push('兒童 '+(index+1)+'：'+age+' 歲'));(ages.infants||[]).forEach((age,index)=>parts.push('嬰兒 '+(index+1)+'：'+age+' 個月'));}rows.push(['孩童年齡',parts.length?parts.join('\n'):'待重新確認年齡']);}
+    [['guests','同行補充說明'],['diet','餐食需求'],['contact','聯絡方式'],['notes','其他備註']].forEach(([key,label])=>{if(p[key])rows.push([label,p[key]]);});
     replaceContents($(target)); for(const [label,value] of rows){const row=el('div','summary-row');row.append(el('dt','',label),el('dd','',String(value)));$(target).append(row);}
   }
   function showSuccess(p,updatedAt,fresh) { renderSummary('success-summary',p); $('registration-form').hidden=true; $('review-state').hidden=true; $('success-state').hidden=false; $('saved-time').textContent=updatedAt ? '最後更新：'+new Date(updatedAt).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false}) : '顯示目前已儲存的內容'; const head=$('success-state').querySelector('h2');head.textContent=fresh===false?'目前已儲存的回填':'已收到你的回填';setStep(3);scrollTop(); }
@@ -528,19 +576,21 @@ function partyRequestId() {
     const signature=JSON.stringify(reviewPayload);
     try{if(!pendingRequest||pendingRequest.signature!==signature)pendingRequest={id:requestId(),signature,version};}catch(error){showError('save-error',error.message);return;}
     const submission={reference:token,requestId:pendingRequest.id,version:pendingRequest.version,payload:reviewPayload,configVersion:data.config.version};
-    saving=true;$('save-button').disabled=true;$('back-button').disabled=true;$('change-participant').disabled=true;$('saving-overlay').hidden=false;$('save-error').hidden=true;$('reload-latest').hidden=true;
+    saving=true;$('save-button').disabled=true;$('back-button').disabled=true;$('change-participant').disabled=true;$('change-participant-bottom').disabled=true;$('saving-overlay').hidden=false;$('save-error').hidden=true;$('reload-latest').hidden=true;
     try {
       const response=await rpc('saveRegistration',[submission.reference,submission.requestId,submission.version,submission.payload,submission.configVersion]);
       if(!response||!response.ok){if(response&&['CONFLICT','CONFIG_CHANGED','CLOSED'].includes(response.code))$('reload-latest').hidden=false;throw new Error(response&&response.message||'尚未確認儲存完成，請稍後重試。');}
       if(!response.registration||!Number.isSafeInteger(Number(response.version)))throw new Error('回覆資料不完整，尚未確認儲存完成。請保留本頁並重試。');
       version=Number(response.version);data.registration=response.registration;dirty=false;pendingRequest=null;populate(response.registration);showSuccess(response.registration,response.updatedAt,true);
     } catch(error){showError('save-error',error.message||'暫時無法確認儲存結果，請保留本頁並重試。');$('save-button').textContent='重試並確認儲存 →';}
-    finally{saving=false;$('saving-overlay').hidden=true;$('save-button').disabled=false;$('back-button').disabled=false;$('change-participant').disabled=false;if(!$('save-error').hidden)$('save-error').focus();}
+    finally{saving=false;$('saving-overlay').hidden=true;$('save-button').disabled=false;$('back-button').disabled=false;$('change-participant').disabled=false;$('change-participant-bottom').disabled=false;if(!$('save-error').hidden)$('save-error').focus();}
   }
   $('participant-select').addEventListener('change',()=>{$('participant-start').disabled=!/^G\d{2,}$/.test($('participant-select').value);});
   $('access-form').addEventListener('submit',event=>{event.preventDefault();const selectedId=$('participant-select').value;if(!/^G\d{2,}$/.test(selectedId)){showError('access-error','請先選擇自己的姓名。');return;}resetParticipantSession();token=selectedId;$('access-error').hidden=true;loadRegistration();});
   $('retry-participants').addEventListener('click',()=>loadParticipantOptions());
   $('change-participant').addEventListener('click',showParticipantPicker);
+  $('change-participant-bottom').addEventListener('click',showParticipantPicker);
+  [['add-child-age','children'],['add-infant-age','infants']].forEach(([id,kind])=>$(id).addEventListener('click',()=>{const next=ageValues();if(next.children.length+next.infants.length>=20)return;next[kind].push('');renderChildAges(next,'manual');dirty=true;updateTravelAndChildren();childAgeInputs[kind][childAgeInputs[kind].length-1].focus();}));
   $('add-vehicle').addEventListener('click',()=>{if(vehicleInputs.length>=5)return;renderVehicles(vehicleInputs.map(input=>input.value).concat(''));dirty=true;updateTravelAndChildren();vehicleInputs[vehicleInputs.length-1].focus();});
   document.querySelectorAll('input[name="child-attendance"]').forEach(input=>input.addEventListener('change',()=>{if(!childrenForced)childAttendanceManual=selected('child-attendance');}));
   $('registration-form').addEventListener('input',()=>{dirty=true;updateCounts();});
